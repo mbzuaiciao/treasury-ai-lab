@@ -1,0 +1,14 @@
+{
+  "attempt": 1,
+  "started_utc": "2026-12-07T23:13:24.287238+00:00",
+  "ended_utc": "2026-12-07T23:13:24.685325+00:00",
+  "latency_seconds": 0.3981332089751959,
+  "mock_only": false,
+  "http_status": 400,
+  "request_id": "c5534c83-2107-48a2-a8f1-2a4d04b88d8f",
+  "usage": null,
+  "estimated_cost_usd": null,
+  "cost_kind": "uncached_rate_estimate_not_invoice",
+  "error": "unexpected Meta model identifier",
+  "retry": false
+}

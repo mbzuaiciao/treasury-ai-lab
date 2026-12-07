@@ -1,0 +1,7 @@
+{
+  "started_utc": "2026-12-07T23:13:24.286825+00:00",
+  "mock_only": false,
+  "provider": "Meta Model API",
+  "python": "3.14.2 (main, Jan 27 2026, 23:32:07) [Clang 21.1.4 ]",
+  "manifest_sha256": "74b66f4c50945a801a5c16c4cc692a2f63372dc9217d3c26f0542c0fc997afce"
+}

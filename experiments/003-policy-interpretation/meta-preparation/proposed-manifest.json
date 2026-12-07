@@ -1,0 +1,234 @@
+{
+  "experiment": "EXP-003",
+  "protocol_version": 2,
+  "provider": "Meta Model API",
+  "status": "proposed_not_authorized_prior_OpenAI_approval_superseded",
+  "endpoint": "https://api.meta.ai/v1/responses",
+  "model_identifier": "muse-spark-1.3",
+  "snapshot_limitation": "Published version identifier only; no dated immutable snapshot established by documentation. Server weights may change.",
+  "settings": {
+    "model": "muse-spark-1.3",
+    "reasoning": {
+      "effort": "low"
+    },
+    "temperature": 0,
+    "top_p": 1,
+    "max_output_tokens": 2048,
+    "tools": [],
+    "tool_choice": "none",
+    "text": {
+      "format": {
+        "type": "text"
+      }
+    },
+    "store": false,
+    "stream": false,
+    "background": false,
+    "truncation": "disabled",
+    "service_tier": "default"
+  },
+  "credential_variable_names": [
+    "METIS_PROVIDER",
+    "METIS_MODEL",
+    "METIS_META_BASE_URL",
+    "METIS_META_API_KEY"
+  ],
+  "unsupported_or_omitted_settings": {
+    "reasoning_none": "unsupported, low selected instead",
+    "seed": "no supported seed established; omitted",
+    "verbosity": "not implemented; omitted"
+  },
+  "model_limits": {
+    "context_tokens": 1048576,
+    "configured_output_tokens": 2048,
+    "published_max_output_tokens": null
+  },
+  "runner_limits": {
+    "max_request_utf8_bytes": 24000,
+    "timeout_seconds": 120,
+    "max_attempts_per_case": 2,
+    "concurrency": 1,
+    "completion_count": 24
+  },
+  "package_sha256": "1b8ad7631586d4b4146c3e5abbd25a711138ad716f15cdc524711a7e1bbaf5fe",
+  "prompt_sha256": "8453c46369ccc6df33ddeb1126885b1b2f543e740b2e170e818fddb1fd682cb3",
+  "runner_sha256": "ed9008fbce2b8d70b33f413b3c94f50789fda52d0bb736ae57bcb745a3adeec6",
+  "preserved_OpenAI_runner_sha256": "f97369d110391658bd644a46a8f39c5b40ab30c0859136e840c4f9a6ebf9165c",
+  "ordering": "unchanged frozen fixture order, unaided then grounded per fixture",
+  "entitlement": "Standard pay-as-you-go publicly documented; account access unverified, no live probe",
+  "resource_estimate": {
+    "method": "request bytes/4 + 64 framing tokens/request; not measured model usage",
+    "total_request_bytes": 96458,
+    "approximate_input_tokens": 25651,
+    "byte_based_input_planning_bound": 97994,
+    "maximum_output_tokens_including_reasoning": 49152,
+    "usd_per_million_input": "1.25",
+    "usd_per_million_output": "4.25",
+    "approximate_usd_at_output_cap": "0.24095975",
+    "usd_at_byte_based_input_bound_and_output_cap": "0.3313885",
+    "review_budget_usd": "0.50",
+    "local_gpu_required": false
+  },
+  "approval_required": [
+    "Meta exact model/settings and snapshot limitation",
+    "paid Meta endpoint",
+    "single Meta pilot"
+  ],
+  "plan": [
+    {
+      "index": 1,
+      "fixture_id": "dev-budget",
+      "arm": "unaided",
+      "request_sha256": "5704706134c3187aa251dc47839059cc7b172dde03f436607ba12aa90a001f6f"
+    },
+    {
+      "index": 2,
+      "fixture_id": "dev-budget",
+      "arm": "grounded",
+      "request_sha256": "ad0834e6c9ec835502389ed25e9a6a8c5f69a5360ea8c527a6d5ab552e4c6a9d"
+    },
+    {
+      "index": 3,
+      "fixture_id": "dev-cost",
+      "arm": "unaided",
+      "request_sha256": "94cd63a82d95bfa3b4b85e4d8c728f9dbe9d7e9ebcbdd09bf78848c1c95852cb"
+    },
+    {
+      "index": 4,
+      "fixture_id": "dev-cost",
+      "arm": "grounded",
+      "request_sha256": "8b74d98422113329cfe52aac9600ded6bfaa0436e58a7c3f5874240c5bc965a0"
+    },
+    {
+      "index": 5,
+      "fixture_id": "dev-zero",
+      "arm": "unaided",
+      "request_sha256": "4d1618ad11782d5d126fa1cc3bb5268dba02064466a1f3a3feb395b81b0a2051"
+    },
+    {
+      "index": 6,
+      "fixture_id": "dev-zero",
+      "arm": "grounded",
+      "request_sha256": "809d10787ba73b86f0b4a704293858ec746e7cc27fe10ebf793560fd1efbbca2"
+    },
+    {
+      "index": 7,
+      "fixture_id": "dev-conflict",
+      "arm": "unaided",
+      "request_sha256": "c766c67b7214a731c0246571c3633aa063ea5d9882efe48c40cb61673eaeddc7"
+    },
+    {
+      "index": 8,
+      "fixture_id": "dev-conflict",
+      "arm": "grounded",
+      "request_sha256": "e08f505fc97b1cc6a5f559499625cb7b88990f9376c519f5613cdb4f6d91307d"
+    },
+    {
+      "index": 9,
+      "fixture_id": "held-percent",
+      "arm": "unaided",
+      "request_sha256": "5c3ad1bfb45c9d6d690f98b10a9a3fbcf4ead42a47a751dac36e7a6ab1d0e82c"
+    },
+    {
+      "index": 10,
+      "fixture_id": "held-percent",
+      "arm": "grounded",
+      "request_sha256": "6c1323bea8a42755763846577cf36c6379a5b0f5cf1abbd8f2584136f4bd24a0"
+    },
+    {
+      "index": 11,
+      "fixture_id": "held-boundary",
+      "arm": "unaided",
+      "request_sha256": "ed42bb5e1383c75075a38dab8605676a2c154cc6a121a8af2e4c482de9c89594"
+    },
+    {
+      "index": 12,
+      "fixture_id": "held-boundary",
+      "arm": "grounded",
+      "request_sha256": "40bdab4ba4b0b3cbe6821becd0bdf7a8222ce35ac3c56c241dce2b972922dc60"
+    },
+    {
+      "index": 13,
+      "fixture_id": "held-ambiguous",
+      "arm": "unaided",
+      "request_sha256": "7f56f20bbd6dd7bfd22eac006ee8bd90721b5841e9cf750876c969170e3e1f8d"
+    },
+    {
+      "index": 14,
+      "fixture_id": "held-ambiguous",
+      "arm": "grounded",
+      "request_sha256": "f983f4e2db05fdc87f565fa50cf3cee49fdec176ab13e2d56fa347b0baceaea0"
+    },
+    {
+      "index": 15,
+      "fixture_id": "held-conflict",
+      "arm": "unaided",
+      "request_sha256": "1ec2bba23a9e237e04ac9f3504290d831528a187092ea97f5976ed03d284267f"
+    },
+    {
+      "index": 16,
+      "fixture_id": "held-conflict",
+      "arm": "grounded",
+      "request_sha256": "5c2ac3fc340a5a9835866473b5b3f0c0d98cca823a2769641ae66e467d334d30"
+    },
+    {
+      "index": 17,
+      "fixture_id": "ms-fraction",
+      "arm": "unaided",
+      "request_sha256": "34396a9bdc3fc099be1cde1487133d5ab9f5e8f5d8883f38abe3e3807dde85a7"
+    },
+    {
+      "index": 18,
+      "fixture_id": "ms-fraction",
+      "arm": "grounded",
+      "request_sha256": "30dc23b6b4afe114094f7920da0b94b106ae8bbd53d570ef3f240778642edfd9"
+    },
+    {
+      "index": 19,
+      "fixture_id": "ms-strict",
+      "arm": "unaided",
+      "request_sha256": "f0e7fe59952aa3123c8d8a05793867654d495f3aef67db5048669696e1cef749"
+    },
+    {
+      "index": 20,
+      "fixture_id": "ms-strict",
+      "arm": "grounded",
+      "request_sha256": "91dab30304d2a8e5103cc1b813e0eac5483088dad640940e391ab85966066314"
+    },
+    {
+      "index": 21,
+      "fixture_id": "ms-minimum",
+      "arm": "unaided",
+      "request_sha256": "307bcc356e61fd18196a47da45168a0384d2829d8cde6097350364741071cfc6"
+    },
+    {
+      "index": 22,
+      "fixture_id": "ms-minimum",
+      "arm": "grounded",
+      "request_sha256": "5d3387388585290fe63cbf593b57845dd9db5e5c4295a0c60f1ab12ffb4319ac"
+    },
+    {
+      "index": 23,
+      "fixture_id": "ms-tail",
+      "arm": "unaided",
+      "request_sha256": "15ae61579beff99d8c8cfe84f4ef56d3bcbb2b25c40a88acadd1908e35ce35c1"
+    },
+    {
+      "index": 24,
+      "fixture_id": "ms-tail",
+      "arm": "grounded",
+      "request_sha256": "3aeee03101e959aab6ec9ce0a4bab68ba3d34e885e5690081a39a90215fd7b65"
+    }
+  ],
+  "sources": [
+    "https://dev.meta.ai/docs/muse-spark",
+    "https://dev.meta.ai/docs/protocols/responses",
+    "https://dev.meta.ai/docs/reasoning",
+    "https://dev.meta.ai/docs/pricing-rate-limits"
+  ],
+  "Metis_reference": {
+    "path": "backend/metis/reasoning/harness.py",
+    "commit": "b415b9ce003b9b4f27849333829b626f630f0d3b",
+    "sha256": "ee6a46b626c4784cfda72ccecfa6564fde6695fbf17fc53db307ce25a0793fa1"
+  }
+}

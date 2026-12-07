@@ -1,0 +1,12 @@
+{
+  "status": "not_approved",
+  "provider": "Meta Model API",
+  "model_identifier": "muse-spark-1.3",
+  "manifest_sha256": "74b66f4c50945a801a5c16c4cc692a2f63372dc9217d3c26f0542c0fc997afce",
+  "model_configuration_approved": false,
+  "paid_endpoint_approved": false,
+  "execution_approved": false,
+  "snapshot_limitation_accepted": false,
+  "run_id": null,
+  "investigator_reference": null
+}

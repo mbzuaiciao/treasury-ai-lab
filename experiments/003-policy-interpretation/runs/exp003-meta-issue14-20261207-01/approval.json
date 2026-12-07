@@ -1,0 +1,11 @@
+{
+  "provider": "Meta Model API",
+  "model_identifier": "muse-spark-1.3",
+  "manifest_sha256": "7a0399d6594ee2ca9e70b59a1401ed1ef93744751ef0d75aeb59c7cc96ff2917",
+  "model_configuration_approved": true,
+  "paid_endpoint_approved": true,
+  "execution_approved": true,
+  "snapshot_limitation_accepted": true,
+  "run_id": "exp003-meta-issue14-20261207-01",
+  "investigator_reference": "https://github.com/mbzuaiciao/treasury-ai-lab/issues/14"
+}

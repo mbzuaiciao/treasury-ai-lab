@@ -1,0 +1,24 @@
+{
+  "attempt": 1,
+  "started_utc": "2026-12-07T23:49:02.366858+00:00",
+  "ended_utc": "2026-12-07T23:49:10.562690+00:00",
+  "latency_seconds": 8.195840542204678,
+  "mock_only": false,
+  "http_status": 200,
+  "request_id": "acda85fc-eb91-4c6e-90a8-2caabf798124",
+  "usage": {
+    "input_tokens": 866,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 1073,
+    "output_tokens_details": {
+      "reasoning_tokens": 1038
+    },
+    "total_tokens": 1939
+  },
+  "estimated_cost_usd": "0.00564275",
+  "cost_kind": "uncached_rate_estimate_not_invoice",
+  "error": null,
+  "retry": false
+}

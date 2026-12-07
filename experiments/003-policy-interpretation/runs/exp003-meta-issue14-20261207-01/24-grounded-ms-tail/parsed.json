@@ -1,0 +1,42 @@
+{
+  "decision": "apply",
+  "constraints": {
+    "allowed_ratios": [
+      "0.25"
+    ],
+    "collateral_budget_usd": null,
+    "max_cost_usd": null
+  },
+  "reason": "none",
+  "evidence": {
+    "allowed_ratios": [
+      "P",
+      "Q1",
+      "Q2"
+    ],
+    "collateral_budget_usd": [
+      "P"
+    ],
+    "max_cost_usd": [
+      "P"
+    ],
+    "work.limit_usd": [
+      "P"
+    ],
+    "work.eligible_ratios": [
+      "P",
+      "Q0",
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+    ]
+  },
+  "work": {
+    "limit_usd": "1700000",
+    "eligible_ratios": [
+      "0.25",
+      "0.50"
+    ]
+  }
+}

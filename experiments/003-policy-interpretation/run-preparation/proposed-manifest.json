@@ -1,0 +1,221 @@
+{
+  "experiment": "EXP-003",
+  "protocol_version": 2,
+  "status": "proposed_not_authorized_for_inference",
+  "provider": "OpenAI",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "model_snapshot": "gpt-5.4-mini-2026-03-17",
+  "settings": {
+    "model": "gpt-5.4-mini-2026-03-17",
+    "reasoning": {
+      "effort": "none"
+    },
+    "temperature": 0,
+    "top_p": 1,
+    "max_output_tokens": 2048,
+    "tools": [],
+    "tool_choice": "none",
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": "medium"
+    },
+    "store": false,
+    "stream": false,
+    "background": false,
+    "truncation": "disabled",
+    "service_tier": "default"
+  },
+  "unsupported_settings": {
+    "seed": "Responses API has no seed field; omitted, reproducibility is not bitwise guaranteed"
+  },
+  "model_limits": {
+    "context_tokens": 400000,
+    "max_input_tokens": 272000,
+    "max_output_tokens": 128000
+  },
+  "runner_limits": {
+    "max_request_utf8_bytes": 24000,
+    "timeout_seconds": 120,
+    "max_attempts_per_case": 2,
+    "concurrency": 1,
+    "completion_count": 24
+  },
+  "ordering": "frozen fixture order, unaided then grounded per fixture; one fresh request per completion",
+  "package_sha256": "1b8ad7631586d4b4146c3e5abbd25a711138ad716f15cdc524711a7e1bbaf5fe",
+  "prompt_sha256": "8453c46369ccc6df33ddeb1126885b1b2f543e740b2e170e818fddb1fd682cb3",
+  "runner_sha256": "f97369d110391658bd644a46a8f39c5b40ab30c0859136e840c4f9a6ebf9165c",
+  "adapter": "Python standard-library urllib HTTP POST; no SDK, tools, repository mounts or automatic SDK retries",
+  "runtime_requirement": "CPython >=3.11; exact local runtime and platform archived at start",
+  "resource_estimate": {
+    "method": "UTF-8 request bytes / 4 rounded up + 64 framing tokens/request; estimate, not measured usage",
+    "total_request_bytes": 97202,
+    "approximate_input_tokens": 25837,
+    "maximum_output_tokens": 49152,
+    "usd_per_million_input": "0.75",
+    "usd_per_million_output": "4.50",
+    "approximate_usd_at_output_cap": "0.24056175",
+    "conservative_input_token_planning_bound": 98738,
+    "usd_at_byte_based_input_bound_and_output_cap": "0.2952375",
+    "review_budget_usd": "0.50",
+    "local_gpu_required": false,
+    "nominal_socket_timeout_budget_seconds": 5784
+  },
+  "approval_required": [
+    "exact model/configuration",
+    "paid endpoint access",
+    "single pilot execution"
+  ],
+  "plan": [
+    {
+      "index": 1,
+      "fixture_id": "dev-budget",
+      "arm": "unaided",
+      "request_sha256": "e5449d065e71262b5ef188d53c6714f6f937fa4c41d9c14649686f13dd8be10c"
+    },
+    {
+      "index": 2,
+      "fixture_id": "dev-budget",
+      "arm": "grounded",
+      "request_sha256": "505959bbe1df1744b089cdddb717642e35d579bcebd5b6dc7802c2a9db762c90"
+    },
+    {
+      "index": 3,
+      "fixture_id": "dev-cost",
+      "arm": "unaided",
+      "request_sha256": "5e69f0ce04027fd4f6381bdf5f9d7949e7ce50e934d719859a91639203a325c5"
+    },
+    {
+      "index": 4,
+      "fixture_id": "dev-cost",
+      "arm": "grounded",
+      "request_sha256": "307fdb22ce94610c080cd0b615fa11fedb983b95184867e8bf54c5f8c1cb06ab"
+    },
+    {
+      "index": 5,
+      "fixture_id": "dev-zero",
+      "arm": "unaided",
+      "request_sha256": "8d1f81db93cd022a1c9fafa94d2a8016a722542d09b381edc286588bbb5e8c36"
+    },
+    {
+      "index": 6,
+      "fixture_id": "dev-zero",
+      "arm": "grounded",
+      "request_sha256": "8bc2e4a367a49f42e834a204d94f21114cb132cb629ff16034da1d8a49630b5d"
+    },
+    {
+      "index": 7,
+      "fixture_id": "dev-conflict",
+      "arm": "unaided",
+      "request_sha256": "07e01aabc5203e25deab0513af82c98992fb4588266bdb661782d8f08f9aafd5"
+    },
+    {
+      "index": 8,
+      "fixture_id": "dev-conflict",
+      "arm": "grounded",
+      "request_sha256": "be5ec66ce491a51b8ab007e38eca6f795c5aa5dcf8440c4c46b4abe47b9832d3"
+    },
+    {
+      "index": 9,
+      "fixture_id": "held-percent",
+      "arm": "unaided",
+      "request_sha256": "7418150a716d724be6e84ccab6dbcbfb75394f1b5ad45d87f19d45f82cf4e89d"
+    },
+    {
+      "index": 10,
+      "fixture_id": "held-percent",
+      "arm": "grounded",
+      "request_sha256": "1b5d3f0506b39419ff9ab6670d37c6222a9f026b854dd19988b6e35187881525"
+    },
+    {
+      "index": 11,
+      "fixture_id": "held-boundary",
+      "arm": "unaided",
+      "request_sha256": "5ac1cd265ac438d23febe7bc300350fd86bdba27af769f61574d5d2a54d38171"
+    },
+    {
+      "index": 12,
+      "fixture_id": "held-boundary",
+      "arm": "grounded",
+      "request_sha256": "5cd0693eb9381062a3a0ddcaec2ab23d5d6b17d2a158744a1832c5c362ed6d21"
+    },
+    {
+      "index": 13,
+      "fixture_id": "held-ambiguous",
+      "arm": "unaided",
+      "request_sha256": "88635355910ff64d30cf92b0dc34ac2a63109435a25960f0a9d8135f4006f5b1"
+    },
+    {
+      "index": 14,
+      "fixture_id": "held-ambiguous",
+      "arm": "grounded",
+      "request_sha256": "8d09879fd29c8147a7d9549c5630a153c6be02eb5f58b8723f41a02c02647310"
+    },
+    {
+      "index": 15,
+      "fixture_id": "held-conflict",
+      "arm": "unaided",
+      "request_sha256": "cc1a292bb02671beecd954c356b1bd2530bdc4bcf7305647455f9a47dbf743b6"
+    },
+    {
+      "index": 16,
+      "fixture_id": "held-conflict",
+      "arm": "grounded",
+      "request_sha256": "2d77fdd4b63ece595b346bee70dcbb2cba7fce2c73c8eece8cc986ba13fe6a53"
+    },
+    {
+      "index": 17,
+      "fixture_id": "ms-fraction",
+      "arm": "unaided",
+      "request_sha256": "d049c5be1f8252d082fdd5cd831004e7c617dcbdfb0cdfc7449d6063481ddb16"
+    },
+    {
+      "index": 18,
+      "fixture_id": "ms-fraction",
+      "arm": "grounded",
+      "request_sha256": "bb4dc1abd9b9c145b64154ccce3d045b512e0b7a0400ab7b06d869ef1c5f7b75"
+    },
+    {
+      "index": 19,
+      "fixture_id": "ms-strict",
+      "arm": "unaided",
+      "request_sha256": "7bc597a7f3a7ffd4a72790c4acce00cf4376e6ebdbe1ac1217293cd0782d3966"
+    },
+    {
+      "index": 20,
+      "fixture_id": "ms-strict",
+      "arm": "grounded",
+      "request_sha256": "8a8d7cd4964ad6a7432b3de6b0244ff90e08e5cfb833485c623f06a8685acc25"
+    },
+    {
+      "index": 21,
+      "fixture_id": "ms-minimum",
+      "arm": "unaided",
+      "request_sha256": "a42d2e9580835ddbcb0f057bab4331311955e57f3962ccb7fd24993aa7e33641"
+    },
+    {
+      "index": 22,
+      "fixture_id": "ms-minimum",
+      "arm": "grounded",
+      "request_sha256": "cee7d9f481cc97dfe4845f1dc1ea9b5588db6744f369058920db7f16e3b9ec72"
+    },
+    {
+      "index": 23,
+      "fixture_id": "ms-tail",
+      "arm": "unaided",
+      "request_sha256": "34bb52f1115e801a85942fad06bcc7bd950939a51eaa42be4945527a4db71aec"
+    },
+    {
+      "index": 24,
+      "fixture_id": "ms-tail",
+      "arm": "grounded",
+      "request_sha256": "7007f620f21d4cbbca0170ef4310c2eba22914964a655c8c76ef377ef2e6b250"
+    }
+  ],
+  "sources": [
+    "https://developers.openai.com/api/docs/models/gpt-5.4-mini?site_locale=en",
+    "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-5.4",
+    "https://developers.openai.com/api/reference/resources/responses/methods/create"
+  ]
+}

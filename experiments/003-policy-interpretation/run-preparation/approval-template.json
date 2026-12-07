@@ -1,0 +1,9 @@
+{
+  "status": "not_approved",
+  "manifest_sha256": "2d3143fbdebe8fb1d9c6a90e0302a86b35a8b51b265a9ecfb1f202cac6dd09cf",
+  "model_configuration_approved": false,
+  "paid_endpoint_approved": false,
+  "execution_approved": false,
+  "run_id": null,
+  "investigator_reference": null
+}

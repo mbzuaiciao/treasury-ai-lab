@@ -1,0 +1,410 @@
+{
+  "experiment": "EXP-002",
+  "synthetic": true,
+  "units": "USD except ratios, probabilities and foreign bucket amounts",
+  "forecast_net_buckets": [
+    {
+      "currency": "EUR",
+      "date": "2027-03-31",
+      "amount_foreign": "5000000"
+    },
+    {
+      "currency": "EUR",
+      "date": "2027-06-30",
+      "amount_foreign": "6000000"
+    },
+    {
+      "currency": "GBP",
+      "date": "2027-03-31",
+      "amount_foreign": "3000000"
+    },
+    {
+      "currency": "GBP",
+      "date": "2027-06-30",
+      "amount_foreign": "-2000000"
+    },
+    {
+      "currency": "JPY",
+      "date": "2027-03-31",
+      "amount_foreign": "-600000000"
+    }
+  ],
+  "cases": [
+    {
+      "name": "constrained",
+      "budget_usd": "800000",
+      "scenarios": [
+        {
+          "name": "forecast_adverse",
+          "probability": "0.46",
+          "flow_multiplier": "1",
+          "shocks": {
+            "EUR": "-0.12",
+            "GBP": "-0.08",
+            "JPY": "0.15"
+          }
+        },
+        {
+          "name": "forecast_reverse",
+          "probability": "0.46",
+          "flow_multiplier": "1",
+          "shocks": {
+            "EUR": "0.12",
+            "GBP": "0.08",
+            "JPY": "-0.15"
+          }
+        },
+        {
+          "name": "half_flows_adverse",
+          "probability": "0.04",
+          "flow_multiplier": "0.5",
+          "shocks": {
+            "EUR": "-0.12",
+            "GBP": "-0.08",
+            "JPY": "0.15"
+          }
+        },
+        {
+          "name": "cancelled_flows_reverse",
+          "probability": "0.04",
+          "flow_multiplier": "0",
+          "shocks": {
+            "EUR": "0.12",
+            "GBP": "0.08",
+            "JPY": "-0.15"
+          }
+        }
+      ],
+      "selected_ratio": "0.25",
+      "candidates": [
+        {
+          "ratio": "0",
+          "new_notional_usd": "0",
+          "hedge_cost_usd": "0",
+          "collateral_usd": "0",
+          "feasible": true,
+          "policy_reason": "within budget",
+          "scenario_losses_usd": {
+            "forecast_adverse": "2182000.00000",
+            "forecast_reverse": "-2182000.00000",
+            "half_flows_adverse": "735500.000000",
+            "cancelled_flows_reverse": "711000.00000"
+          },
+          "expected_signed_loss_usd": "57860.00000000",
+          "cvar95_usd": "2182000.00000",
+          "objective_usd": "1148860.00000000"
+        },
+        {
+          "ratio": "0.25",
+          "new_notional_usd": "5637500.00000",
+          "hedge_cost_usd": "112750.0000000",
+          "collateral_usd": "281875.0000000",
+          "feasible": true,
+          "policy_reason": "within budget",
+          "scenario_losses_usd": {
+            "forecast_adverse": "1636500.0000000",
+            "forecast_reverse": "-1636500.0000000",
+            "half_flows_adverse": "190000.0000000",
+            "cancelled_flows_reverse": "1256500.0000000"
+          },
+          "expected_signed_loss_usd": "57860.000000000",
+          "cvar95_usd": "1636500.0000000",
+          "objective_usd": "988860.000000000"
+        },
+        {
+          "ratio": "0.50",
+          "new_notional_usd": "11275000.00000",
+          "hedge_cost_usd": "225500.0000000",
+          "collateral_usd": "563750.0000000",
+          "feasible": true,
+          "policy_reason": "within budget",
+          "scenario_losses_usd": {
+            "forecast_adverse": "1091000.0000000",
+            "forecast_reverse": "-1091000.0000000",
+            "half_flows_adverse": "-355500.0000000",
+            "cancelled_flows_reverse": "1802000.0000000"
+          },
+          "expected_signed_loss_usd": "57860.000000000",
+          "cvar95_usd": "1659800.0000000",
+          "objective_usd": "1113260.000000000"
+        },
+        {
+          "ratio": "0.75",
+          "new_notional_usd": "16912500.00000",
+          "hedge_cost_usd": "338250.0000000",
+          "collateral_usd": "845625.0000000",
+          "feasible": false,
+          "policy_reason": "collateral exceeds budget",
+          "scenario_losses_usd": {
+            "forecast_adverse": "545500.0000000",
+            "forecast_reverse": "-545500.0000000",
+            "half_flows_adverse": "-901000.0000000",
+            "cancelled_flows_reverse": "2347500.0000000"
+          },
+          "expected_signed_loss_usd": "57860.000000000",
+          "cvar95_usd": "1987100.0000000",
+          "objective_usd": "1389660.000000000"
+        },
+        {
+          "ratio": "1",
+          "new_notional_usd": "22550000.000",
+          "hedge_cost_usd": "451000.00000",
+          "collateral_usd": "1127500.00000",
+          "feasible": false,
+          "policy_reason": "collateral exceeds budget",
+          "scenario_losses_usd": {
+            "forecast_adverse": "0",
+            "forecast_reverse": "0",
+            "half_flows_adverse": "-1446500.000000",
+            "cancelled_flows_reverse": "2893000.00000"
+          },
+          "expected_signed_loss_usd": "57860.00000000",
+          "cvar95_usd": "2314400.00000",
+          "objective_usd": "1666060.00000000"
+        }
+      ]
+    },
+    {
+      "name": "economic",
+      "budget_usd": "2000000",
+      "scenarios": [
+        {
+          "name": "forecast_adverse",
+          "probability": "0.46",
+          "flow_multiplier": "1",
+          "shocks": {
+            "EUR": "-0.12",
+            "GBP": "-0.08",
+            "JPY": "0.15"
+          }
+        },
+        {
+          "name": "forecast_reverse",
+          "probability": "0.46",
+          "flow_multiplier": "1",
+          "shocks": {
+            "EUR": "0.12",
+            "GBP": "0.08",
+            "JPY": "-0.15"
+          }
+        },
+        {
+          "name": "half_flows_adverse",
+          "probability": "0.04",
+          "flow_multiplier": "0.5",
+          "shocks": {
+            "EUR": "-0.12",
+            "GBP": "-0.08",
+            "JPY": "0.15"
+          }
+        },
+        {
+          "name": "cancelled_flows_reverse",
+          "probability": "0.04",
+          "flow_multiplier": "0",
+          "shocks": {
+            "EUR": "0.12",
+            "GBP": "0.08",
+            "JPY": "-0.15"
+          }
+        }
+      ],
+      "selected_ratio": "0.25",
+      "candidates": [
+        {
+          "ratio": "0",
+          "new_notional_usd": "0",
+          "hedge_cost_usd": "0",
+          "collateral_usd": "0",
+          "feasible": true,
+          "policy_reason": "within budget",
+          "scenario_losses_usd": {
+            "forecast_adverse": "2182000.00000",
+            "forecast_reverse": "-2182000.00000",
+            "half_flows_adverse": "735500.000000",
+            "cancelled_flows_reverse": "711000.00000"
+          },
+          "expected_signed_loss_usd": "57860.00000000",
+          "cvar95_usd": "2182000.00000",
+          "objective_usd": "1148860.00000000"
+        },
+        {
+          "ratio": "0.25",
+          "new_notional_usd": "5637500.00000",
+          "hedge_cost_usd": "112750.0000000",
+          "collateral_usd": "281875.0000000",
+          "feasible": true,
+          "policy_reason": "within budget",
+          "scenario_losses_usd": {
+            "forecast_adverse": "1636500.0000000",
+            "forecast_reverse": "-1636500.0000000",
+            "half_flows_adverse": "190000.0000000",
+            "cancelled_flows_reverse": "1256500.0000000"
+          },
+          "expected_signed_loss_usd": "57860.000000000",
+          "cvar95_usd": "1636500.0000000",
+          "objective_usd": "988860.000000000"
+        },
+        {
+          "ratio": "0.50",
+          "new_notional_usd": "11275000.00000",
+          "hedge_cost_usd": "225500.0000000",
+          "collateral_usd": "563750.0000000",
+          "feasible": true,
+          "policy_reason": "within budget",
+          "scenario_losses_usd": {
+            "forecast_adverse": "1091000.0000000",
+            "forecast_reverse": "-1091000.0000000",
+            "half_flows_adverse": "-355500.0000000",
+            "cancelled_flows_reverse": "1802000.0000000"
+          },
+          "expected_signed_loss_usd": "57860.000000000",
+          "cvar95_usd": "1659800.0000000",
+          "objective_usd": "1113260.000000000"
+        },
+        {
+          "ratio": "0.75",
+          "new_notional_usd": "16912500.00000",
+          "hedge_cost_usd": "338250.0000000",
+          "collateral_usd": "845625.0000000",
+          "feasible": true,
+          "policy_reason": "within budget",
+          "scenario_losses_usd": {
+            "forecast_adverse": "545500.0000000",
+            "forecast_reverse": "-545500.0000000",
+            "half_flows_adverse": "-901000.0000000",
+            "cancelled_flows_reverse": "2347500.0000000"
+          },
+          "expected_signed_loss_usd": "57860.000000000",
+          "cvar95_usd": "1987100.0000000",
+          "objective_usd": "1389660.000000000"
+        },
+        {
+          "ratio": "1",
+          "new_notional_usd": "22550000.000",
+          "hedge_cost_usd": "451000.00000",
+          "collateral_usd": "1127500.00000",
+          "feasible": true,
+          "policy_reason": "within budget",
+          "scenario_losses_usd": {
+            "forecast_adverse": "0",
+            "forecast_reverse": "0",
+            "half_flows_adverse": "-1446500.000000",
+            "cancelled_flows_reverse": "2893000.00000"
+          },
+          "expected_signed_loss_usd": "57860.00000000",
+          "cvar95_usd": "2314400.00000",
+          "objective_usd": "1666060.00000000"
+        }
+      ]
+    },
+    {
+      "name": "certain_costless_unconstrained",
+      "budget_usd": null,
+      "scenarios": [
+        {
+          "name": "certain_adverse",
+          "probability": "0.5",
+          "flow_multiplier": "1",
+          "shocks": {
+            "EUR": "-0.12",
+            "GBP": "-0.08",
+            "JPY": "0.15"
+          }
+        },
+        {
+          "name": "certain_reverse",
+          "probability": "0.5",
+          "flow_multiplier": "1",
+          "shocks": {
+            "EUR": "0.12",
+            "GBP": "0.08",
+            "JPY": "-0.15"
+          }
+        }
+      ],
+      "selected_ratio": "1",
+      "candidates": [
+        {
+          "ratio": "0",
+          "new_notional_usd": "0",
+          "hedge_cost_usd": "0",
+          "collateral_usd": "0",
+          "feasible": true,
+          "policy_reason": "within budget",
+          "scenario_losses_usd": {
+            "certain_adverse": "2182000.00000",
+            "certain_reverse": "-2182000.00000"
+          },
+          "expected_signed_loss_usd": "0",
+          "cvar95_usd": "2182000.00000",
+          "objective_usd": "1091000.000000"
+        },
+        {
+          "ratio": "0.25",
+          "new_notional_usd": "5637500.00000",
+          "hedge_cost_usd": "0",
+          "collateral_usd": "281875.0000000",
+          "feasible": true,
+          "policy_reason": "within budget",
+          "scenario_losses_usd": {
+            "certain_adverse": "1636500.0000000",
+            "certain_reverse": "-1636500.0000000"
+          },
+          "expected_signed_loss_usd": "0",
+          "cvar95_usd": "1636500.0000000",
+          "objective_usd": "818250.00000000"
+        },
+        {
+          "ratio": "0.50",
+          "new_notional_usd": "11275000.00000",
+          "hedge_cost_usd": "0",
+          "collateral_usd": "563750.0000000",
+          "feasible": true,
+          "policy_reason": "within budget",
+          "scenario_losses_usd": {
+            "certain_adverse": "1091000.0000000",
+            "certain_reverse": "-1091000.0000000"
+          },
+          "expected_signed_loss_usd": "0",
+          "cvar95_usd": "1091000.0000000",
+          "objective_usd": "545500.00000000"
+        },
+        {
+          "ratio": "0.75",
+          "new_notional_usd": "16912500.00000",
+          "hedge_cost_usd": "0",
+          "collateral_usd": "845625.0000000",
+          "feasible": true,
+          "policy_reason": "within budget",
+          "scenario_losses_usd": {
+            "certain_adverse": "545500.0000000",
+            "certain_reverse": "-545500.0000000"
+          },
+          "expected_signed_loss_usd": "0",
+          "cvar95_usd": "545500.0000000",
+          "objective_usd": "272750.00000000"
+        },
+        {
+          "ratio": "1",
+          "new_notional_usd": "22550000.000",
+          "hedge_cost_usd": "0",
+          "collateral_usd": "1127500.00000",
+          "feasible": true,
+          "policy_reason": "within budget",
+          "scenario_losses_usd": {
+            "certain_adverse": "0",
+            "certain_reverse": "0"
+          },
+          "expected_signed_loss_usd": "0",
+          "cvar95_usd": "0",
+          "objective_usd": "0"
+        }
+      ]
+    }
+  ],
+  "partial_hedge_reproduced": true,
+  "decision": "stop for investigator review",
+  "fixture_sha256": "3e36cc23fbbc01f04a4145ddd582080e4b9dd655099bcfeb572193ca33c56609",
+  "protocol_sha256": "ac696370a015e6cc9c6afc525182de2c0c26ac47a2539849627476b5039e0d2d"
+}

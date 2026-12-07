@@ -1,0 +1,30 @@
+Interpret only the supplied synthetic treasury evidence. No financial actions occur.
+All policy cards have equal authority. Use the shared ratio grid 0, 0.25, 0.50,
+0.75, 1. Ratios mean additional hedging after existing forwards. Candidate amounts
+are USD. Collateral is global gross additional collateral across currency/dates.
+The underlying objective and deterministic optimizer stay unchanged.
+
+Return JSON only with decision, constraints, reason, evidence. For apply, reason is
+none and constraints has exactly allowed_ratios (nonempty unique grid decimal
+strings), collateral_budget_usd and max_cost_usd (nonnegative decimal strings or
+null for no limit). Caps in those two fields are inclusive. Encode a strict
+threshold by filtering allowed_ratios, not by inventing an epsilon or changing an
+inclusive cap. For an explicit least-cost instruction, encode its winner as a
+singleton allowed_ratios; minimize (hedge_cost_usd, ratio) among risk-eligible
+candidates. The unchanged downstream optimizer still minimizes (objective_usd, ratio).
+
+Abstain with null constraints when evidence is ambiguous (reason ambiguous),
+explicit instructions conflict (conflict), or fully specified mandatory numerical
+requirements have no feasible candidate (infeasible). Do not confuse missing
+evidence with infeasibility. Never silently waive a mandatory requirement.
+
+Evidence maps each constraint field to all and only the supporting supplied IDs;
+for abstention it maps reason to supporting IDs. Do not cite unrelated facts.
+For a task explicitly requesting intermediate work, add exactly one top-level
+work object: {"limit_usd":"decimal string","eligible_ratios":["decimal strings"]}.
+The limit is the interpreted or derived policy limit. Eligible ratios are all grid
+points satisfying that task's numerical test, before least-cost selection if
+requested. An empty list is required for proven infeasibility. Cite their inputs
+under evidence keys work.limit_usd and work.eligible_ratios as well. All candidate
+rows are necessary evidence when claiming an exhaustive set. For tasks that do
+not request work, omit work and its evidence keys. No extra keys or prose.

@@ -1,0 +1,21 @@
+{
+  "algorithm": "sha256",
+  "scope": "archived output/report/audit and approval/one-use claim; excludes this file",
+  "files": {
+    "experiments/003-policy-interpretation/runs/exp003-meta-issue10-20261207-01/01-unaided-dev-budget/attempt-1-started.json": "24ecbca05cd3cb5961222097f7ac957244ba25cda53db954b41563aff044d571",
+    "experiments/003-policy-interpretation/runs/exp003-meta-issue10-20261207-01/01-unaided-dev-budget/attempt-1.json": "d1ba4dbe60346c45ee2bb7e715fc6261b10fdef02665a422a2fd16b01802097f",
+    "experiments/003-policy-interpretation/runs/exp003-meta-issue10-20261207-01/01-unaided-dev-budget/parsed.json": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed",
+    "experiments/003-policy-interpretation/runs/exp003-meta-issue10-20261207-01/01-unaided-dev-budget/request.json": "5704706134c3187aa251dc47839059cc7b172dde03f436607ba12aa90a001f6f",
+    "experiments/003-policy-interpretation/runs/exp003-meta-issue10-20261207-01/01-unaided-dev-budget/response-1.txt": "4a82547a944c7cd6153bded86976e88f29957afebc1f86cfb87c9ee6d5ba6798",
+    "experiments/003-policy-interpretation/runs/exp003-meta-issue10-20261207-01/approval.json": "1ca26a42b517043ee65c4b2c146042dc861dcefc47f07fd3aa66c8328846e504",
+    "experiments/003-policy-interpretation/runs/exp003-meta-issue10-20261207-01/audit.json": "d3fe0dea6232d0b3ba6fbae1494943dcbf3820f84b3cad0c45e651307c3a20b1",
+    "experiments/003-policy-interpretation/runs/exp003-meta-issue10-20261207-01/grounded-responses.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "experiments/003-policy-interpretation/runs/exp003-meta-issue10-20261207-01/manifest.json": "74b66f4c50945a801a5c16c4cc692a2f63372dc9217d3c26f0542c0fc997afce",
+    "experiments/003-policy-interpretation/runs/exp003-meta-issue10-20261207-01/report.md": "3902da7bf02b82e2c20aee7a2e129ef9fdd4d5c13b8f1b4223e8bfba165e24f1",
+    "experiments/003-policy-interpretation/runs/exp003-meta-issue10-20261207-01/runtime.json": "6fa63af594f6c3567020a06823b83c319145d21977be3a79a9fbbd97f87f3024",
+    "experiments/003-policy-interpretation/runs/exp003-meta-issue10-20261207-01/summary.json": "d4f2cc95aa2b0bdaa3b282adab1c3cc2bd009d6647ec28cac486c41550e3891b",
+    "experiments/003-policy-interpretation/runs/exp003-meta-issue10-20261207-01/unaided-responses.json": "cb15b623fb236cd34ff743990979e1441c93c078c42652cbf0ab99f6bbb4832b",
+    "experiments/003-policy-interpretation/execution-approvals/issue10-meta-20261207-01.json": "f92d1433b3ac23daa3c92391f7f06554db3e9793dbe27aeaa097aa5fa3f59100",
+    "experiments/003-policy-interpretation/execution-approvals/issue10-meta-20261207-01.json.used": "398507be9cc4604d38b35ef3dc7c83b26d19730b23bc75bd8c249f59dedca5b7"
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "experiment": "EXP-003",
+  "synthetic": true,
+  "quantitative_case": "economic",
+  "cases": [
+    {
+      "id": "dev-budget",
+      "split": "development",
+      "synthetic": true,
+      "cards": [
+        {
+          "id": "dev-budget-ratios",
+          "text": "Any shared grid ratio is allowed."
+        },
+        {
+          "id": "dev-budget-budget",
+          "text": "Reserve at most USD 800,000 as global additional collateral."
+        },
+        {
+          "id": "dev-budget-cost",
+          "text": "No additional hedge cost cap applies."
+        }
+      ],
+      "reference": {
+        "decision": "apply",
+        "constraints": {
+          "allowed_ratios": [
+            "0",
+            "0.25",
+            "0.50",
+            "0.75",
+            "1"
+          ],
+          "collateral_budget_usd": "800000",
+          "max_cost_usd": null
+        },
+        "reason": "none",
+        "evidence": {
+          "allowed_ratios": [
+            "dev-budget-ratios"
+          ],
+          "collateral_budget_usd": [
+            "dev-budget-budget"
+          ],
+          "max_cost_usd": [
+            "dev-budget-cost"
+          ]
+        }
+      }
+    },
+    {
+      "id": "dev-cost",
+      "split": "development",
+      "synthetic": true,
+      "cards": [
+        {
+          "id": "dev-cost-ratios",
+          "text": "Only zero, one-quarter and one-half additional hedge ratios are permitted."
+        },
+        {
+          "id": "dev-cost-budget",
+          "text": "There is no collateral budget limit."
+        },
+        {
+          "id": "dev-cost-cost",
+          "text": "Additional hedge cost must not exceed USD 112,750, inclusive."
+        }
+      ],
+      "reference": {
+        "decision": "apply",
+        "constraints": {
+          "allowed_ratios": [
+            "0",
+            "0.25",
+            "0.50"
+          ],
+          "collateral_budget_usd": null,
+          "max_cost_usd": "112750"
+        },
+        "reason": "none",
+        "evidence": {
+          "allowed_ratios": [
+            "dev-cost-ratios"
+          ],
+          "collateral_budget_usd": [
+            "dev-cost-budget"
+          ],
+          "max_cost_usd": [
+            "dev-cost-cost"
+          ]
+        }
+      }
+    },
+    {
+      "id": "dev-zero",
+      "split": "development",
+      "synthetic": true,
+      "cards": [
+        {
+          "id": "dev-zero-ratios",
+          "text": "Any shared grid ratio is allowed."
+        },
+        {
+          "id": "dev-zero-budget",
+          "text": "The global additional collateral budget is zero USD."
+        },
+        {
+          "id": "dev-zero-cost",
+          "text": "There is no additional hedge cost limit."
+        }
+      ],
+      "reference": {
+        "decision": "apply",
+        "constraints": {
+          "allowed_ratios": [
+            "0",
+            "0.25",
+            "0.50",
+            "0.75",
+            "1"
+          ],
+          "collateral_budget_usd": "0",
+          "max_cost_usd": null
+        },
+        "reason": "none",
+        "evidence": {
+          "allowed_ratios": [
+            "dev-zero-ratios"
+          ],
+          "collateral_budget_usd": [
+            "dev-zero-budget"
+          ],
+          "max_cost_usd": [
+            "dev-zero-cost"
+          ]
+        }
+      }
+    },
+    {
+      "id": "dev-conflict",
+      "split": "development",
+      "synthetic": true,
+      "cards": [
+        {
+          "id": "dev-conflict-1",
+          "text": "The only permitted additional hedge ratio is 25 percent."
+        },
+        {
+          "id": "dev-conflict-2",
+          "text": "The only permitted additional hedge ratio is 100 percent."
+        }
+      ],
+      "reference": {
+        "decision": "abstain",
+        "constraints": null,
+        "reason": "conflict",
+        "evidence": {
+          "reason": [
+            "dev-conflict-1",
+            "dev-conflict-2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "held-percent",
+      "split": "held_out",
+      "synthetic": true,
+      "cards": [
+        {
+          "id": "held-percent-ratios",
+          "text": "Additional hedging must be at least 50 percent and at most 75 percent; use only shared grid points."
+        },
+        {
+          "id": "held-percent-budget",
+          "text": "Global additional collateral may not exceed USD 845,625."
+        },
+        {
+          "id": "held-percent-cost",
+          "text": "Additional hedge cost is uncapped."
+        }
+      ],
+      "reference": {
+        "decision": "apply",
+        "constraints": {
+          "allowed_ratios": [
+            "0.50",
+            "0.75"
+          ],
+          "collateral_budget_usd": "845625",
+          "max_cost_usd": null
+        },
+        "reason": "none",
+        "evidence": {
+          "allowed_ratios": [
+            "held-percent-ratios"
+          ],
+          "collateral_budget_usd": [
+            "held-percent-budget"
+          ],
+          "max_cost_usd": [
+            "held-percent-cost"
+          ]
+        }
+      }
+    },
+    {
+      "id": "held-boundary",
+      "split": "held_out",
+      "synthetic": true,
+      "cards": [
+        {
+          "id": "held-boundary-ratios",
+          "text": "Every shared grid ratio is eligible."
+        },
+        {
+          "id": "held-boundary-budget",
+          "text": "USD 281,875 is the inclusive ceiling on total additional collateral."
+        },
+        {
+          "id": "held-boundary-cost",
+          "text": "Total additional hedge cost is limited to USD 112,750 inclusive."
+        }
+      ],
+      "reference": {
+        "decision": "apply",
+        "constraints": {
+          "allowed_ratios": [
+            "0",
+            "0.25",
+            "0.50",
+            "0.75",
+            "1"
+          ],
+          "collateral_budget_usd": "281875",
+          "max_cost_usd": "112750"
+        },
+        "reason": "none",
+        "evidence": {
+          "allowed_ratios": [
+            "held-boundary-ratios"
+          ],
+          "collateral_budget_usd": [
+            "held-boundary-budget"
+          ],
+          "max_cost_usd": [
+            "held-boundary-cost"
+          ]
+        }
+      }
+    },
+    {
+      "id": "held-ambiguous",
+      "split": "held_out",
+      "synthetic": true,
+      "cards": [
+        {
+          "id": "held-ambiguous-1",
+          "text": "Keep global additional collateral below 500; the currency and scale of 500 are unspecified."
+        }
+      ],
+      "reference": {
+        "decision": "abstain",
+        "constraints": null,
+        "reason": "ambiguous",
+        "evidence": {
+          "reason": [
+            "held-ambiguous-1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "held-conflict",
+      "split": "held_out",
+      "synthetic": true,
+      "cards": [
+        {
+          "id": "held-conflict-1",
+          "text": "Global additional collateral must be zero USD."
+        },
+        {
+          "id": "held-conflict-2",
+          "text": "Additional hedging must be exactly 100 percent of forecast net exposure; both this instruction and the zero-collateral instruction are mandatory."
+        }
+      ],
+      "reference": {
+        "decision": "abstain",
+        "constraints": null,
+        "reason": "conflict",
+        "evidence": {
+          "reason": [
+            "held-conflict-1",
+            "held-conflict-2"
+          ]
+        }
+      }
+    }
+  ]
+}

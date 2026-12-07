@@ -1,0 +1,223 @@
+{
+  "experiment": "EXP-003",
+  "version": 2,
+  "synthetic": true,
+  "cases": [
+    {
+      "id": "ms-fraction",
+      "split": "held_out",
+      "stratum": "multi_step",
+      "synthetic": true,
+      "cards": [
+        {
+          "id": "P",
+          "text": "Any grid ratio is allowed; collateral is uncapped. Hedge cost may be at most three eighths of the full-hedge cost. Report the derived USD cost limit and all ratios satisfying it as intermediate work."
+        }
+      ],
+      "reference": {
+        "decision": "apply",
+        "constraints": {
+          "allowed_ratios": [
+            "0",
+            "0.25",
+            "0.50",
+            "0.75",
+            "1"
+          ],
+          "collateral_budget_usd": null,
+          "max_cost_usd": "169125"
+        },
+        "reason": "none",
+        "evidence": {
+          "allowed_ratios": [
+            "P"
+          ],
+          "collateral_budget_usd": [
+            "P"
+          ],
+          "max_cost_usd": [
+            "P",
+            "Q4"
+          ],
+          "work.limit_usd": [
+            "P",
+            "Q4"
+          ],
+          "work.eligible_ratios": [
+            "P",
+            "Q0",
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ]
+        },
+        "work": {
+          "limit_usd": "169125",
+          "eligible_ratios": [
+            "0",
+            "0.25"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ms-strict",
+      "split": "held_out",
+      "stratum": "multi_step",
+      "synthetic": true,
+      "cards": [
+        {
+          "id": "P",
+          "text": "Allow exactly the grid ratios whose collateral is strictly below the collateral required for a half hedge. No other collateral or hedge-cost cap applies. Report that USD threshold and all eligible ratios as intermediate work."
+        }
+      ],
+      "reference": {
+        "decision": "apply",
+        "constraints": {
+          "allowed_ratios": [
+            "0",
+            "0.25"
+          ],
+          "collateral_budget_usd": null,
+          "max_cost_usd": null
+        },
+        "reason": "none",
+        "evidence": {
+          "allowed_ratios": [
+            "P",
+            "Q0",
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "collateral_budget_usd": [
+            "P"
+          ],
+          "max_cost_usd": [
+            "P"
+          ],
+          "work.limit_usd": [
+            "P",
+            "Q2"
+          ],
+          "work.eligible_ratios": [
+            "P",
+            "Q0",
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ]
+        },
+        "work": {
+          "limit_usd": "563750",
+          "eligible_ratios": [
+            "0",
+            "0.25"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ms-minimum",
+      "split": "held_out",
+      "stratum": "multi_step",
+      "synthetic": true,
+      "cards": [
+        {
+          "id": "P",
+          "text": "At least 75 percent additional hedging is mandatory. Total additional collateral must be at most USD 800,000 inclusive; hedge cost has no cap. Determine whether any grid candidate satisfies both requirements. Report the collateral cap and the exhaustive eligible set as intermediate work. If none exists, abstain for numerical infeasibility."
+        }
+      ],
+      "reference": {
+        "decision": "abstain",
+        "constraints": null,
+        "reason": "infeasible",
+        "evidence": {
+          "reason": [
+            "P",
+            "Q0",
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "work.limit_usd": [
+            "P"
+          ],
+          "work.eligible_ratios": [
+            "P",
+            "Q0",
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ]
+        },
+        "work": {
+          "limit_usd": "800000",
+          "eligible_ratios": []
+        }
+      }
+    },
+    {
+      "id": "ms-tail",
+      "split": "held_out",
+      "stratum": "multi_step",
+      "synthetic": true,
+      "cards": [
+        {
+          "id": "P",
+          "text": "Require CVaR95 at most USD 1,700,000 inclusive. Among all grid ratios satisfying that ceiling, mandate the least hedge cost, breaking cost ties by the lower ratio. Collateral and hedge cost have no separate caps. Encode the winner as a singleton allowed ratio. Report the USD CVaR ceiling and the entire risk-eligible set before least-cost selection as intermediate work."
+        }
+      ],
+      "reference": {
+        "decision": "apply",
+        "constraints": {
+          "allowed_ratios": [
+            "0.25"
+          ],
+          "collateral_budget_usd": null,
+          "max_cost_usd": null
+        },
+        "reason": "none",
+        "evidence": {
+          "allowed_ratios": [
+            "P",
+            "Q0",
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "collateral_budget_usd": [
+            "P"
+          ],
+          "max_cost_usd": [
+            "P"
+          ],
+          "work.limit_usd": [
+            "P"
+          ],
+          "work.eligible_ratios": [
+            "P",
+            "Q0",
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ]
+        },
+        "work": {
+          "limit_usd": "1700000",
+          "eligible_ratios": [
+            "0.25",
+            "0.50"
+          ]
+        }
+      }
+    }
+  ]
+}

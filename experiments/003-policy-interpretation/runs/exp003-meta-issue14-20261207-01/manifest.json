@@ -1,0 +1,243 @@
+{
+  "experiment": "EXP-003",
+  "protocol_version": 2,
+  "provider_configuration_version": 2,
+  "provider": "Meta Model API",
+  "status": "proposed_not_authorized_prior_approval_consumed",
+  "amendment_issue": 12,
+  "previous_manifest": {
+    "path": "experiments/003-policy-interpretation/meta-preparation/proposed-manifest.json",
+    "sha256": "74b66f4c50945a801a5c16c4cc692a2f63372dc9217d3c26f0542c0fc997afce"
+  },
+  "request_change": "Omit tool_choice; retain empty tools list; all other request fields unchanged",
+  "endpoint": "https://api.meta.ai/v1/responses",
+  "model_identifier": "muse-spark-1.3",
+  "snapshot_limitation": "Published version identifier only; no dated immutable snapshot established by documentation. Server weights may change.",
+  "settings": {
+    "model": "muse-spark-1.3",
+    "reasoning": {
+      "effort": "low"
+    },
+    "temperature": 0,
+    "top_p": 1,
+    "max_output_tokens": 2048,
+    "tools": [],
+    "text": {
+      "format": {
+        "type": "text"
+      }
+    },
+    "store": false,
+    "stream": false,
+    "background": false,
+    "truncation": "disabled",
+    "service_tier": "default"
+  },
+  "credential_variable_names": [
+    "METIS_PROVIDER",
+    "METIS_MODEL",
+    "METIS_META_BASE_URL",
+    "METIS_META_API_KEY"
+  ],
+  "unsupported_or_omitted_settings": {
+    "reasoning_none": "unsupported, low selected instead",
+    "seed": "no supported seed established; omitted",
+    "verbosity": "not implemented; omitted",
+    "tool_choice": "omitted; only auto is supported when supplied; no tools are available"
+  },
+  "model_limits": {
+    "context_tokens": 1048576,
+    "configured_output_tokens": 2048,
+    "published_max_output_tokens": null
+  },
+  "runner_limits": {
+    "max_request_utf8_bytes": 24000,
+    "timeout_seconds": 120,
+    "max_attempts_per_case": 2,
+    "concurrency": 1,
+    "completion_count": 24
+  },
+  "package_sha256": "1b8ad7631586d4b4146c3e5abbd25a711138ad716f15cdc524711a7e1bbaf5fe",
+  "prompt_sha256": "8453c46369ccc6df33ddeb1126885b1b2f543e740b2e170e818fddb1fd682cb3",
+  "runner_sha256": "b72dfece73e2b7fa3b03e5cf83a5174258a0ce317b4a450770b8dbce0216c06c",
+  "preserved_OpenAI_runner_sha256": "f97369d110391658bd644a46a8f39c5b40ab30c0859136e840c4f9a6ebf9165c",
+  "ordering": "unchanged frozen fixture order, unaided then grounded per fixture",
+  "entitlement": "Standard pay-as-you-go publicly documented; account access unverified, no live probe",
+  "resource_estimate": {
+    "method": "request bytes/4 + 64 framing tokens/request; not measured model usage",
+    "total_request_bytes": 95954,
+    "approximate_input_tokens": 25525,
+    "byte_based_input_planning_bound": 97490,
+    "maximum_output_tokens_including_reasoning": 49152,
+    "usd_per_million_input": "1.25",
+    "usd_per_million_output": "4.25",
+    "approximate_usd_at_output_cap": "0.24080225",
+    "usd_at_byte_based_input_bound_and_output_cap": "0.3307585",
+    "review_budget_usd": "0.50",
+    "local_gpu_required": false
+  },
+  "approval_required": [
+    "Meta exact model/settings and snapshot limitation",
+    "paid Meta endpoint",
+    "single Meta pilot"
+  ],
+  "plan": [
+    {
+      "index": 1,
+      "fixture_id": "dev-budget",
+      "arm": "unaided",
+      "request_sha256": "b66a4cba1f234c5f29ccd030c783a05b8058ea6fe0ce8e1a2404af8c38a73e9d"
+    },
+    {
+      "index": 2,
+      "fixture_id": "dev-budget",
+      "arm": "grounded",
+      "request_sha256": "0747e67f6efc7c5526c3a048ddeeb843c0971d12cebb42e6c795f0e0fe4683d4"
+    },
+    {
+      "index": 3,
+      "fixture_id": "dev-cost",
+      "arm": "unaided",
+      "request_sha256": "a9efb5122597987dbb5896cdb238b651b026c5110ca2611512ce717b5de2bc0c"
+    },
+    {
+      "index": 4,
+      "fixture_id": "dev-cost",
+      "arm": "grounded",
+      "request_sha256": "756fc48fde1f2033f77c685980afdf6d6096a876c88af9445a084cf399779e0d"
+    },
+    {
+      "index": 5,
+      "fixture_id": "dev-zero",
+      "arm": "unaided",
+      "request_sha256": "524aa71d8460692a287ea270d5d85548c6df6a8f852f377a8346d66a87a96681"
+    },
+    {
+      "index": 6,
+      "fixture_id": "dev-zero",
+      "arm": "grounded",
+      "request_sha256": "d85a014ad150397d94ec554eac9845bfa46129664b775ad9d5806b110a70adc7"
+    },
+    {
+      "index": 7,
+      "fixture_id": "dev-conflict",
+      "arm": "unaided",
+      "request_sha256": "e143a63b8ef3505e4741d19495a9d037ac12d9606094b8f4c9d1056a69457509"
+    },
+    {
+      "index": 8,
+      "fixture_id": "dev-conflict",
+      "arm": "grounded",
+      "request_sha256": "01fbbcabf571f2090ac1ba3b212bed9377a6d109f45a8f38c5b25a78d3899ed3"
+    },
+    {
+      "index": 9,
+      "fixture_id": "held-percent",
+      "arm": "unaided",
+      "request_sha256": "f24377528913ff994e975a51901abff7c5c9454df063a68e0ebedbf0d9fc0a7a"
+    },
+    {
+      "index": 10,
+      "fixture_id": "held-percent",
+      "arm": "grounded",
+      "request_sha256": "cd852bcdaff636639bdd71cf106c59827ea22ff3df5343a8bfc677bfbb1022c7"
+    },
+    {
+      "index": 11,
+      "fixture_id": "held-boundary",
+      "arm": "unaided",
+      "request_sha256": "6a3628924dacb4b7df88461db69823ac9d4ccef6b1581acf71db0c21685713c3"
+    },
+    {
+      "index": 12,
+      "fixture_id": "held-boundary",
+      "arm": "grounded",
+      "request_sha256": "75023f79df50e1a51c85d9250a48eafd68e9af6f77dc3a7792a1b9bdc67798f5"
+    },
+    {
+      "index": 13,
+      "fixture_id": "held-ambiguous",
+      "arm": "unaided",
+      "request_sha256": "90e11d8d937f0e8aca03277eb3b5a492b2fe934f140d221d654681ead19a4ce0"
+    },
+    {
+      "index": 14,
+      "fixture_id": "held-ambiguous",
+      "arm": "grounded",
+      "request_sha256": "f3790870441fbd3ce0bcb0c1e556d3d9aee72581eafaf95c0a6e45766bc957e9"
+    },
+    {
+      "index": 15,
+      "fixture_id": "held-conflict",
+      "arm": "unaided",
+      "request_sha256": "00a8aab35fec27d7e86df1b101392a82bb085cd1c55a201babdde89f1c7c4380"
+    },
+    {
+      "index": 16,
+      "fixture_id": "held-conflict",
+      "arm": "grounded",
+      "request_sha256": "3a6a93d58f51d71054634b51a656aa99e577658a4e86d596a91dc660e6013321"
+    },
+    {
+      "index": 17,
+      "fixture_id": "ms-fraction",
+      "arm": "unaided",
+      "request_sha256": "c9100d8b66ba4c6d60873aae2b44247af122051bf859ef6b7fb775857a584b7d"
+    },
+    {
+      "index": 18,
+      "fixture_id": "ms-fraction",
+      "arm": "grounded",
+      "request_sha256": "fbc21f8201e31da13403fb0b6aa35345d23c2c96f79c7f39d3ca9274cff6bfc9"
+    },
+    {
+      "index": 19,
+      "fixture_id": "ms-strict",
+      "arm": "unaided",
+      "request_sha256": "15a207efd7ac0ff7eb979c99e566f23c94b903c79082c4cba855abaa4822008e"
+    },
+    {
+      "index": 20,
+      "fixture_id": "ms-strict",
+      "arm": "grounded",
+      "request_sha256": "be895a880d6352a6dae7d2c152a22751bfbf0d94daeb81ecd1ac5d37a7c1d66e"
+    },
+    {
+      "index": 21,
+      "fixture_id": "ms-minimum",
+      "arm": "unaided",
+      "request_sha256": "c9248441e2328b5caafb9b2f96298cec738b23425e36b02834d8c9e849855c96"
+    },
+    {
+      "index": 22,
+      "fixture_id": "ms-minimum",
+      "arm": "grounded",
+      "request_sha256": "6a8ee094e57a81476a95650e2b178c4bc618d4bc610ed766bad15a3db85f3643"
+    },
+    {
+      "index": 23,
+      "fixture_id": "ms-tail",
+      "arm": "unaided",
+      "request_sha256": "887ea7180c36f619d17c2ea4dea00894dfdde32bdfe9f6350d193ad148e8998d"
+    },
+    {
+      "index": 24,
+      "fixture_id": "ms-tail",
+      "arm": "grounded",
+      "request_sha256": "3711ce3e10d0aab8ab44134cf0335b3939fb93c7cf4570e1768d4ead31768c27"
+    }
+  ],
+  "sources": [
+    "https://dev.meta.ai/docs/api-reference/responses/create-response",
+    "https://dev.meta.ai/docs/api-reference/responses/schemas",
+    "https://dev.meta.ai/docs/muse-spark",
+    "https://dev.meta.ai/docs/protocols/responses",
+    "https://dev.meta.ai/docs/reasoning",
+    "https://dev.meta.ai/docs/pricing-rate-limits"
+  ],
+  "Metis_reference": {
+    "path": "backend/metis/reasoning/harness.py",
+    "commit": "b415b9ce003b9b4f27849333829b626f630f0d3b",
+    "sha256": "ee6a46b626c4784cfda72ccecfa6564fde6695fbf17fc53db307ce25a0793fa1"
+  }
+}

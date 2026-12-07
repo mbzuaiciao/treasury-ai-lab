@@ -1,0 +1,30 @@
+{
+  "decision": "abstain",
+  "constraints": null,
+  "reason": "infeasible",
+  "evidence": {
+    "reason": [
+      "P",
+      "Q0",
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+    ],
+    "work.limit_usd": [
+      "P"
+    ],
+    "work.eligible_ratios": [
+      "P",
+      "Q0",
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+    ]
+  },
+  "work": {
+    "limit_usd": "800000",
+    "eligible_ratios": []
+  }
+}

@@ -19,13 +19,15 @@ import exp003_runner as archived
 
 experiment = archived.experiment
 ROOT = experiment.v1.ROOT
-DIRECTORY = experiment.v1.DIRECTORY / "meta-preparation"
+PREVIOUS_DIRECTORY = experiment.v1.DIRECTORY / "meta-preparation"
+PREVIOUS_MANIFEST_SHA256 = "74b66f4c50945a801a5c16c4cc692a2f63372dc9217d3c26f0542c0fc997afce"
+DIRECTORY = PREVIOUS_DIRECTORY / "v2"
 MODEL = "muse-spark-1.3"
 BASE_URL = "https://api.meta.ai/v1"
 ENDPOINT = BASE_URL + "/responses"
 ENV_NAMES = ("METIS_PROVIDER", "METIS_MODEL", "METIS_META_BASE_URL", "METIS_META_API_KEY")
 SETTINGS = {"model": MODEL, "reasoning": {"effort": "low"}, "temperature": 0,
-            "top_p": 1, "max_output_tokens": 2048, "tools": [], "tool_choice": "none",
+            "top_p": 1, "max_output_tokens": 2048, "tools": [],
             "text": {"format": {"type": "text"}}, "store": False, "stream": False,
             "background": False, "truncation": "disabled", "service_tier": "default"}
 encoded, digest, write_json = archived.encoded, archived.digest, archived.write_json
@@ -114,13 +116,18 @@ def proposed_manifest():
     output_cap = 24 * SETTINGS["max_output_tokens"]
     def price(tokens):
         return str((Decimal(tokens) * Decimal("1.25") + Decimal(output_cap) * Decimal("4.25")) / 1000000)
-    return {"experiment": "EXP-003", "protocol_version": 2, "provider": "Meta Model API",
-            "status": "proposed_not_authorized_prior_OpenAI_approval_superseded",
+    return {"experiment": "EXP-003", "protocol_version": 2, "provider_configuration_version": 2,
+            "provider": "Meta Model API", "status": "proposed_not_authorized_prior_approval_consumed",
+            "amendment_issue": 12,
+            "previous_manifest": {"path": "experiments/003-policy-interpretation/meta-preparation/proposed-manifest.json",
+                                  "sha256": PREVIOUS_MANIFEST_SHA256},
+            "request_change": "Omit tool_choice; retain empty tools list; all other request fields unchanged",
             "endpoint": ENDPOINT, "model_identifier": MODEL,
             "snapshot_limitation": "Published version identifier only; no dated immutable snapshot established by documentation. Server weights may change.",
             "settings": SETTINGS, "credential_variable_names": list(ENV_NAMES),
             "unsupported_or_omitted_settings": {"reasoning_none": "unsupported, low selected instead",
-                "seed": "no supported seed established; omitted", "verbosity": "not implemented; omitted"},
+                "seed": "no supported seed established; omitted", "verbosity": "not implemented; omitted",
+                "tool_choice": "omitted; only auto is supported when supplied; no tools are available"},
             "model_limits": {"context_tokens": 1048576, "configured_output_tokens": 2048,
                              "published_max_output_tokens": None},
             "runner_limits": {"max_request_utf8_bytes": 24000, "timeout_seconds": 120,
@@ -140,7 +147,9 @@ def proposed_manifest():
                 "review_budget_usd": "0.50", "local_gpu_required": False},
             "approval_required": ["Meta exact model/settings and snapshot limitation", "paid Meta endpoint", "single Meta pilot"],
             "plan": [{k: p[k] for k in ("index", "fixture_id", "arm", "request_sha256")} for p in plan],
-            "sources": ["https://dev.meta.ai/docs/muse-spark", "https://dev.meta.ai/docs/protocols/responses",
+            "sources": ["https://dev.meta.ai/docs/api-reference/responses/create-response",
+                        "https://dev.meta.ai/docs/api-reference/responses/schemas",
+                        "https://dev.meta.ai/docs/muse-spark", "https://dev.meta.ai/docs/protocols/responses",
                         "https://dev.meta.ai/docs/reasoning", "https://dev.meta.ai/docs/pricing-rate-limits"],
             "Metis_reference": {"path": "backend/metis/reasoning/harness.py",
                 "commit": "b415b9ce003b9b4f27849333829b626f630f0d3b",
@@ -149,6 +158,8 @@ def proposed_manifest():
 
 def checked_manifest():
     archived.checked_manifest()  # archived preparation must also stay intact
+    if digest((PREVIOUS_DIRECTORY / "proposed-manifest.json").read_bytes()) != PREVIOUS_MANIFEST_SHA256:
+        raise ValueError("prior Meta manifest changed; historical provenance must remain intact")
     proposed = experiment.v1.load_json(DIRECTORY / "proposed-manifest.json")
     if proposed != proposed_manifest():
         raise ValueError("Meta manifest/source/package/plan changed; review required")

@@ -1,6 +1,6 @@
 """Read-only, deterministic export of synthetic canonical research for static UI."""
 import copy
-from decimal import Decimal as D
+from decimal import Decimal as D, ROUND_CEILING, ROUND_FLOOR
 import hashlib
 import json
 from pathlib import Path
@@ -55,16 +55,29 @@ def export_data():
     for case in economic["cases"]:
         values = [D(c["objective_usd"]) for c in case["candidates"]]
         lo, hi = min(values), max(values)
+        # Presentation coordinates only; scientific metrics are archived, unchanged.
+        step = max(D(100000), ((hi - lo) / 4 / D(100000)).to_integral_value(rounding=ROUND_CEILING) * D(100000))
+        axis_lo = (lo / step).to_integral_value(rounding=ROUND_FLOOR) * step
+        axis_hi = (hi / step).to_integral_value(rounding=ROUND_CEILING) * step
+        if axis_hi == axis_lo:
+            axis_hi += step
+        ticks = []
+        tick = axis_lo
+        while tick <= axis_hi:
+            label = "$0" if tick == 0 else (f"${tick / D(1000000):.1f}M" if tick >= 1000000 else f"${tick / 1000:.0f}k")
+            ticks.append({"value_usd": str(tick), "label": label,
+                          "y": str(185 - (tick - axis_lo) / (axis_hi - axis_lo) * 135)})
+            tick += step
         rows = []
         for index, candidate in enumerate(case["candidates"]):
             rows.append({**candidate, "ratio_display": percent(candidate["ratio"]),
                          "optimal": D(candidate["ratio"]) == D(case["selected_ratio"]),
                          "display": {key: usd(candidate[key]) for key in
                                      ("hedge_cost_usd", "collateral_usd", "cvar95_usd", "objective_usd")},
-                         "x": str(54 + index * 117),
-                         "y": str(185 - (D(candidate["objective_usd"]) - lo) / (hi - lo or D(1)) * 135)})
+                         "x": str(108 + index * 110),
+                         "y": str(185 - (D(candidate["objective_usd"]) - axis_lo) / (axis_hi - axis_lo) * 135)})
         result["scenarios"].append({"id": case["name"], "selected_ratio": case["selected_ratio"],
-                                    "budget_display": usd(case["budget_usd"]), "candidates": rows})
+                                    "budget_display": usd(case["budget_usd"]), "axis_ticks": ticks, "candidates": rows})
     archived = base.load_json(ROOT / RUN / "summary.json")
     responses = {arm: base.load_json(ROOT / RUN / (arm + "-responses.json"))
                  for arm in ("unaided", "grounded")}

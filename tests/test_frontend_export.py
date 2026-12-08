@@ -31,6 +31,25 @@ class FrontendExportTests(unittest.TestCase):
         self.assertEqual(self.data["gross_exposure_display"], "$22.55M")
         self.assertEqual(self.data["economic_optimum_display"], "25%")
 
+    def test_chart_ticks_and_points_share_each_scenario_usd_scale(self):
+        from decimal import Decimal as D
+        for scenario in self.data["scenarios"]:
+            ticks = scenario["axis_ticks"]
+            low, high = D(ticks[0]["value_usd"]), D(ticks[-1]["value_usd"])
+            self.assertEqual(D(ticks[0]["y"]), 185)
+            self.assertEqual(D(ticks[-1]["y"]), 50)
+            for candidate in scenario["candidates"]:
+                value, y = D(candidate["objective_usd"]), D(candidate["y"])
+                self.assertLessEqual(low, value)
+                self.assertLessEqual(value, high)
+                self.assertAlmostEqual(value, low + (185 - y) / 135 * (high - low))
+            if scenario["id"] == "certain_costless_unconstrained":
+                self.assertEqual(ticks[0]["label"], "$0")
+                self.assertEqual(ticks[-1]["label"], "$1.2M")
+            else:
+                self.assertEqual(ticks[0]["label"], "$800k")
+                self.assertEqual(ticks[-1]["label"], "$1.8M")
+
     def test_all_24_answers_and_scores_are_archived_not_regenerated(self):
         summary = exporter.base.load_json(ROOT / exporter.RUN / "summary.json")
         for arm in ("unaided", "grounded"):

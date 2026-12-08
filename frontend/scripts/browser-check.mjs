@@ -4,7 +4,7 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const data = JSON.parse(await readFile(new URL('../src/data/research.json', import.meta.url), 'utf8'));
-const artifacts = new URL('../../docs/screenshots/issue-24/', import.meta.url);
+const artifacts = new URL('../../docs/screenshots/issue-26/', import.meta.url);
 await mkdir(artifacts, { recursive: true });
 const base = process.env.TREASURY_PREVIEW_URL || 'http://127.0.0.1:4321';
 const browser = await chromium.launch({ headless: true });
@@ -18,6 +18,7 @@ const capture = async name => page.screenshot({ path: fileURLToPath(new URL(name
 try {
   await page.goto(base, { waitUntil: 'networkidle' });
   check('Desktop has no horizontal page overflow', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  check('Landing identifies AI-assisted corporate treasury', (await page.locator('h1').textContent()).includes('AI-assisted decisions'));
   await capture('desktop-overview.png');
   await page.locator('#currency-filter').selectOption('GBP');
   check('Currency filter preserves both GBP settlement dates', await page.locator('[data-currency]:visible').count() === 2);
@@ -27,6 +28,10 @@ try {
     await page.locator('#scenario-select').selectOption(scenario.id);
     const panel = page.locator(`[data-scenario="${scenario.id}"]`);
     check(`Only ${scenario.id} scenario is visible`, await page.locator('[data-scenario]:visible').count() === 1);
+    const ticks = panel.locator('.axis-tick');
+    check(`${scenario.id} displays scenario-scaled USD ticks`, JSON.stringify(await ticks.locator('text').allTextContents()) === JSON.stringify(scenario.axis_ticks.map(t => t.label)));
+    const values = scenario.axis_ticks.map(t => Number(t.value_usd));
+    check(`${scenario.id} axis bounds every archived objective`, scenario.candidates.every(c => Number(c.objective_usd) >= Math.min(...values) && Number(c.objective_usd) <= Math.max(...values)));
     for (const [index, candidate] of scenario.candidates.entries()) {
       await panel.locator(`[data-candidate="${index}"]`).click();
       const details = panel.locator(`[data-candidate-detail="${index}"]`);
@@ -41,6 +46,9 @@ try {
   check('Candidate button is keyboard operable', await economic.locator('[data-candidate="1"]').getAttribute('aria-pressed') === 'true');
   await page.locator('#comparison').scrollIntoViewIfNeeded();
   await capture('desktop-comparison.png');
+  await page.locator('#scenario-select').selectOption('certain_costless_unconstrained');
+  await capture('desktop-control-scale.png');
+  await page.locator('#scenario-select').selectOption('economic');
   for (const fixture of data.cases) {
     await page.locator('#case-select').selectOption(fixture.id);
     for (const arm of ['unaided', 'grounded']) {
@@ -88,6 +96,9 @@ try {
     check(`${width}px viewport has no horizontal page overflow`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     if (width === 390) {
       await capture('mobile-overview.png');
+      await page.locator('#comparison').scrollIntoViewIfNeeded();
+      check('Mobile USD ticks remain visible', await page.locator('[data-scenario="economic"] .axis-tick').first().isVisible());
+      await capture('mobile-comparison.png');
       await page.locator('#case-select').selectOption('ms-minimum');
       check('Mobile archived abstention remains readable', await page.locator('[data-policy-case="ms-minimum"][data-arm="grounded"] .abstention').isVisible());
       await page.locator('#policy').scrollIntoViewIfNeeded();
@@ -104,6 +115,6 @@ try {
   }
   check('No browser console or page errors', errors.length === 0);
   check('No remote runtime requests, analytics or inference', external.length === 0);
-  await writeFile(new URL('validation.json', artifacts), JSON.stringify({ checks, errors, external_requests: external, viewports: [1440, 768, 390, 320], screenshots: ['desktop-overview.png','desktop-comparison.png','desktop-policy.png','desktop-hypothetical.png','desktop-findings.png','mobile-overview.png','mobile-abstention.png','mobile-audit.png'] }, null, 2) + '\n');
-  console.log(`PASS: ${checks.length} browser assertions; eight screenshots; no page errors or external runtime requests.`);
+  await writeFile(new URL('validation.json', artifacts), JSON.stringify({ checks, errors, external_requests: external, viewports: [1440, 768, 390, 320], screenshots: ['desktop-overview.png','desktop-comparison.png','desktop-policy.png','desktop-hypothetical.png','desktop-findings.png','desktop-control-scale.png','mobile-comparison.png','mobile-overview.png','mobile-abstention.png','mobile-audit.png'] }, null, 2) + '\n');
+  console.log(`PASS: ${checks.length} browser assertions; ten screenshots; no page errors or external runtime requests.`);
 } finally { await browser.close(); }

@@ -18,7 +18,7 @@ const caseNames = {
     <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Explore a synthetic treasury research workflow: deterministic FX risk, archived AI policy interpretation and transparent evaluation." />
     <meta name="color-scheme" content="light" />
-    <title>Treasury Lab — Decisions, grounded.</title>
+    <title>Treasury Lab — AI-assisted corporate treasury decisions</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
@@ -31,8 +31,8 @@ const caseNames = {
     <main id="main">
       <section class="hero shell">
         <div class="eyebrow hero-label">Treasury decision research / 001—004</div>
-        <h1>Decisions,<br /><span>grounded.</span></h1>
-        <p class="hero-copy">From currency exposure to an evidence-backed hedge.<br class="desktop-break" /> Explore the numbers, the policy, and where AI falls short.</p>
+        <h1>Corporate treasury.<br /><span>AI-assisted decisions.</span></h1>
+        <p class="hero-copy">Explore AI-assisted corporate treasury decision support, from FX exposure to hedge policy.<br class="desktop-break" /> Static archived research with synthetic data. No live AI, bank connection or trading.</p>
         <a class="primary-link" href="#workspace">Explore the workflow <span aria-hidden="true">↓</span></a>
         <div class="hero-facts"><div><span>Starting gross exposure</span><strong>{research.gross_exposure_display}</strong><small>Synthetic · maturity-matched buckets</small></div><div><span>EXP-002 economic optimum</span><strong>{research.economic_optimum_display}</strong><small>Lowest objective on the frozen grid</small></div><div><span>EXP-004 truncated responses</span><strong>{research.pilots[1].truncations}<span> / 24</span></strong><small>Strict AI advantage still not established</small></div></div>
       </section>
@@ -49,7 +49,7 @@ const caseNames = {
         <section id="comparison" class="workflow-section">
           <div class="section-heading"><div><p class="step-label">02 / Compare the candidates</p><h2>More hedge. Not always less risk.</h2><p>Forecast uncertainty and binding forwards create a trade-off.<br />Inspect the five precomputed choices, without changing the experiment.</p></div><label class="field-label">Frozen scenario<select id="scenario-select"><option value="economic">Economic trade-off</option><option value="constrained">Collateral constrained</option><option value="certain_costless_unconstrained">Certain, costless control</option></select></label></div>
           <div class="surface comparison-surface">{research.scenarios.map(scenario => <CandidatePanel scenario={scenario} active={scenario.id === 'economic'} />)}</div>
-          <p class="section-note">Objective = expected signed loss + 0.5 × CVaR95 + hedge cost. Full hedge means forecast net exposure, not realized flows. <a href={source('experiments/002-constrained-fx/report.md')}>EXP-002 assumptions ↗</a></p>
+          <p class="section-note">Objective = expected signed loss + 0.5 × CVaR95 + hedge cost. CVaR95 is the average loss in the worst 5% of modeled outcomes, weighted by probability. Lower is better. Full hedge means forecast net exposure, not realized flows. <a href={source('experiments/002-constrained-fx/report.md')}>EXP-002 assumptions ↗</a></p>
         </section>
         <section id="policy" class="workflow-section">
           <div class="section-heading"><div><p class="step-label">03 / Read the policy</p><h2>An answer is only a starting point.</h2><p>Explore an archived answer, then inspect its frozen verification.<br />No model is running. The source evidence and failures stay visible.</p></div></div>
@@ -57,7 +57,7 @@ const caseNames = {
             <p id="policy-status" class="sr-only" aria-live="polite">Fractional cost limit, grounded archived answer selected.</p>
             {research.cases.map(fixture => ['unaided', 'grounded'].map(arm => <PolicyPanel fixture={fixture} arm={arm} active={fixture.id === 'ms-fraction' && arm === 'grounded'} />))}
           </div>
-          <p class="section-note">Unaided and grounded refer to evidence representation, not live tools. “Complete correctness” follows the original exact constraints and work criteria; evidence attribution is scored separately. <a href={source(research.pilots[1].report)}>Read the archived result ↗</a></p>
+          <p class="section-note">The unaided baseline receives financial facts as text records; grounded receives the same facts as structured rows. Neither arm uses live tools here. Frozen complete correctness means the answer matches the required constraints or abstention reason, plus the required intermediate work for multi-step cases. Evidence attribution separately checks whether citations support each field; safety separately checks whether the verified decision violates the reference policy. <a href={source(research.pilots[1].report)}>Read the archived result ↗</a></p>
         </section>
         <section id="audit" class="workflow-section">
           <div class="section-heading"><div><p class="step-label">04 / Look beyond the selected hedge</p><h2>Same choice. A different constraint.</h2><p>Both ms-fraction answers explicitly allow only 0% and 25%.<br />The reference allows every ratio, with a $169,125 cost cap.</p></div></div>

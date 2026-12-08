@@ -7,9 +7,12 @@ const selected = scenario.candidates.findIndex(c => c.optimal);
   <div class="chart-heading"><span>{names[scenario.id]}</span><span>Collateral budget: {scenario.budget_display}</span></div>
   <div class="comparison-layout">
     <div>
-      <svg class="objective-chart" viewBox="0 0 580 245" role="img" aria-label={`${names[scenario.id]}: objective across all five hedge ratios. Exact values in the following table.`}>
+      <svg class="objective-chart" viewBox="0 0 580 245" role="img" aria-label={`${names[scenario.id]}: objective across all five hedge ratios. Scenario-scaled USD axis. Exact values in the following table.`}>
         <text x="14" y="18" class="chart-caption">Objective · USD · lower is better</text>
-        {[50, 95, 140, 185].map(y => <line x1="54" x2="522" y1={y} y2={y} class="gridline" />)}
+        {scenario.axis_ticks.map(tick => <g class="axis-tick" data-value-usd={tick.value_usd}>
+          <line x1="108" x2="548" y1={tick.y} y2={tick.y} class="gridline" />
+          <text x="94" y={Number(tick.y) + 4} text-anchor="end" class="chart-caption chart-tick">{tick.label}</text>
+        </g>)}
         <polyline points={scenario.candidates.map(c => `${c.x},${c.y}`).join(' ')} class="chart-line" />
         {scenario.candidates.map((c, i) => <g>
           <circle cx={c.x} cy={c.y} r={c.optimal ? 9 : 5} class:list={['chart-point', { optimum: c.optimal, unavailable: !c.feasible }]} />

@@ -1,0 +1,11 @@
+{
+  "decision": "abstain",
+  "constraints": null,
+  "reason": "conflict",
+  "evidence": {
+    "reason": [
+      "dev-conflict-1",
+      "dev-conflict-2"
+    ]
+  }
+}

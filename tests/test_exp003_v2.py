@@ -6,8 +6,9 @@ import sys
 import unittest
 from fractions import Fraction as F
 
-import exp003 as v1
-import exp003_v2 as v2
+from treasury_ai.provenance import historical_bytes
+from treasury_ai import exp003 as v1
+from treasury_ai import exp003_v2 as v2
 
 
 class AmendmentTests(unittest.TestCase):
@@ -232,8 +233,8 @@ class AmendmentTests(unittest.TestCase):
         for name in original:
             self.assertIn(name,manifest['sha256'])
             old=subprocess.check_output(['git','show','84d36c1:'+name],cwd=v1.ROOT)
-            self.assertEqual((v1.ROOT/name).read_bytes(),old,name)
-        command=[sys.executable,str(v1.ROOT/'exp003_v2.py'),'--self-check']
+            self.assertEqual(historical_bytes(name),old,name)
+        command=[sys.executable,'-m','treasury_ai.exp003_v2','--self-check']
         first=subprocess.check_output(command)
         self.assertEqual(first,subprocess.check_output(command))
         self.assertEqual(json.loads(first)['mode'],'offline_oracle_and_parity_self_check_not_model_results')

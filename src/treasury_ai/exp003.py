@@ -5,7 +5,9 @@ import json
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+from treasury_ai.provenance import verify_inventory
+
+ROOT = Path(__file__).resolve().parents[2]
 DIRECTORY = ROOT / "experiments/003-policy-interpretation"
 RESULTS = ROOT / "experiments/002-constrained-fx/results.json"
 FIELDS = ("allowed_ratios", "collateral_budget_usd", "max_cost_usd")
@@ -27,9 +29,7 @@ def load_json(path):
 
 def verify_freeze():
     manifest = load_json(DIRECTORY / "freeze.json")
-    for name, expected in manifest["sha256"].items():
-        if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != expected:
-            raise ValueError(f"frozen artifact changed: {name}")
+    verify_inventory(ROOT, manifest["sha256"])
     return manifest
 
 

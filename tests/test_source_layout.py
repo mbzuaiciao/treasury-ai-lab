@@ -14,24 +14,21 @@ finally:
 
 
 class SourceLayoutTests(unittest.TestCase):
-    def test_original_paths_and_calculations_remain_in_use(self):
-        import treasury
+    def test_implementations_physically_migrated_and_execution_disabled(self):
+        from treasury_ai import treasury
         self.assertIs(core.exposure, treasury.exposure)
-        self.assertIs(core.residual, treasury.residual)
-        self.assertIs(core.stress_usd, treasury.stress_usd)
-        for module, filename in (
-                (evaluation.stress, "scenarios.py"),
-                (evaluation.constrained_fx, "exp002.py"),
-                (evaluation.policy_v1, "exp003.py"),
-                (evaluation.policy_v2, "exp003_v2.py"),
-                (evaluation.constraint_audit, "audit_constraint_equivalence.py"),
-                (inference.original, "exp003_runner.py"),
-                (inference.meta, "exp003_meta_runner.py"),
-                (inference.output_budget, "exp004.py")):
-            self.assertEqual(Path(module.__file__).resolve(), ROOT / filename)
-        inference.original.checked_manifest()
-        inference.meta.checked_manifest()
-        inference.output_budget.checked_manifest()
+        for name in ("treasury", "scenarios", "exp002", "exp003", "exp003_v2",
+                     "audit_constraint_equivalence", "exp003_runner", "exp003_meta_runner", "exp004"):
+            self.assertFalse((ROOT / (name + ".py")).exists())
+            self.assertTrue((ROOT / "src/treasury_ai" / (name + ".py")).is_file())
+        for module in (inference.original, inference.meta, inference.output_budget):
+            with self.assertRaisesRegex(RuntimeError, "Historical runner only"):
+                module.checked_manifest()
+            with self.assertRaisesRegex(RuntimeError, "Historical runner only"):
+                module.check_approval(None)
+        for transport in (inference.original.OpenAITransport, inference.meta.MetaTransport):
+            with self.assertRaisesRegex(RuntimeError, "Live inference is disabled"):
+                transport({})
 
     def test_exp001_original_report_table(self):
         report = (ROOT / "experiments/001-fx-stress.md").read_text()

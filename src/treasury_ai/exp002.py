@@ -4,10 +4,10 @@ import json
 from decimal import Decimal as D
 from pathlib import Path
 
-from scenarios import CASHFLOWS, FORWARDS, RATES
-from treasury import exposure, stress_usd
+from treasury_ai.scenarios import CASHFLOWS, FORWARDS, RATES
+from treasury_ai.treasury import exposure, stress_usd
 
-DIRECTORY = Path(__file__).resolve().parent / "experiments/002-constrained-fx"
+DIRECTORY = Path(__file__).resolve().parents[2] / "experiments/002-constrained-fx"
 ZERO = D(0)
 
 

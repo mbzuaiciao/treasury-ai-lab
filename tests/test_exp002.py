@@ -2,10 +2,10 @@ import json
 import unittest
 from decimal import Decimal as D
 
-from exp002 import (DIRECTORY, evaluate, hedge_resources, new_hedges,
+from treasury_ai.exp002 import (DIRECTORY, evaluate, hedge_resources, new_hedges,
                     scenario_loss, select_candidate, weighted_cvar)
-from scenarios import CASHFLOWS, FORWARDS
-from treasury import exposure
+from treasury_ai.scenarios import CASHFLOWS, FORWARDS
+from treasury_ai.treasury import exposure
 
 
 class Exp002Tests(unittest.TestCase):

@@ -14,8 +14,8 @@ import time
 import urllib.error
 import urllib.request
 
-import exp003_v2 as experiment
-from exp003 import load_json, unique_object
+from treasury_ai import exp003_v2 as experiment
+from treasury_ai.exp003 import load_json, unique_object
 
 DIRECTORY = experiment.v1.DIRECTORY / "run-preparation"
 MODEL = "gpt-5.4-mini-2026-03-17"
@@ -104,6 +104,7 @@ def proposed_manifest():
 
 
 def checked_manifest():
+    raise RuntimeError("Historical runner only: use pinned checkout for offline verification; live execution is disabled")
     if sys.version_info < (3, 11):
         raise ValueError("CPython >=3.11 required")
     manifest = load_json(DIRECTORY / "proposed-manifest.json")
@@ -124,6 +125,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 class OpenAITransport:
     """Receives only a request body; never fixtures, references or repository paths."""
     def __init__(self, approval):
+        raise RuntimeError("Live inference is disabled in the migrated package")
         if not approval:
             raise ValueError("explicit investigator approval required")
         self.key = os.environ.get("OPENAI_API_KEY")
@@ -282,6 +284,7 @@ def run(output, transport, *, mock_only, approval=None, clock=utc_now, timer=tim
 
 
 def check_approval(path):
+    raise RuntimeError("Historical runner only: use pinned checkout for offline verification; live execution is disabled")
     """A procedural gate; an approval file cannot itself confer investigator authority."""
     approval = load_json(path)
     expected = digest((DIRECTORY / "proposed-manifest.json").read_bytes())
@@ -296,6 +299,7 @@ def check_approval(path):
 
 
 def main():
+    raise RuntimeError("Historical runner only: use pinned checkout for offline verification; live execution is disabled")
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--dry-run", action="store_true")

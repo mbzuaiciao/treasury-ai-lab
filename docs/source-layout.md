@@ -1,120 +1,94 @@
-# Python source layout and historical reproduction
+# Python source and historical reproduction
 
-Issue #17 introduces a small repository-local `src/treasury_ai` namespace. This is
-a mechanical, additive migration: **no historical file is moved or rewritten**.
-The current baseline is merged PR #22 at
-`4b197c80810f47f4c9d5980f8142e5db74cbbdf5`, containing EXP-004 and the constraint
-equivalence audit. The original root implementations remain the source of truth.
+Issue #26 physically moves all nine root implementations into `src/treasury_ai`.
+The package uses only the Python standard library at runtime. `uv_build` is the
+build backend; `uv.lock` locks the dependency-free project. Use a **full Git clone**
+with Python 3.11+ and uv. Offline provenance needs the original Git objects and
+repository research files; a wheel alone or a shallow/source ZIP is insufficient.
 
-## Inspected constraints and migration plan
-
-EXP-003 v1/v2 freezes pin the calculator, scenarios, evaluators, existing tests,
-README and other historical files. Later runner manifests pin source hashes,
-`__file__` paths and imports; EXP-004 also pins its runner and tests. Moving an
-implementation into `src` and putting a wrapper at its old path would invalidate
-these checks. Neither those hashes nor the integrity checks are changed here.
-
-The minimal safe layout adds these import surfaces for future repository code:
-
-| New path | Existing implementation exposed |
+| Source | Responsibility |
 | --- | --- |
-| `src/treasury_ai/core.py` | `treasury.py`: exposure, residual, stress_usd |
-| `src/treasury_ai/evaluation.py` | `scenarios` as stress; `exp002` as constrained_fx; `exp003` as policy_v1; `exp003_v2` as policy_v2; constraint audit as constraint_audit |
-| `src/treasury_ai/inference.py` | `exp003_runner` as original; `exp003_meta_runner` as meta; `exp004` as output_budget |
-| `src/treasury_ai/__init__.py` | Namespace documentation only; no eager imports |
+| `treasury.py`, `scenarios.py`, `exp002.py` | Decimal FX arithmetic, stress cases and constrained candidate evaluation |
+| `exp003.py`, `exp003_v2.py` | Frozen policy interpretation, packet parity and deterministic scoring |
+| `audit_constraint_equivalence.py` | Retrospective five-point feasible-set audit |
+| `exp003_runner.py`, `exp003_meta_runner.py`, `exp004.py` | Relocated historical runner implementations; execution disabled |
+| `core.py`, `evaluation.py`, `inference.py` | Small public import surfaces over the implementations above |
+| `provenance.py` | Explicit checks of original source hashes against pinned Git objects and current artifact bytes |
 
-These modules import existing objects; they contain no copied calculations,
-scoring, configuration, prompt or transport implementations. Original module
-identities and `__file__` locations remain intact. Importing runners does not
-instantiate a transport, load `.env` or perform inference; all existing approval,
-single-use, hash and credential checks remain in the original entry points.
+All source paths in this table are relative to `src/treasury_ai/`. No root Python
+implementation or compatibility wrapper remains. Calculations, financial
+objectives, prompts and scoring rules are unchanged. The root lookup and imports
+are adjusted for the package. Runner `main`, approval and manifest entry points,
+and live transport constructors reject execution before loading credentials or
+consuming approvals. Their old source hashes deliberately do **not** describe the
+new files. Existing execution authorizations confer no permission on this package.
 
-`experiments/` remains the canonical research-artifact store, `tests/` remains
-independent, and this change adds no frontend. The root files are retained as
-historical implementations and backwards-compatible CLI/import entry points.
-Root clutter cannot yet be removed without changing frozen paths; that physical
-relocation is deferred, rather than weakening reproducibility. This change
-provides a namespace boundary for future code, not a standalone installed package.
+## Two independent verification boundaries
 
-## Using the namespace
+The exact pre-migration tree is merged PR #25:
+`2921b851e431b4738185cd1c69b986d3b6e1a8ae`.
+[Original README](https://github.com/mbzuaiciao/treasury-ai-lab/blob/2921b851e431b4738185cd1c69b986d3b6e1a8ae/README.md)
+and historical commands remain available there. Frozen manifests, approvals,
+responses, failures, results and every tracked `experiments/` byte remain unchanged.
 
-From the checkout root, explicitly include both the source directory and the
-preserved root modules on Python's search path:
+1. **Historical integrity:** `tools/check_historical.py` makes a disposable local
+   Git clone, checks out that exact commit and runs all 82 original tests plus both
+   authored-reference self-checks unchanged. This includes original runner manifest,
+   source hash, archive replay and mock transport contracts. No live runner is invoked.
+   The four old runner test files are replaced in the current suite by this full
+   original-suite invocation; their original bytes remain at the pinned commit.
+2. **Current package:** current financial, policy, parity and audit tests import
+   only the relocated implementations. EXP-001 report rows, EXP-002 result/report
+   bytes, EXP-003/004 archived scores and constraint-audit result bytes must still
+   agree. The frontend export also replays EXP-002 and the audit in memory.
+   Frozen source inventories are explicitly checked against the **original Git
+   objects**, while paths under `experiments/` must additionally match present
+   file bytes. This is historical provenance, not a claim that migrated source
+   satisfies an original source hash. No hash is regenerated or check suppressed.
+
+Run from the root (no model, network service or credentials required):
 
 ```sh
-PYTHONPATH="$PWD/src:$PWD" uv run --no-project python -c 'from treasury_ai import core, evaluation; print(core.residual(100, "0.75")); print(evaluation.stress.evaluate())'
+uv sync --locked
+uv run python -m unittest discover -s tests
+uv run python tools/check_historical.py
+uv run python -m treasury_ai.scenarios
+uv run python -m treasury_ai.exp003 --self-check
+uv run python -m treasury_ai.exp003_v2 --self-check
+uv run python -m treasury_ai.audit_constraint_equivalence
 ```
 
-There is no packaging metadata, lockfile, build backend or new dependency: none is
-needed for this repository-local compatibility layer. This avoids shipping a
-partial wheel that omits the root modules or frozen data. Keep both directories
-on `PYTHONPATH` when using these imports from another working directory. Existing
-root commands continue working without `PYTHONPATH`.
+The full suite already includes the historical check; the standalone command is
+useful for investigating that boundary. Self-checks use authored reference answers,
+not new experimental observations. Do not run the EXP-002 output-writing CLI in
+the canonical checkout: tests compare its outputs in memory.
 
-## Offline reproduction without changing archives
+## Exact historical commands
 
-Run from the repository root:
+For manual investigation in a disposable checkout, starting from a full clone:
 
 ```sh
+historical_checkout=$(mktemp -d)/repo
+git clone --shared --no-checkout . "$historical_checkout"
+git -C "$historical_checkout" checkout --detach 2921b851e431b4738185cd1c69b986d3b6e1a8ae
+cd "$historical_checkout"
+uv run --no-project python -c 'import exp003_meta_runner as m; m.configure_local_ignore()'
 uv run --no-project python -m unittest discover -s tests
-uv run --no-project python -m unittest discover -s tests -p test_source_layout.py
 uv run --no-project python scenarios.py
+uv run --no-project python exp002.py
 uv run --no-project python exp003.py --self-check
 uv run --no-project python exp003_v2.py --self-check
 uv run --no-project python audit_constraint_equivalence.py
+git diff --exit-code
 ```
 
-The focused source-layout tests compare all four EXP-001 report rows, recreate
-EXP-002 `results.json` and `report.md` **in memory** and compare their exact bytes,
-replay both arms of the archived EXP-003 and EXP-004 pilots against frozen scores,
-and reproduce the constraint audit JSON byte-for-byte. They also verify original
-module locations and runner manifests. EXP-003 self-checks use authored reference
-answers; they are not new model results. The archived strict outcome stays
-`negative_or_inconclusive`.
+`configure_local_ignore` prepares only the disposable clone's secret-ignore
+configuration; no dotenv file is copied or read. EXP-002 regenerates canonical
+bytes only in this disposable tree. Never pass `--execute` or copy credentials.
+For the original pre-correction Meta transport, the historical commit is
+`959c5f4`; its failed archive remains preserved. Use that tree's own source and
+checks when investigating it, never compare its source hash to the corrected runner.
 
-Do not use `exp002.py`'s generating CLI in the canonical checkout merely to inspect
-results: it writes archived output paths. The in-memory test above verifies those
-same generation functions without writing any artifact. Do not use `--execute`
-on any runner for this migration; consumed approvals grant no further permission.
-
-For an exact historical CLI environment, export tracked files from the pinned
-baseline into a disposable local directory (no credentials included):
-
-```sh
-historical_checkout=$(mktemp -d)
-git archive 4b197c80810f47f4c9d5980f8142e5db74cbbdf5 | tar -x -C "$historical_checkout"
-(cd "$historical_checkout" && uv run --no-project python scenarios.py)
-(cd "$historical_checkout" && uv run --no-project python exp002.py)
-(cd "$historical_checkout" && uv run --no-project python exp003.py --self-check)
-(cd "$historical_checkout" && uv run --no-project python exp003_v2.py --self-check)
-```
-
-This export is for offline reproduction, not the Git-dependent full test suite or
-live runners. Use the normal checkout for full tests, which inspect Git history.
-For the original pre-correction Meta implementation specifically, use historical
-commit `959c5f4` in a separate disposable export; current corrected source does not
-silently purport to reproduce the old transport. Failed responses and their
-inventories remain archived unchanged. Never copy `.env` into a historical export
-or execute any model calls as part of reproduction.
-
-## Validation and review
-
-Validated on 2026-12-07:
-
-- `UV_CACHE_DIR=/tmp/treasury-ai-lab-uv-cache uv run --no-project python -m
-  unittest discover -s tests`: **78 tests passed**, including four new reproduction
-  checks (5.634 seconds).
-- EXP-003 v1 and v2 authored-reference CLI self-checks passed. The tests replayed
-  EXP-003 and EXP-004 archived scores and reproduced the constraint audit exactly.
-- The disposable pinned export ran `scenarios.py`, `exp002.py` and both EXP-003
-  self-check commands successfully. Regenerating EXP-002 changed no tracked bytes
-  even in that disposable copy. Namespace imports also work outside the checkout.
-- All **343 pre-existing tracked files** match the starting merge byte-for-byte,
-  including every historical source file, manifest, result, EXP-004 archive and
-  constraint audit. No hash was rewritten and no integrity check was bypassed.
-- `.env` remains ignored and untracked. No credentials were loaded, exported or
-  printed, and no approval record or single-use claim was changed.
-- `git diff --check` passed. No dependencies or packaging metadata were added.
-
-This issue authorizes no new research result, inference, frontend work or merge.
-Stopped at a separate draft PR for investigator review.
+The project intentionally requires repository context. It is an offline research
+showcase, not a portable inference SDK. See [issue validation](issue-26-validation.md)
+for executed checks and caveats.

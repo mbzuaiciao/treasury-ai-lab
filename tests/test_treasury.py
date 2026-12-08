@@ -1,6 +1,6 @@
 import unittest
 from decimal import Decimal
-from treasury import exposure, stress_usd, residual
+from treasury_ai.treasury import exposure, stress_usd, residual
 
 class TreasuryTests(unittest.TestCase):
     def test_signed_exposure_and_maturity(self):

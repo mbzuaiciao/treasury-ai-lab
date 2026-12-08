@@ -1,6 +1,6 @@
 """Frozen illustrative portfolio; amounts are foreign currency units."""
 from decimal import Decimal
-from treasury import exposure, residual, stress_usd
+from treasury_ai.treasury import exposure, residual, stress_usd
 
 RATES = {"EUR": "1.10", "GBP": "1.25", "JPY": "0.007"}
 CASHFLOWS = [

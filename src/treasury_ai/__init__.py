@@ -1,1 +1,1 @@
-"""Repository-local namespace; frozen implementations stay at their original paths."""
+"""Synthetic treasury research: deterministic calculations and offline evaluation."""

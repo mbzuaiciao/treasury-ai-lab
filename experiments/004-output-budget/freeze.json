@@ -1,0 +1,11 @@
+{
+  "experiment": "EXP-004",
+  "status": "frozen_for_review_no_inference",
+  "sha256": {
+    "exp004.py": "56548b4cc04004cf74a94f2ecf42053006730090620eff83c88f7aa8f72cf246",
+    "tests/test_exp004.py": "e3c75040941b405ab3a25ce43c37fb56b59e50fa8988e3de193f760fd0106ad8",
+    "/Users/xq/Documents/GitHub/treasury-ai-lab/experiments/004-output-budget/protocol.md": "dfe8d5941b263c34c6377dc059886d2df3d4e79587a53b99aec99b866644af1a",
+    "/Users/xq/Documents/GitHub/treasury-ai-lab/experiments/004-output-budget/proposed-manifest.json": "937599024252277c1f9bc06338650fcbd2ee3762d5a15b5fb76c07174d2c1958",
+    "/Users/xq/Documents/GitHub/treasury-ai-lab/experiments/004-output-budget/approval-template.json": "490a57bbf731518192bf209719d2f501f14a76ea859021f86f72e96f7713ae26"
+  }
+}

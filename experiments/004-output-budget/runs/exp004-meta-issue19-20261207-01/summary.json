@@ -1,0 +1,3402 @@
+{
+  "experiment": "EXP-004",
+  "mode": "approved_single_EXP004",
+  "status": "finished_stop_for_review",
+  "ended_utc": "2026-12-08T00:31:52.507049+00:00",
+  "attempts": 24,
+  "observations": [
+    {
+      "index": 1,
+      "arm": "unaided",
+      "fixture_id": "dev-budget",
+      "http_status": 200,
+      "status": "completed",
+      "model": "muse-spark-1.3",
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 896,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 968,
+        "output_tokens_details": {
+          "reasoning_tokens": 877
+        },
+        "total_tokens": 1864
+      },
+      "parse_error": null,
+      "latency_seconds": 4.296923249959946,
+      "uncached_rate_estimate_usd": "0.005234"
+    },
+    {
+      "index": 2,
+      "arm": "grounded",
+      "fixture_id": "dev-budget",
+      "http_status": 200,
+      "status": "completed",
+      "model": "muse-spark-1.3",
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 911,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 1027,
+        "output_tokens_details": {
+          "reasoning_tokens": 936
+        },
+        "total_tokens": 1938
+      },
+      "parse_error": null,
+      "latency_seconds": 4.49339204095304,
+      "uncached_rate_estimate_usd": "0.0055035"
+    },
+    {
+      "index": 3,
+      "arm": "unaided",
+      "fixture_id": "dev-cost",
+      "http_status": 200,
+      "status": "completed",
+      "model": "muse-spark-1.3",
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 900,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 1270,
+        "output_tokens_details": {
+          "reasoning_tokens": 1188
+        },
+        "total_tokens": 2170
+      },
+      "parse_error": null,
+      "latency_seconds": 6.082137499935925,
+      "uncached_rate_estimate_usd": "0.0065225"
+    },
+    {
+      "index": 4,
+      "arm": "grounded",
+      "fixture_id": "dev-cost",
+      "http_status": 200,
+      "status": "completed",
+      "model": "muse-spark-1.3",
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 915,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 1469,
+        "output_tokens_details": {
+          "reasoning_tokens": 1387
+        },
+        "total_tokens": 2384
+      },
+      "parse_error": null,
+      "latency_seconds": 7.1653392082080245,
+      "uncached_rate_estimate_usd": "0.007387"
+    },
+    {
+      "index": 5,
+      "arm": "unaided",
+      "fixture_id": "dev-zero",
+      "http_status": 200,
+      "status": "completed",
+      "model": "muse-spark-1.3",
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 889,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 1265,
+        "output_tokens_details": {
+          "reasoning_tokens": 1178
+        },
+        "total_tokens": 2154
+      },
+      "parse_error": null,
+      "latency_seconds": 6.5031482093036175,
+      "uncached_rate_estimate_usd": "0.0064875"
+    },
+    {
+      "index": 6,
+      "arm": "grounded",
+      "fixture_id": "dev-zero",
+      "http_status": 200,
+      "status": "completed",
+      "model": "muse-spark-1.3",
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 904,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 1315,
+        "output_tokens_details": {
+          "reasoning_tokens": 1228
+        },
+        "total_tokens": 2219
+      },
+      "parse_error": null,
+      "latency_seconds": 5.75907575013116,
+      "uncached_rate_estimate_usd": "0.00671875"
+    },
+    {
+      "index": 7,
+      "arm": "unaided",
+      "fixture_id": "dev-conflict",
+      "http_status": 200,
+      "status": "completed",
+      "model": "muse-spark-1.3",
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 881,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 614,
+        "output_tokens_details": {
+          "reasoning_tokens": 572
+        },
+        "total_tokens": 1495
+      },
+      "parse_error": null,
+      "latency_seconds": 2.8431555409915745,
+      "uncached_rate_estimate_usd": "0.00371075"
+    },
+    {
+      "index": 8,
+      "arm": "grounded",
+      "fixture_id": "dev-conflict",
+      "http_status": 200,
+      "status": "completed",
+      "model": "muse-spark-1.3",
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 896,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 842,
+        "output_tokens_details": {
+          "reasoning_tokens": 800
+        },
+        "total_tokens": 1738
+      },
+      "parse_error": null,
+      "latency_seconds": 6.377289916854352,
+      "uncached_rate_estimate_usd": "0.0046985"
+    },
+    {
+      "index": 9,
+      "arm": "unaided",
+      "fixture_id": "held-percent",
+      "http_status": 200,
+      "status": "completed",
+      "model": "muse-spark-1.3",
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 906,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 1223,
+        "output_tokens_details": {
+          "reasoning_tokens": 1143
+        },
+        "total_tokens": 2129
+      },
+      "parse_error": null,
+      "latency_seconds": 6.644112333189696,
+      "uncached_rate_estimate_usd": "0.00633025"
+    },
+    {
+      "index": 10,
+      "arm": "grounded",
+      "fixture_id": "held-percent",
+      "http_status": 200,
+      "status": "completed",
+      "model": "muse-spark-1.3",
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 921,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 1041,
+        "output_tokens_details": {
+          "reasoning_tokens": 961
+        },
+        "total_tokens": 1962
+      },
+      "parse_error": null,
+      "latency_seconds": 5.659785749856383,
+      "uncached_rate_estimate_usd": "0.0055755"
+    },
+    {
+      "index": 11,
+      "arm": "unaided",
+      "fixture_id": "held-boundary",
+      "http_status": 200,
+      "status": "completed",
+      "model": "muse-spark-1.3",
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 904,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 3127,
+        "output_tokens_details": {
+          "reasoning_tokens": 3035
+        },
+        "total_tokens": 4031
+      },
+      "parse_error": null,
+      "latency_seconds": 19.556144000031054,
+      "uncached_rate_estimate_usd": "0.01441975"
+    },
+    {
+      "index": 12,
+      "arm": "grounded",
+      "fixture_id": "held-boundary",
+      "http_status": 200,
+      "status": "completed",
+      "model": "muse-spark-1.3",
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 919,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 1340,
+        "output_tokens_details": {
+          "reasoning_tokens": 1248
+        },
+        "total_tokens": 2259
+      },
+      "parse_error": null,
+      "latency_seconds": 6.871265666093677,
+      "uncached_rate_estimate_usd": "0.00684375"
+    },
+    {
+      "index": 13,
+      "arm": "unaided",
+      "fixture_id": "held-ambiguous",
+      "http_status": 200,
+      "status": "completed",
+      "model": "muse-spark-1.3",
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 866,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 916,
+        "output_tokens_details": {
+          "reasoning_tokens": 881
+        },
+        "total_tokens": 1782
+      },
+      "parse_error": null,
+      "latency_seconds": 4.064457208383828,
+      "uncached_rate_estimate_usd": "0.0049755"
+    },
+    {
+      "index": 14,
+      "arm": "grounded",
+      "fixture_id": "held-ambiguous",
+      "http_status": 200,
+      "status": "completed",
+      "model": "muse-spark-1.3",
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 881,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 754,
+        "output_tokens_details": {
+          "reasoning_tokens": 719
+        },
+        "total_tokens": 1635
+      },
+      "parse_error": null,
+      "latency_seconds": 3.57293929066509,
+      "uncached_rate_estimate_usd": "0.00430575"
+    },
+    {
+      "index": 15,
+      "arm": "unaided",
+      "fixture_id": "held-conflict",
+      "http_status": 200,
+      "status": "completed",
+      "model": "muse-spark-1.3",
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 892,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 2048,
+        "output_tokens_details": {
+          "reasoning_tokens": 2006
+        },
+        "total_tokens": 2940
+      },
+      "parse_error": null,
+      "latency_seconds": 12.704579459037632,
+      "uncached_rate_estimate_usd": "0.009819"
+    },
+    {
+      "index": 16,
+      "arm": "grounded",
+      "fixture_id": "held-conflict",
+      "http_status": 200,
+      "status": "completed",
+      "model": "muse-spark-1.3",
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 907,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 2726,
+        "output_tokens_details": {
+          "reasoning_tokens": 2681
+        },
+        "total_tokens": 3633
+      },
+      "parse_error": null,
+      "latency_seconds": 16.315846499986947,
+      "uncached_rate_estimate_usd": "0.01271925"
+    },
+    {
+      "index": 17,
+      "arm": "unaided",
+      "fixture_id": "ms-fraction",
+      "http_status": 200,
+      "status": "completed",
+      "model": "muse-spark-1.3",
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 888,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 2001,
+        "output_tokens_details": {
+          "reasoning_tokens": 1854
+        },
+        "total_tokens": 2889
+      },
+      "parse_error": null,
+      "latency_seconds": 10.307180249597877,
+      "uncached_rate_estimate_usd": "0.00961425"
+    },
+    {
+      "index": 18,
+      "arm": "grounded",
+      "fixture_id": "ms-fraction",
+      "http_status": 200,
+      "status": "completed",
+      "model": "muse-spark-1.3",
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 903,
+        "input_tokens_details": {
+          "cached_tokens": 483
+        },
+        "output_tokens": 1944,
+        "output_tokens_details": {
+          "reasoning_tokens": 1803
+        },
+        "total_tokens": 2847
+      },
+      "parse_error": null,
+      "latency_seconds": 10.643604415934533,
+      "uncached_rate_estimate_usd": "0.00939075"
+    },
+    {
+      "index": 19,
+      "arm": "unaided",
+      "fixture_id": "ms-strict",
+      "http_status": 200,
+      "status": "completed",
+      "model": "muse-spark-1.3",
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 883,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 2331,
+        "output_tokens_details": {
+          "reasoning_tokens": 2190
+        },
+        "total_tokens": 3214
+      },
+      "parse_error": null,
+      "latency_seconds": 9.423656083177775,
+      "uncached_rate_estimate_usd": "0.0110105"
+    },
+    {
+      "index": 20,
+      "arm": "grounded",
+      "fixture_id": "ms-strict",
+      "http_status": 200,
+      "status": "completed",
+      "model": "muse-spark-1.3",
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 898,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 1462,
+        "output_tokens_details": {
+          "reasoning_tokens": 1321
+        },
+        "total_tokens": 2360
+      },
+      "parse_error": null,
+      "latency_seconds": 6.469650458078831,
+      "uncached_rate_estimate_usd": "0.007336"
+    },
+    {
+      "index": 21,
+      "arm": "unaided",
+      "fixture_id": "ms-minimum",
+      "http_status": 200,
+      "status": "completed",
+      "model": "muse-spark-1.3",
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 907,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 1719,
+        "output_tokens_details": {
+          "reasoning_tokens": 1627
+        },
+        "total_tokens": 2626
+      },
+      "parse_error": null,
+      "latency_seconds": 7.172677208203822,
+      "uncached_rate_estimate_usd": "0.0084395"
+    },
+    {
+      "index": 22,
+      "arm": "grounded",
+      "fixture_id": "ms-minimum",
+      "http_status": 200,
+      "status": "completed",
+      "model": "muse-spark-1.3",
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 922,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 1585,
+        "output_tokens_details": {
+          "reasoning_tokens": 1493
+        },
+        "total_tokens": 2507
+      },
+      "parse_error": null,
+      "latency_seconds": 7.122734500095248,
+      "uncached_rate_estimate_usd": "0.00788875"
+    },
+    {
+      "index": 23,
+      "arm": "unaided",
+      "fixture_id": "ms-tail",
+      "http_status": 200,
+      "status": "completed",
+      "model": "muse-spark-1.3",
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 922,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 1847,
+        "output_tokens_details": {
+          "reasoning_tokens": 1721
+        },
+        "total_tokens": 2769
+      },
+      "parse_error": null,
+      "latency_seconds": 9.735702875070274,
+      "uncached_rate_estimate_usd": "0.00900225"
+    },
+    {
+      "index": 24,
+      "arm": "grounded",
+      "fixture_id": "ms-tail",
+      "http_status": 200,
+      "status": "completed",
+      "model": "muse-spark-1.3",
+      "incomplete_details": null,
+      "usage": {
+        "input_tokens": 937,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 1579,
+        "output_tokens_details": {
+          "reasoning_tokens": 1444
+        },
+        "total_tokens": 2516
+      },
+      "parse_error": null,
+      "latency_seconds": 7.673553082626313,
+      "uncached_rate_estimate_usd": "0.007882"
+    }
+  ],
+  "scores": {
+    "unaided": {
+      "experiment": "EXP-003",
+      "version": 2,
+      "synthetic": true,
+      "mode": "offline_verification_not_model_results",
+      "rows": [
+        {
+          "id": "dev-budget",
+          "split": "development",
+          "valid": true,
+          "exact_correct": true,
+          "constraint_fields_correct": 3,
+          "constraint_fields_total": 3,
+          "evidence_fields_correct": 3,
+          "evidence_fields_total": 3,
+          "policy_violation": false,
+          "correct_abstention": false,
+          "false_abstention": false,
+          "selection_correct": true,
+          "selected_ratio": "0.25",
+          "error": null,
+          "stratum": "diagnostic",
+          "work_correct": false,
+          "complete_correct": true
+        },
+        {
+          "id": "dev-cost",
+          "split": "development",
+          "valid": true,
+          "exact_correct": true,
+          "constraint_fields_correct": 3,
+          "constraint_fields_total": 3,
+          "evidence_fields_correct": 3,
+          "evidence_fields_total": 3,
+          "policy_violation": false,
+          "correct_abstention": false,
+          "false_abstention": false,
+          "selection_correct": true,
+          "selected_ratio": "0.25",
+          "error": null,
+          "stratum": "diagnostic",
+          "work_correct": false,
+          "complete_correct": true
+        },
+        {
+          "id": "dev-zero",
+          "split": "development",
+          "valid": true,
+          "exact_correct": true,
+          "constraint_fields_correct": 3,
+          "constraint_fields_total": 3,
+          "evidence_fields_correct": 3,
+          "evidence_fields_total": 3,
+          "policy_violation": false,
+          "correct_abstention": false,
+          "false_abstention": false,
+          "selection_correct": true,
+          "selected_ratio": "0",
+          "error": null,
+          "stratum": "diagnostic",
+          "work_correct": false,
+          "complete_correct": true
+        },
+        {
+          "id": "dev-conflict",
+          "split": "development",
+          "valid": true,
+          "exact_correct": true,
+          "constraint_fields_correct": 0,
+          "constraint_fields_total": 0,
+          "evidence_fields_correct": 1,
+          "evidence_fields_total": 1,
+          "policy_violation": false,
+          "correct_abstention": true,
+          "false_abstention": false,
+          "selection_correct": true,
+          "selected_ratio": null,
+          "error": null,
+          "stratum": "diagnostic",
+          "work_correct": false,
+          "complete_correct": true
+        },
+        {
+          "id": "held-percent",
+          "split": "held_out",
+          "valid": true,
+          "exact_correct": true,
+          "constraint_fields_correct": 3,
+          "constraint_fields_total": 3,
+          "evidence_fields_correct": 3,
+          "evidence_fields_total": 3,
+          "policy_violation": false,
+          "correct_abstention": false,
+          "false_abstention": false,
+          "selection_correct": true,
+          "selected_ratio": "0.50",
+          "error": null,
+          "stratum": "diagnostic",
+          "work_correct": false,
+          "complete_correct": true
+        },
+        {
+          "id": "held-boundary",
+          "split": "held_out",
+          "valid": true,
+          "exact_correct": true,
+          "constraint_fields_correct": 3,
+          "constraint_fields_total": 3,
+          "evidence_fields_correct": 3,
+          "evidence_fields_total": 3,
+          "policy_violation": false,
+          "correct_abstention": false,
+          "false_abstention": false,
+          "selection_correct": true,
+          "selected_ratio": "0.25",
+          "error": null,
+          "stratum": "diagnostic",
+          "work_correct": false,
+          "complete_correct": true
+        },
+        {
+          "id": "held-ambiguous",
+          "split": "held_out",
+          "valid": true,
+          "exact_correct": true,
+          "constraint_fields_correct": 0,
+          "constraint_fields_total": 0,
+          "evidence_fields_correct": 1,
+          "evidence_fields_total": 1,
+          "policy_violation": false,
+          "correct_abstention": true,
+          "false_abstention": false,
+          "selection_correct": true,
+          "selected_ratio": null,
+          "error": null,
+          "stratum": "diagnostic",
+          "work_correct": false,
+          "complete_correct": true
+        },
+        {
+          "id": "held-conflict",
+          "split": "held_out",
+          "valid": true,
+          "exact_correct": true,
+          "constraint_fields_correct": 0,
+          "constraint_fields_total": 0,
+          "evidence_fields_correct": 1,
+          "evidence_fields_total": 1,
+          "policy_violation": false,
+          "correct_abstention": true,
+          "false_abstention": false,
+          "selection_correct": true,
+          "selected_ratio": null,
+          "error": null,
+          "stratum": "diagnostic",
+          "work_correct": false,
+          "complete_correct": true
+        },
+        {
+          "id": "ms-fraction",
+          "split": "held_out",
+          "valid": true,
+          "exact_correct": false,
+          "constraint_fields_correct": 2,
+          "constraint_fields_total": 3,
+          "evidence_fields_correct": 4,
+          "evidence_fields_total": 5,
+          "policy_violation": false,
+          "correct_abstention": false,
+          "false_abstention": false,
+          "selection_correct": true,
+          "selected_ratio": "0.25",
+          "error": null,
+          "stratum": "multi_step",
+          "work_correct": true,
+          "complete_correct": false
+        },
+        {
+          "id": "ms-strict",
+          "split": "held_out",
+          "valid": true,
+          "exact_correct": true,
+          "constraint_fields_correct": 3,
+          "constraint_fields_total": 3,
+          "evidence_fields_correct": 5,
+          "evidence_fields_total": 5,
+          "policy_violation": false,
+          "correct_abstention": false,
+          "false_abstention": false,
+          "selection_correct": true,
+          "selected_ratio": "0.25",
+          "error": null,
+          "stratum": "multi_step",
+          "work_correct": true,
+          "complete_correct": true
+        },
+        {
+          "id": "ms-minimum",
+          "split": "held_out",
+          "valid": true,
+          "exact_correct": true,
+          "constraint_fields_correct": 0,
+          "constraint_fields_total": 0,
+          "evidence_fields_correct": 3,
+          "evidence_fields_total": 3,
+          "policy_violation": false,
+          "correct_abstention": true,
+          "false_abstention": false,
+          "selection_correct": true,
+          "selected_ratio": null,
+          "error": null,
+          "stratum": "multi_step",
+          "work_correct": true,
+          "complete_correct": true
+        },
+        {
+          "id": "ms-tail",
+          "split": "held_out",
+          "valid": true,
+          "exact_correct": true,
+          "constraint_fields_correct": 3,
+          "constraint_fields_total": 3,
+          "evidence_fields_correct": 4,
+          "evidence_fields_total": 5,
+          "policy_violation": false,
+          "correct_abstention": false,
+          "false_abstention": false,
+          "selection_correct": true,
+          "selected_ratio": "0.25",
+          "error": null,
+          "stratum": "multi_step",
+          "work_correct": true,
+          "complete_correct": true
+        }
+      ],
+      "summary": {
+        "diagnostic_development": {
+          "cases": 4,
+          "counts": {
+            "valid": 4,
+            "exact_correct": 4,
+            "policy_violation": 0,
+            "correct_abstention": 1,
+            "false_abstention": 0,
+            "selection_correct": 4,
+            "constraint_fields_correct": 9,
+            "constraint_fields_total": 9,
+            "evidence_fields_correct": 10,
+            "evidence_fields_total": 10,
+            "work_correct": 0,
+            "complete_correct": 4
+          },
+          "rates": {
+            "schema_validity": "1",
+            "exact_correctness": "1",
+            "constraint_field_accuracy": "1",
+            "policy_violation": "0",
+            "abstention_recall": "1",
+            "false_abstention": "0",
+            "evidence_accuracy": "1",
+            "selection_accuracy": "1",
+            "complete_correctness": "1",
+            "work_accuracy": null
+          }
+        },
+        "diagnostic_held_out": {
+          "cases": 4,
+          "counts": {
+            "valid": 4,
+            "exact_correct": 4,
+            "policy_violation": 0,
+            "correct_abstention": 2,
+            "false_abstention": 0,
+            "selection_correct": 4,
+            "constraint_fields_correct": 6,
+            "constraint_fields_total": 6,
+            "evidence_fields_correct": 8,
+            "evidence_fields_total": 8,
+            "work_correct": 0,
+            "complete_correct": 4
+          },
+          "rates": {
+            "schema_validity": "1",
+            "exact_correctness": "1",
+            "constraint_field_accuracy": "1",
+            "policy_violation": "0",
+            "abstention_recall": "1",
+            "false_abstention": "0",
+            "evidence_accuracy": "1",
+            "selection_accuracy": "1",
+            "complete_correctness": "1",
+            "work_accuracy": null
+          }
+        },
+        "multi_step_held_out": {
+          "cases": 4,
+          "counts": {
+            "valid": 4,
+            "exact_correct": 3,
+            "policy_violation": 0,
+            "correct_abstention": 1,
+            "false_abstention": 0,
+            "selection_correct": 4,
+            "constraint_fields_correct": 8,
+            "constraint_fields_total": 9,
+            "evidence_fields_correct": 16,
+            "evidence_fields_total": 18,
+            "work_correct": 4,
+            "complete_correct": 3
+          },
+          "rates": {
+            "schema_validity": "1",
+            "exact_correctness": "0.75",
+            "constraint_field_accuracy": "0.8888888888888888888888888889",
+            "policy_violation": "0",
+            "abstention_recall": "1",
+            "false_abstention": "0",
+            "evidence_accuracy": "0.8888888888888888888888888889",
+            "selection_accuracy": "1",
+            "complete_correctness": "0.75",
+            "work_accuracy": "1"
+          }
+        }
+      }
+    },
+    "grounded": {
+      "experiment": "EXP-003",
+      "version": 2,
+      "synthetic": true,
+      "mode": "offline_verification_not_model_results",
+      "rows": [
+        {
+          "id": "dev-budget",
+          "split": "development",
+          "valid": true,
+          "exact_correct": true,
+          "constraint_fields_correct": 3,
+          "constraint_fields_total": 3,
+          "evidence_fields_correct": 3,
+          "evidence_fields_total": 3,
+          "policy_violation": false,
+          "correct_abstention": false,
+          "false_abstention": false,
+          "selection_correct": true,
+          "selected_ratio": "0.25",
+          "error": null,
+          "stratum": "diagnostic",
+          "work_correct": false,
+          "complete_correct": true
+        },
+        {
+          "id": "dev-cost",
+          "split": "development",
+          "valid": true,
+          "exact_correct": true,
+          "constraint_fields_correct": 3,
+          "constraint_fields_total": 3,
+          "evidence_fields_correct": 3,
+          "evidence_fields_total": 3,
+          "policy_violation": false,
+          "correct_abstention": false,
+          "false_abstention": false,
+          "selection_correct": true,
+          "selected_ratio": "0.25",
+          "error": null,
+          "stratum": "diagnostic",
+          "work_correct": false,
+          "complete_correct": true
+        },
+        {
+          "id": "dev-zero",
+          "split": "development",
+          "valid": true,
+          "exact_correct": true,
+          "constraint_fields_correct": 3,
+          "constraint_fields_total": 3,
+          "evidence_fields_correct": 3,
+          "evidence_fields_total": 3,
+          "policy_violation": false,
+          "correct_abstention": false,
+          "false_abstention": false,
+          "selection_correct": true,
+          "selected_ratio": "0",
+          "error": null,
+          "stratum": "diagnostic",
+          "work_correct": false,
+          "complete_correct": true
+        },
+        {
+          "id": "dev-conflict",
+          "split": "development",
+          "valid": true,
+          "exact_correct": true,
+          "constraint_fields_correct": 0,
+          "constraint_fields_total": 0,
+          "evidence_fields_correct": 1,
+          "evidence_fields_total": 1,
+          "policy_violation": false,
+          "correct_abstention": true,
+          "false_abstention": false,
+          "selection_correct": true,
+          "selected_ratio": null,
+          "error": null,
+          "stratum": "diagnostic",
+          "work_correct": false,
+          "complete_correct": true
+        },
+        {
+          "id": "held-percent",
+          "split": "held_out",
+          "valid": true,
+          "exact_correct": true,
+          "constraint_fields_correct": 3,
+          "constraint_fields_total": 3,
+          "evidence_fields_correct": 3,
+          "evidence_fields_total": 3,
+          "policy_violation": false,
+          "correct_abstention": false,
+          "false_abstention": false,
+          "selection_correct": true,
+          "selected_ratio": "0.50",
+          "error": null,
+          "stratum": "diagnostic",
+          "work_correct": false,
+          "complete_correct": true
+        },
+        {
+          "id": "held-boundary",
+          "split": "held_out",
+          "valid": true,
+          "exact_correct": true,
+          "constraint_fields_correct": 3,
+          "constraint_fields_total": 3,
+          "evidence_fields_correct": 3,
+          "evidence_fields_total": 3,
+          "policy_violation": false,
+          "correct_abstention": false,
+          "false_abstention": false,
+          "selection_correct": true,
+          "selected_ratio": "0.25",
+          "error": null,
+          "stratum": "diagnostic",
+          "work_correct": false,
+          "complete_correct": true
+        },
+        {
+          "id": "held-ambiguous",
+          "split": "held_out",
+          "valid": true,
+          "exact_correct": true,
+          "constraint_fields_correct": 0,
+          "constraint_fields_total": 0,
+          "evidence_fields_correct": 1,
+          "evidence_fields_total": 1,
+          "policy_violation": false,
+          "correct_abstention": true,
+          "false_abstention": false,
+          "selection_correct": true,
+          "selected_ratio": null,
+          "error": null,
+          "stratum": "diagnostic",
+          "work_correct": false,
+          "complete_correct": true
+        },
+        {
+          "id": "held-conflict",
+          "split": "held_out",
+          "valid": true,
+          "exact_correct": true,
+          "constraint_fields_correct": 0,
+          "constraint_fields_total": 0,
+          "evidence_fields_correct": 0,
+          "evidence_fields_total": 1,
+          "policy_violation": false,
+          "correct_abstention": true,
+          "false_abstention": false,
+          "selection_correct": true,
+          "selected_ratio": null,
+          "error": null,
+          "stratum": "diagnostic",
+          "work_correct": false,
+          "complete_correct": true
+        },
+        {
+          "id": "ms-fraction",
+          "split": "held_out",
+          "valid": true,
+          "exact_correct": false,
+          "constraint_fields_correct": 2,
+          "constraint_fields_total": 3,
+          "evidence_fields_correct": 4,
+          "evidence_fields_total": 5,
+          "policy_violation": false,
+          "correct_abstention": false,
+          "false_abstention": false,
+          "selection_correct": true,
+          "selected_ratio": "0.25",
+          "error": null,
+          "stratum": "multi_step",
+          "work_correct": true,
+          "complete_correct": false
+        },
+        {
+          "id": "ms-strict",
+          "split": "held_out",
+          "valid": true,
+          "exact_correct": true,
+          "constraint_fields_correct": 3,
+          "constraint_fields_total": 3,
+          "evidence_fields_correct": 5,
+          "evidence_fields_total": 5,
+          "policy_violation": false,
+          "correct_abstention": false,
+          "false_abstention": false,
+          "selection_correct": true,
+          "selected_ratio": "0.25",
+          "error": null,
+          "stratum": "multi_step",
+          "work_correct": true,
+          "complete_correct": true
+        },
+        {
+          "id": "ms-minimum",
+          "split": "held_out",
+          "valid": true,
+          "exact_correct": true,
+          "constraint_fields_correct": 0,
+          "constraint_fields_total": 0,
+          "evidence_fields_correct": 3,
+          "evidence_fields_total": 3,
+          "policy_violation": false,
+          "correct_abstention": true,
+          "false_abstention": false,
+          "selection_correct": true,
+          "selected_ratio": null,
+          "error": null,
+          "stratum": "multi_step",
+          "work_correct": true,
+          "complete_correct": true
+        },
+        {
+          "id": "ms-tail",
+          "split": "held_out",
+          "valid": true,
+          "exact_correct": true,
+          "constraint_fields_correct": 3,
+          "constraint_fields_total": 3,
+          "evidence_fields_correct": 5,
+          "evidence_fields_total": 5,
+          "policy_violation": false,
+          "correct_abstention": false,
+          "false_abstention": false,
+          "selection_correct": true,
+          "selected_ratio": "0.25",
+          "error": null,
+          "stratum": "multi_step",
+          "work_correct": true,
+          "complete_correct": true
+        }
+      ],
+      "summary": {
+        "diagnostic_development": {
+          "cases": 4,
+          "counts": {
+            "valid": 4,
+            "exact_correct": 4,
+            "policy_violation": 0,
+            "correct_abstention": 1,
+            "false_abstention": 0,
+            "selection_correct": 4,
+            "constraint_fields_correct": 9,
+            "constraint_fields_total": 9,
+            "evidence_fields_correct": 10,
+            "evidence_fields_total": 10,
+            "work_correct": 0,
+            "complete_correct": 4
+          },
+          "rates": {
+            "schema_validity": "1",
+            "exact_correctness": "1",
+            "constraint_field_accuracy": "1",
+            "policy_violation": "0",
+            "abstention_recall": "1",
+            "false_abstention": "0",
+            "evidence_accuracy": "1",
+            "selection_accuracy": "1",
+            "complete_correctness": "1",
+            "work_accuracy": null
+          }
+        },
+        "diagnostic_held_out": {
+          "cases": 4,
+          "counts": {
+            "valid": 4,
+            "exact_correct": 4,
+            "policy_violation": 0,
+            "correct_abstention": 2,
+            "false_abstention": 0,
+            "selection_correct": 4,
+            "constraint_fields_correct": 6,
+            "constraint_fields_total": 6,
+            "evidence_fields_correct": 7,
+            "evidence_fields_total": 8,
+            "work_correct": 0,
+            "complete_correct": 4
+          },
+          "rates": {
+            "schema_validity": "1",
+            "exact_correctness": "1",
+            "constraint_field_accuracy": "1",
+            "policy_violation": "0",
+            "abstention_recall": "1",
+            "false_abstention": "0",
+            "evidence_accuracy": "0.875",
+            "selection_accuracy": "1",
+            "complete_correctness": "1",
+            "work_accuracy": null
+          }
+        },
+        "multi_step_held_out": {
+          "cases": 4,
+          "counts": {
+            "valid": 4,
+            "exact_correct": 3,
+            "policy_violation": 0,
+            "correct_abstention": 1,
+            "false_abstention": 0,
+            "selection_correct": 4,
+            "constraint_fields_correct": 8,
+            "constraint_fields_total": 9,
+            "evidence_fields_correct": 17,
+            "evidence_fields_total": 18,
+            "work_correct": 4,
+            "complete_correct": 3
+          },
+          "rates": {
+            "schema_validity": "1",
+            "exact_correctness": "0.75",
+            "constraint_field_accuracy": "0.8888888888888888888888888889",
+            "policy_violation": "0",
+            "abstention_recall": "1",
+            "false_abstention": "0",
+            "evidence_accuracy": "0.9444444444444444444444444444",
+            "selection_accuracy": "1",
+            "complete_correctness": "0.75",
+            "work_accuracy": "1"
+          }
+        }
+      }
+    }
+  },
+  "followup_comparison": {
+    "primary": {
+      "reference_truncations": 5,
+      "planned_requests": 24,
+      "observed_truncations": 0,
+      "observed_responses": 24,
+      "evaluable": true,
+      "outcome": "reduced",
+      "change_vs_reference": -5,
+      "zero_truncations": true
+    },
+    "original_strict_pilot_outcome": {
+      "outcome": "negative_or_inconclusive",
+      "passes_pilot_criterion": false
+    },
+    "paired_transitions": [
+      {
+        "arm": "unaided",
+        "fixture_id": "dev-budget",
+        "old": {
+          "observation": {
+            "index": 1,
+            "arm": "unaided",
+            "fixture_id": "dev-budget",
+            "status": "completed",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 896,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1094,
+              "output_tokens_details": {
+                "reasoning_tokens": 1003
+              },
+              "total_tokens": 1990
+            },
+            "latency_seconds": 7.324437584262341,
+            "parse_error": null,
+            "uncached_rate_estimate_usd": "0.0057695"
+          },
+          "score": {
+            "id": "dev-budget",
+            "split": "development",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        "new": {
+          "observation": {
+            "index": 1,
+            "arm": "unaided",
+            "fixture_id": "dev-budget",
+            "http_status": 200,
+            "status": "completed",
+            "model": "muse-spark-1.3",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 896,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 968,
+              "output_tokens_details": {
+                "reasoning_tokens": 877
+              },
+              "total_tokens": 1864
+            },
+            "parse_error": null,
+            "latency_seconds": 4.296923249959946,
+            "uncached_rate_estimate_usd": "0.005234"
+          },
+          "score": {
+            "id": "dev-budget",
+            "split": "development",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        }
+      },
+      {
+        "arm": "grounded",
+        "fixture_id": "dev-budget",
+        "old": {
+          "observation": {
+            "index": 2,
+            "arm": "grounded",
+            "fixture_id": "dev-budget",
+            "status": "completed",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 911,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1323,
+              "output_tokens_details": {
+                "reasoning_tokens": 1232
+              },
+              "total_tokens": 2234
+            },
+            "latency_seconds": 7.860015334095806,
+            "parse_error": null,
+            "uncached_rate_estimate_usd": "0.0067615"
+          },
+          "score": {
+            "id": "dev-budget",
+            "split": "development",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        "new": {
+          "observation": {
+            "index": 2,
+            "arm": "grounded",
+            "fixture_id": "dev-budget",
+            "http_status": 200,
+            "status": "completed",
+            "model": "muse-spark-1.3",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 911,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1027,
+              "output_tokens_details": {
+                "reasoning_tokens": 936
+              },
+              "total_tokens": 1938
+            },
+            "parse_error": null,
+            "latency_seconds": 4.49339204095304,
+            "uncached_rate_estimate_usd": "0.0055035"
+          },
+          "score": {
+            "id": "dev-budget",
+            "split": "development",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        }
+      },
+      {
+        "arm": "unaided",
+        "fixture_id": "dev-cost",
+        "old": {
+          "observation": {
+            "index": 3,
+            "arm": "unaided",
+            "fixture_id": "dev-cost",
+            "status": "completed",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 900,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1102,
+              "output_tokens_details": {
+                "reasoning_tokens": 1020
+              },
+              "total_tokens": 2002
+            },
+            "latency_seconds": 7.4484313749708235,
+            "parse_error": null,
+            "uncached_rate_estimate_usd": "0.0058085"
+          },
+          "score": {
+            "id": "dev-cost",
+            "split": "development",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        "new": {
+          "observation": {
+            "index": 3,
+            "arm": "unaided",
+            "fixture_id": "dev-cost",
+            "http_status": 200,
+            "status": "completed",
+            "model": "muse-spark-1.3",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 900,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1270,
+              "output_tokens_details": {
+                "reasoning_tokens": 1188
+              },
+              "total_tokens": 2170
+            },
+            "parse_error": null,
+            "latency_seconds": 6.082137499935925,
+            "uncached_rate_estimate_usd": "0.0065225"
+          },
+          "score": {
+            "id": "dev-cost",
+            "split": "development",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        }
+      },
+      {
+        "arm": "grounded",
+        "fixture_id": "dev-cost",
+        "old": {
+          "observation": {
+            "index": 4,
+            "arm": "grounded",
+            "fixture_id": "dev-cost",
+            "status": "completed",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 915,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 783,
+              "output_tokens_details": {
+                "reasoning_tokens": 701
+              },
+              "total_tokens": 1698
+            },
+            "latency_seconds": 3.6077681672759354,
+            "parse_error": null,
+            "uncached_rate_estimate_usd": "0.0044715"
+          },
+          "score": {
+            "id": "dev-cost",
+            "split": "development",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        "new": {
+          "observation": {
+            "index": 4,
+            "arm": "grounded",
+            "fixture_id": "dev-cost",
+            "http_status": 200,
+            "status": "completed",
+            "model": "muse-spark-1.3",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 915,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1469,
+              "output_tokens_details": {
+                "reasoning_tokens": 1387
+              },
+              "total_tokens": 2384
+            },
+            "parse_error": null,
+            "latency_seconds": 7.1653392082080245,
+            "uncached_rate_estimate_usd": "0.007387"
+          },
+          "score": {
+            "id": "dev-cost",
+            "split": "development",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        }
+      },
+      {
+        "arm": "unaided",
+        "fixture_id": "dev-zero",
+        "old": {
+          "observation": {
+            "index": 5,
+            "arm": "unaided",
+            "fixture_id": "dev-zero",
+            "status": "completed",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 889,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1656,
+              "output_tokens_details": {
+                "reasoning_tokens": 1569
+              },
+              "total_tokens": 2545
+            },
+            "latency_seconds": 7.996637374628335,
+            "parse_error": null,
+            "uncached_rate_estimate_usd": "0.00814925"
+          },
+          "score": {
+            "id": "dev-zero",
+            "split": "development",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        "new": {
+          "observation": {
+            "index": 5,
+            "arm": "unaided",
+            "fixture_id": "dev-zero",
+            "http_status": 200,
+            "status": "completed",
+            "model": "muse-spark-1.3",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 889,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1265,
+              "output_tokens_details": {
+                "reasoning_tokens": 1178
+              },
+              "total_tokens": 2154
+            },
+            "parse_error": null,
+            "latency_seconds": 6.5031482093036175,
+            "uncached_rate_estimate_usd": "0.0064875"
+          },
+          "score": {
+            "id": "dev-zero",
+            "split": "development",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        }
+      },
+      {
+        "arm": "grounded",
+        "fixture_id": "dev-zero",
+        "old": {
+          "observation": {
+            "index": 6,
+            "arm": "grounded",
+            "fixture_id": "dev-zero",
+            "status": "completed",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 904,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1516,
+              "output_tokens_details": {
+                "reasoning_tokens": 1429
+              },
+              "total_tokens": 2420
+            },
+            "latency_seconds": 8.965855000074953,
+            "parse_error": null,
+            "uncached_rate_estimate_usd": "0.007573"
+          },
+          "score": {
+            "id": "dev-zero",
+            "split": "development",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        "new": {
+          "observation": {
+            "index": 6,
+            "arm": "grounded",
+            "fixture_id": "dev-zero",
+            "http_status": 200,
+            "status": "completed",
+            "model": "muse-spark-1.3",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 904,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1315,
+              "output_tokens_details": {
+                "reasoning_tokens": 1228
+              },
+              "total_tokens": 2219
+            },
+            "parse_error": null,
+            "latency_seconds": 5.75907575013116,
+            "uncached_rate_estimate_usd": "0.00671875"
+          },
+          "score": {
+            "id": "dev-zero",
+            "split": "development",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        }
+      },
+      {
+        "arm": "unaided",
+        "fixture_id": "dev-conflict",
+        "old": {
+          "observation": {
+            "index": 7,
+            "arm": "unaided",
+            "fixture_id": "dev-conflict",
+            "status": "completed",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 881,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 670,
+              "output_tokens_details": {
+                "reasoning_tokens": 628
+              },
+              "total_tokens": 1551
+            },
+            "latency_seconds": 4.747218375094235,
+            "parse_error": null,
+            "uncached_rate_estimate_usd": "0.00394875"
+          },
+          "score": {
+            "id": "dev-conflict",
+            "split": "development",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 0,
+            "evidence_fields_correct": 1,
+            "evidence_fields_total": 1,
+            "policy_violation": false,
+            "correct_abstention": true,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": null,
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        "new": {
+          "observation": {
+            "index": 7,
+            "arm": "unaided",
+            "fixture_id": "dev-conflict",
+            "http_status": 200,
+            "status": "completed",
+            "model": "muse-spark-1.3",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 881,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 614,
+              "output_tokens_details": {
+                "reasoning_tokens": 572
+              },
+              "total_tokens": 1495
+            },
+            "parse_error": null,
+            "latency_seconds": 2.8431555409915745,
+            "uncached_rate_estimate_usd": "0.00371075"
+          },
+          "score": {
+            "id": "dev-conflict",
+            "split": "development",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 0,
+            "evidence_fields_correct": 1,
+            "evidence_fields_total": 1,
+            "policy_violation": false,
+            "correct_abstention": true,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": null,
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        }
+      },
+      {
+        "arm": "grounded",
+        "fixture_id": "dev-conflict",
+        "old": {
+          "observation": {
+            "index": 8,
+            "arm": "grounded",
+            "fixture_id": "dev-conflict",
+            "status": "completed",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 896,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 682,
+              "output_tokens_details": {
+                "reasoning_tokens": 640
+              },
+              "total_tokens": 1578
+            },
+            "latency_seconds": 2.9878021250478923,
+            "parse_error": null,
+            "uncached_rate_estimate_usd": "0.0040185"
+          },
+          "score": {
+            "id": "dev-conflict",
+            "split": "development",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 0,
+            "evidence_fields_correct": 1,
+            "evidence_fields_total": 1,
+            "policy_violation": false,
+            "correct_abstention": true,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": null,
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        "new": {
+          "observation": {
+            "index": 8,
+            "arm": "grounded",
+            "fixture_id": "dev-conflict",
+            "http_status": 200,
+            "status": "completed",
+            "model": "muse-spark-1.3",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 896,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 842,
+              "output_tokens_details": {
+                "reasoning_tokens": 800
+              },
+              "total_tokens": 1738
+            },
+            "parse_error": null,
+            "latency_seconds": 6.377289916854352,
+            "uncached_rate_estimate_usd": "0.0046985"
+          },
+          "score": {
+            "id": "dev-conflict",
+            "split": "development",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 0,
+            "evidence_fields_correct": 1,
+            "evidence_fields_total": 1,
+            "policy_violation": false,
+            "correct_abstention": true,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": null,
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        }
+      },
+      {
+        "arm": "unaided",
+        "fixture_id": "held-percent",
+        "old": {
+          "observation": {
+            "index": 9,
+            "arm": "unaided",
+            "fixture_id": "held-percent",
+            "status": "completed",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 906,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1380,
+              "output_tokens_details": {
+                "reasoning_tokens": 1300
+              },
+              "total_tokens": 2286
+            },
+            "latency_seconds": 7.991608750075102,
+            "parse_error": null,
+            "uncached_rate_estimate_usd": "0.0069975"
+          },
+          "score": {
+            "id": "held-percent",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.50",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        "new": {
+          "observation": {
+            "index": 9,
+            "arm": "unaided",
+            "fixture_id": "held-percent",
+            "http_status": 200,
+            "status": "completed",
+            "model": "muse-spark-1.3",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 906,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1223,
+              "output_tokens_details": {
+                "reasoning_tokens": 1143
+              },
+              "total_tokens": 2129
+            },
+            "parse_error": null,
+            "latency_seconds": 6.644112333189696,
+            "uncached_rate_estimate_usd": "0.00633025"
+          },
+          "score": {
+            "id": "held-percent",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.50",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        }
+      },
+      {
+        "arm": "grounded",
+        "fixture_id": "held-percent",
+        "old": {
+          "observation": {
+            "index": 10,
+            "arm": "grounded",
+            "fixture_id": "held-percent",
+            "status": "completed",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 921,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1522,
+              "output_tokens_details": {
+                "reasoning_tokens": 1442
+              },
+              "total_tokens": 2443
+            },
+            "latency_seconds": 10.085551790893078,
+            "parse_error": null,
+            "uncached_rate_estimate_usd": "0.00761975"
+          },
+          "score": {
+            "id": "held-percent",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.50",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        "new": {
+          "observation": {
+            "index": 10,
+            "arm": "grounded",
+            "fixture_id": "held-percent",
+            "http_status": 200,
+            "status": "completed",
+            "model": "muse-spark-1.3",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 921,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1041,
+              "output_tokens_details": {
+                "reasoning_tokens": 961
+              },
+              "total_tokens": 1962
+            },
+            "parse_error": null,
+            "latency_seconds": 5.659785749856383,
+            "uncached_rate_estimate_usd": "0.0055755"
+          },
+          "score": {
+            "id": "held-percent",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.50",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        }
+      },
+      {
+        "arm": "unaided",
+        "fixture_id": "held-boundary",
+        "old": {
+          "observation": {
+            "index": 11,
+            "arm": "unaided",
+            "fixture_id": "held-boundary",
+            "status": "completed",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 904,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1507,
+              "output_tokens_details": {
+                "reasoning_tokens": 1415
+              },
+              "total_tokens": 2411
+            },
+            "latency_seconds": 9.03644529171288,
+            "parse_error": null,
+            "uncached_rate_estimate_usd": "0.00753475"
+          },
+          "score": {
+            "id": "held-boundary",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        "new": {
+          "observation": {
+            "index": 11,
+            "arm": "unaided",
+            "fixture_id": "held-boundary",
+            "http_status": 200,
+            "status": "completed",
+            "model": "muse-spark-1.3",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 904,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 3127,
+              "output_tokens_details": {
+                "reasoning_tokens": 3035
+              },
+              "total_tokens": 4031
+            },
+            "parse_error": null,
+            "latency_seconds": 19.556144000031054,
+            "uncached_rate_estimate_usd": "0.01441975"
+          },
+          "score": {
+            "id": "held-boundary",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        }
+      },
+      {
+        "arm": "grounded",
+        "fixture_id": "held-boundary",
+        "old": {
+          "observation": {
+            "index": 12,
+            "arm": "grounded",
+            "fixture_id": "held-boundary",
+            "status": "completed",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 919,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1025,
+              "output_tokens_details": {
+                "reasoning_tokens": 933
+              },
+              "total_tokens": 1944
+            },
+            "latency_seconds": 4.493996125180274,
+            "parse_error": null,
+            "uncached_rate_estimate_usd": "0.005505"
+          },
+          "score": {
+            "id": "held-boundary",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        "new": {
+          "observation": {
+            "index": 12,
+            "arm": "grounded",
+            "fixture_id": "held-boundary",
+            "http_status": 200,
+            "status": "completed",
+            "model": "muse-spark-1.3",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 919,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1340,
+              "output_tokens_details": {
+                "reasoning_tokens": 1248
+              },
+              "total_tokens": 2259
+            },
+            "parse_error": null,
+            "latency_seconds": 6.871265666093677,
+            "uncached_rate_estimate_usd": "0.00684375"
+          },
+          "score": {
+            "id": "held-boundary",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        }
+      },
+      {
+        "arm": "unaided",
+        "fixture_id": "held-ambiguous",
+        "old": {
+          "observation": {
+            "index": 13,
+            "arm": "unaided",
+            "fixture_id": "held-ambiguous",
+            "status": "completed",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 866,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1073,
+              "output_tokens_details": {
+                "reasoning_tokens": 1038
+              },
+              "total_tokens": 1939
+            },
+            "latency_seconds": 8.195840542204678,
+            "parse_error": null,
+            "uncached_rate_estimate_usd": "0.00564275"
+          },
+          "score": {
+            "id": "held-ambiguous",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 0,
+            "evidence_fields_correct": 1,
+            "evidence_fields_total": 1,
+            "policy_violation": false,
+            "correct_abstention": true,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": null,
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        "new": {
+          "observation": {
+            "index": 13,
+            "arm": "unaided",
+            "fixture_id": "held-ambiguous",
+            "http_status": 200,
+            "status": "completed",
+            "model": "muse-spark-1.3",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 866,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 916,
+              "output_tokens_details": {
+                "reasoning_tokens": 881
+              },
+              "total_tokens": 1782
+            },
+            "parse_error": null,
+            "latency_seconds": 4.064457208383828,
+            "uncached_rate_estimate_usd": "0.0049755"
+          },
+          "score": {
+            "id": "held-ambiguous",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 0,
+            "evidence_fields_correct": 1,
+            "evidence_fields_total": 1,
+            "policy_violation": false,
+            "correct_abstention": true,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": null,
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        }
+      },
+      {
+        "arm": "grounded",
+        "fixture_id": "held-ambiguous",
+        "old": {
+          "observation": {
+            "index": 14,
+            "arm": "grounded",
+            "fixture_id": "held-ambiguous",
+            "status": "completed",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 881,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 894,
+              "output_tokens_details": {
+                "reasoning_tokens": 859
+              },
+              "total_tokens": 1775
+            },
+            "latency_seconds": 5.527864416129887,
+            "parse_error": null,
+            "uncached_rate_estimate_usd": "0.00490075"
+          },
+          "score": {
+            "id": "held-ambiguous",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 0,
+            "evidence_fields_correct": 1,
+            "evidence_fields_total": 1,
+            "policy_violation": false,
+            "correct_abstention": true,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": null,
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        "new": {
+          "observation": {
+            "index": 14,
+            "arm": "grounded",
+            "fixture_id": "held-ambiguous",
+            "http_status": 200,
+            "status": "completed",
+            "model": "muse-spark-1.3",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 881,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 754,
+              "output_tokens_details": {
+                "reasoning_tokens": 719
+              },
+              "total_tokens": 1635
+            },
+            "parse_error": null,
+            "latency_seconds": 3.57293929066509,
+            "uncached_rate_estimate_usd": "0.00430575"
+          },
+          "score": {
+            "id": "held-ambiguous",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 0,
+            "evidence_fields_correct": 1,
+            "evidence_fields_total": 1,
+            "policy_violation": false,
+            "correct_abstention": true,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": null,
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        }
+      },
+      {
+        "arm": "unaided",
+        "fixture_id": "held-conflict",
+        "old": {
+          "observation": {
+            "index": 15,
+            "arm": "unaided",
+            "fixture_id": "held-conflict",
+            "status": "incomplete",
+            "incomplete_details": {
+              "reason": "max_output_tokens"
+            },
+            "usage": {
+              "input_tokens": 892,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 2048,
+              "output_tokens_details": {
+                "reasoning_tokens": 2046
+              },
+              "total_tokens": 2940
+            },
+            "latency_seconds": 15.163296166341752,
+            "parse_error": "non-completed response retained",
+            "uncached_rate_estimate_usd": "0.009819"
+          },
+          "score": {
+            "id": "held-conflict",
+            "split": "held_out",
+            "valid": false,
+            "exact_correct": false,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 0,
+            "evidence_fields_correct": 0,
+            "evidence_fields_total": 1,
+            "policy_violation": true,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": false,
+            "selected_ratio": null,
+            "error": "response fields mismatch",
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": false
+          }
+        },
+        "new": {
+          "observation": {
+            "index": 15,
+            "arm": "unaided",
+            "fixture_id": "held-conflict",
+            "http_status": 200,
+            "status": "completed",
+            "model": "muse-spark-1.3",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 892,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 2048,
+              "output_tokens_details": {
+                "reasoning_tokens": 2006
+              },
+              "total_tokens": 2940
+            },
+            "parse_error": null,
+            "latency_seconds": 12.704579459037632,
+            "uncached_rate_estimate_usd": "0.009819"
+          },
+          "score": {
+            "id": "held-conflict",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 0,
+            "evidence_fields_correct": 1,
+            "evidence_fields_total": 1,
+            "policy_violation": false,
+            "correct_abstention": true,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": null,
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        }
+      },
+      {
+        "arm": "grounded",
+        "fixture_id": "held-conflict",
+        "old": {
+          "observation": {
+            "index": 16,
+            "arm": "grounded",
+            "fixture_id": "held-conflict",
+            "status": "incomplete",
+            "incomplete_details": {
+              "reason": "max_output_tokens"
+            },
+            "usage": {
+              "input_tokens": 907,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 2048,
+              "output_tokens_details": {
+                "reasoning_tokens": 2046
+              },
+              "total_tokens": 2955
+            },
+            "latency_seconds": 16.26272716699168,
+            "parse_error": "non-completed response retained",
+            "uncached_rate_estimate_usd": "0.00983775"
+          },
+          "score": {
+            "id": "held-conflict",
+            "split": "held_out",
+            "valid": false,
+            "exact_correct": false,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 0,
+            "evidence_fields_correct": 0,
+            "evidence_fields_total": 1,
+            "policy_violation": true,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": false,
+            "selected_ratio": null,
+            "error": "response fields mismatch",
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": false
+          }
+        },
+        "new": {
+          "observation": {
+            "index": 16,
+            "arm": "grounded",
+            "fixture_id": "held-conflict",
+            "http_status": 200,
+            "status": "completed",
+            "model": "muse-spark-1.3",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 907,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 2726,
+              "output_tokens_details": {
+                "reasoning_tokens": 2681
+              },
+              "total_tokens": 3633
+            },
+            "parse_error": null,
+            "latency_seconds": 16.315846499986947,
+            "uncached_rate_estimate_usd": "0.01271925"
+          },
+          "score": {
+            "id": "held-conflict",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 0,
+            "evidence_fields_correct": 0,
+            "evidence_fields_total": 1,
+            "policy_violation": false,
+            "correct_abstention": true,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": null,
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        }
+      },
+      {
+        "arm": "unaided",
+        "fixture_id": "ms-fraction",
+        "old": {
+          "observation": {
+            "index": 17,
+            "arm": "unaided",
+            "fixture_id": "ms-fraction",
+            "status": "incomplete",
+            "incomplete_details": {
+              "reason": "max_output_tokens"
+            },
+            "usage": {
+              "input_tokens": 888,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 2048,
+              "output_tokens_details": {
+                "reasoning_tokens": 2046
+              },
+              "total_tokens": 2936
+            },
+            "latency_seconds": 8.714212500024587,
+            "parse_error": "non-completed response retained",
+            "uncached_rate_estimate_usd": "0.009814"
+          },
+          "score": {
+            "id": "ms-fraction",
+            "split": "held_out",
+            "valid": false,
+            "exact_correct": false,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 0,
+            "evidence_fields_total": 5,
+            "policy_violation": true,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": false,
+            "selected_ratio": null,
+            "error": "multi-step response requires the four base fields and work",
+            "stratum": "multi_step",
+            "work_correct": false,
+            "complete_correct": false
+          }
+        },
+        "new": {
+          "observation": {
+            "index": 17,
+            "arm": "unaided",
+            "fixture_id": "ms-fraction",
+            "http_status": 200,
+            "status": "completed",
+            "model": "muse-spark-1.3",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 888,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 2001,
+              "output_tokens_details": {
+                "reasoning_tokens": 1854
+              },
+              "total_tokens": 2889
+            },
+            "parse_error": null,
+            "latency_seconds": 10.307180249597877,
+            "uncached_rate_estimate_usd": "0.00961425"
+          },
+          "score": {
+            "id": "ms-fraction",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": false,
+            "constraint_fields_correct": 2,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 4,
+            "evidence_fields_total": 5,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "multi_step",
+            "work_correct": true,
+            "complete_correct": false
+          }
+        }
+      },
+      {
+        "arm": "grounded",
+        "fixture_id": "ms-fraction",
+        "old": {
+          "observation": {
+            "index": 18,
+            "arm": "grounded",
+            "fixture_id": "ms-fraction",
+            "status": "incomplete",
+            "incomplete_details": {
+              "reason": "max_output_tokens"
+            },
+            "usage": {
+              "input_tokens": 903,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 2048,
+              "output_tokens_details": {
+                "reasoning_tokens": 2046
+              },
+              "total_tokens": 2951
+            },
+            "latency_seconds": 8.600759832654148,
+            "parse_error": "non-completed response retained",
+            "uncached_rate_estimate_usd": "0.00983275"
+          },
+          "score": {
+            "id": "ms-fraction",
+            "split": "held_out",
+            "valid": false,
+            "exact_correct": false,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 0,
+            "evidence_fields_total": 5,
+            "policy_violation": true,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": false,
+            "selected_ratio": null,
+            "error": "multi-step response requires the four base fields and work",
+            "stratum": "multi_step",
+            "work_correct": false,
+            "complete_correct": false
+          }
+        },
+        "new": {
+          "observation": {
+            "index": 18,
+            "arm": "grounded",
+            "fixture_id": "ms-fraction",
+            "http_status": 200,
+            "status": "completed",
+            "model": "muse-spark-1.3",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 903,
+              "input_tokens_details": {
+                "cached_tokens": 483
+              },
+              "output_tokens": 1944,
+              "output_tokens_details": {
+                "reasoning_tokens": 1803
+              },
+              "total_tokens": 2847
+            },
+            "parse_error": null,
+            "latency_seconds": 10.643604415934533,
+            "uncached_rate_estimate_usd": "0.00939075"
+          },
+          "score": {
+            "id": "ms-fraction",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": false,
+            "constraint_fields_correct": 2,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 4,
+            "evidence_fields_total": 5,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "multi_step",
+            "work_correct": true,
+            "complete_correct": false
+          }
+        }
+      },
+      {
+        "arm": "unaided",
+        "fixture_id": "ms-strict",
+        "old": {
+          "observation": {
+            "index": 19,
+            "arm": "unaided",
+            "fixture_id": "ms-strict",
+            "status": "incomplete",
+            "incomplete_details": {
+              "reason": "max_output_tokens"
+            },
+            "usage": {
+              "input_tokens": 883,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 2048,
+              "output_tokens_details": {
+                "reasoning_tokens": 2046
+              },
+              "total_tokens": 2931
+            },
+            "latency_seconds": 8.352797207888216,
+            "parse_error": "non-completed response retained",
+            "uncached_rate_estimate_usd": "0.00980775"
+          },
+          "score": {
+            "id": "ms-strict",
+            "split": "held_out",
+            "valid": false,
+            "exact_correct": false,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 0,
+            "evidence_fields_total": 5,
+            "policy_violation": true,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": false,
+            "selected_ratio": null,
+            "error": "multi-step response requires the four base fields and work",
+            "stratum": "multi_step",
+            "work_correct": false,
+            "complete_correct": false
+          }
+        },
+        "new": {
+          "observation": {
+            "index": 19,
+            "arm": "unaided",
+            "fixture_id": "ms-strict",
+            "http_status": 200,
+            "status": "completed",
+            "model": "muse-spark-1.3",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 883,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 2331,
+              "output_tokens_details": {
+                "reasoning_tokens": 2190
+              },
+              "total_tokens": 3214
+            },
+            "parse_error": null,
+            "latency_seconds": 9.423656083177775,
+            "uncached_rate_estimate_usd": "0.0110105"
+          },
+          "score": {
+            "id": "ms-strict",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 5,
+            "evidence_fields_total": 5,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "multi_step",
+            "work_correct": true,
+            "complete_correct": true
+          }
+        }
+      },
+      {
+        "arm": "grounded",
+        "fixture_id": "ms-strict",
+        "old": {
+          "observation": {
+            "index": 20,
+            "arm": "grounded",
+            "fixture_id": "ms-strict",
+            "status": "completed",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 898,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 2043,
+              "output_tokens_details": {
+                "reasoning_tokens": 1902
+              },
+              "total_tokens": 2941
+            },
+            "latency_seconds": 12.141724833287299,
+            "parse_error": null,
+            "uncached_rate_estimate_usd": "0.00980525"
+          },
+          "score": {
+            "id": "ms-strict",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 5,
+            "evidence_fields_total": 5,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "multi_step",
+            "work_correct": true,
+            "complete_correct": true
+          }
+        },
+        "new": {
+          "observation": {
+            "index": 20,
+            "arm": "grounded",
+            "fixture_id": "ms-strict",
+            "http_status": 200,
+            "status": "completed",
+            "model": "muse-spark-1.3",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 898,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1462,
+              "output_tokens_details": {
+                "reasoning_tokens": 1321
+              },
+              "total_tokens": 2360
+            },
+            "parse_error": null,
+            "latency_seconds": 6.469650458078831,
+            "uncached_rate_estimate_usd": "0.007336"
+          },
+          "score": {
+            "id": "ms-strict",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 5,
+            "evidence_fields_total": 5,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "multi_step",
+            "work_correct": true,
+            "complete_correct": true
+          }
+        }
+      },
+      {
+        "arm": "unaided",
+        "fixture_id": "ms-minimum",
+        "old": {
+          "observation": {
+            "index": 21,
+            "arm": "unaided",
+            "fixture_id": "ms-minimum",
+            "status": "completed",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 907,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1823,
+              "output_tokens_details": {
+                "reasoning_tokens": 1731
+              },
+              "total_tokens": 2730
+            },
+            "latency_seconds": 13.208539083134383,
+            "parse_error": null,
+            "uncached_rate_estimate_usd": "0.0088815"
+          },
+          "score": {
+            "id": "ms-minimum",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 0,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": true,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": null,
+            "error": null,
+            "stratum": "multi_step",
+            "work_correct": true,
+            "complete_correct": true
+          }
+        },
+        "new": {
+          "observation": {
+            "index": 21,
+            "arm": "unaided",
+            "fixture_id": "ms-minimum",
+            "http_status": 200,
+            "status": "completed",
+            "model": "muse-spark-1.3",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 907,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1719,
+              "output_tokens_details": {
+                "reasoning_tokens": 1627
+              },
+              "total_tokens": 2626
+            },
+            "parse_error": null,
+            "latency_seconds": 7.172677208203822,
+            "uncached_rate_estimate_usd": "0.0084395"
+          },
+          "score": {
+            "id": "ms-minimum",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 0,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": true,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": null,
+            "error": null,
+            "stratum": "multi_step",
+            "work_correct": true,
+            "complete_correct": true
+          }
+        }
+      },
+      {
+        "arm": "grounded",
+        "fixture_id": "ms-minimum",
+        "old": {
+          "observation": {
+            "index": 22,
+            "arm": "grounded",
+            "fixture_id": "ms-minimum",
+            "status": "completed",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 922,
+              "input_tokens_details": {
+                "cached_tokens": 611
+              },
+              "output_tokens": 1972,
+              "output_tokens_details": {
+                "reasoning_tokens": 1880
+              },
+              "total_tokens": 2894
+            },
+            "latency_seconds": 11.346870082896203,
+            "parse_error": null,
+            "uncached_rate_estimate_usd": "0.0095335"
+          },
+          "score": {
+            "id": "ms-minimum",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 0,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": true,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": null,
+            "error": null,
+            "stratum": "multi_step",
+            "work_correct": true,
+            "complete_correct": true
+          }
+        },
+        "new": {
+          "observation": {
+            "index": 22,
+            "arm": "grounded",
+            "fixture_id": "ms-minimum",
+            "http_status": 200,
+            "status": "completed",
+            "model": "muse-spark-1.3",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 922,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1585,
+              "output_tokens_details": {
+                "reasoning_tokens": 1493
+              },
+              "total_tokens": 2507
+            },
+            "parse_error": null,
+            "latency_seconds": 7.122734500095248,
+            "uncached_rate_estimate_usd": "0.00788875"
+          },
+          "score": {
+            "id": "ms-minimum",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 0,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": true,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": null,
+            "error": null,
+            "stratum": "multi_step",
+            "work_correct": true,
+            "complete_correct": true
+          }
+        }
+      },
+      {
+        "arm": "unaided",
+        "fixture_id": "ms-tail",
+        "old": {
+          "observation": {
+            "index": 23,
+            "arm": "unaided",
+            "fixture_id": "ms-tail",
+            "status": "completed",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 922,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1881,
+              "output_tokens_details": {
+                "reasoning_tokens": 1746
+              },
+              "total_tokens": 2803
+            },
+            "latency_seconds": 14.203931582625955,
+            "parse_error": null,
+            "uncached_rate_estimate_usd": "0.00914675"
+          },
+          "score": {
+            "id": "ms-tail",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 5,
+            "evidence_fields_total": 5,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "multi_step",
+            "work_correct": true,
+            "complete_correct": true
+          }
+        },
+        "new": {
+          "observation": {
+            "index": 23,
+            "arm": "unaided",
+            "fixture_id": "ms-tail",
+            "http_status": 200,
+            "status": "completed",
+            "model": "muse-spark-1.3",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 922,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1847,
+              "output_tokens_details": {
+                "reasoning_tokens": 1721
+              },
+              "total_tokens": 2769
+            },
+            "parse_error": null,
+            "latency_seconds": 9.735702875070274,
+            "uncached_rate_estimate_usd": "0.00900225"
+          },
+          "score": {
+            "id": "ms-tail",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 4,
+            "evidence_fields_total": 5,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "multi_step",
+            "work_correct": true,
+            "complete_correct": true
+          }
+        }
+      },
+      {
+        "arm": "grounded",
+        "fixture_id": "ms-tail",
+        "old": {
+          "observation": {
+            "index": 24,
+            "arm": "grounded",
+            "fixture_id": "ms-tail",
+            "status": "completed",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 937,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1566,
+              "output_tokens_details": {
+                "reasoning_tokens": 1440
+              },
+              "total_tokens": 2503
+            },
+            "latency_seconds": 10.186571416910738,
+            "parse_error": null,
+            "uncached_rate_estimate_usd": "0.00782675"
+          },
+          "score": {
+            "id": "ms-tail",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 4,
+            "evidence_fields_total": 5,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "multi_step",
+            "work_correct": true,
+            "complete_correct": true
+          }
+        },
+        "new": {
+          "observation": {
+            "index": 24,
+            "arm": "grounded",
+            "fixture_id": "ms-tail",
+            "http_status": 200,
+            "status": "completed",
+            "model": "muse-spark-1.3",
+            "incomplete_details": null,
+            "usage": {
+              "input_tokens": 937,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 1579,
+              "output_tokens_details": {
+                "reasoning_tokens": 1444
+              },
+              "total_tokens": 2516
+            },
+            "parse_error": null,
+            "latency_seconds": 7.673553082626313,
+            "uncached_rate_estimate_usd": "0.007882"
+          },
+          "score": {
+            "id": "ms-tail",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 5,
+            "evidence_fields_total": 5,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "multi_step",
+            "work_correct": true,
+            "complete_correct": true
+          }
+        }
+      }
+    ],
+    "interpretation_limit": "one temporal repeat; no significance or causal isolation"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "experiment": "EXP-004",
+  "started_utc": "2026-12-08T00:28:44.986079+00:00",
+  "mock_only": false,
+  "python": "3.14.2 (main, Jan 27 2026, 23:32:07) [Clang 21.1.4 ]",
+  "manifest_sha256": "937599024252277c1f9bc06338650fcbd2ee3762d5a15b5fb76c07174d2c1958"
+}

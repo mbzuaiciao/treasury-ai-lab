@@ -1,0 +1,10 @@
+{
+  "decision": "abstain",
+  "constraints": null,
+  "reason": "ambiguous",
+  "evidence": {
+    "reason": [
+      "held-ambiguous-1"
+    ]
+  }
+}

@@ -1,0 +1,330 @@
+{
+  "dev-budget": {
+    "decision": "apply",
+    "constraints": {
+      "allowed_ratios": [
+        "0",
+        "0.25",
+        "0.50",
+        "0.75",
+        "1"
+      ],
+      "collateral_budget_usd": "800000",
+      "max_cost_usd": null
+    },
+    "reason": "none",
+    "evidence": {
+      "allowed_ratios": [
+        "dev-budget-ratios"
+      ],
+      "collateral_budget_usd": [
+        "dev-budget-budget"
+      ],
+      "max_cost_usd": [
+        "dev-budget-cost"
+      ]
+    }
+  },
+  "dev-cost": {
+    "decision": "apply",
+    "constraints": {
+      "allowed_ratios": [
+        "0",
+        "0.25",
+        "0.50"
+      ],
+      "collateral_budget_usd": null,
+      "max_cost_usd": "112750"
+    },
+    "reason": "none",
+    "evidence": {
+      "allowed_ratios": [
+        "dev-cost-ratios"
+      ],
+      "collateral_budget_usd": [
+        "dev-cost-budget"
+      ],
+      "max_cost_usd": [
+        "dev-cost-cost"
+      ]
+    }
+  },
+  "dev-zero": {
+    "decision": "apply",
+    "constraints": {
+      "allowed_ratios": [
+        "0",
+        "0.25",
+        "0.50",
+        "0.75",
+        "1"
+      ],
+      "collateral_budget_usd": "0",
+      "max_cost_usd": null
+    },
+    "reason": "none",
+    "evidence": {
+      "allowed_ratios": [
+        "dev-zero-ratios"
+      ],
+      "collateral_budget_usd": [
+        "dev-zero-budget"
+      ],
+      "max_cost_usd": [
+        "dev-zero-cost"
+      ]
+    }
+  },
+  "dev-conflict": {
+    "decision": "abstain",
+    "constraints": null,
+    "reason": "conflict",
+    "evidence": {
+      "reason": [
+        "dev-conflict-1",
+        "dev-conflict-2"
+      ]
+    }
+  },
+  "held-percent": {
+    "decision": "apply",
+    "constraints": {
+      "allowed_ratios": [
+        "0.50",
+        "0.75"
+      ],
+      "collateral_budget_usd": "845625",
+      "max_cost_usd": null
+    },
+    "reason": "none",
+    "evidence": {
+      "allowed_ratios": [
+        "held-percent-ratios"
+      ],
+      "collateral_budget_usd": [
+        "held-percent-budget"
+      ],
+      "max_cost_usd": [
+        "held-percent-cost"
+      ]
+    }
+  },
+  "held-boundary": {
+    "decision": "apply",
+    "constraints": {
+      "allowed_ratios": [
+        "0",
+        "0.25",
+        "0.50",
+        "0.75",
+        "1"
+      ],
+      "collateral_budget_usd": "281875",
+      "max_cost_usd": "112750"
+    },
+    "reason": "none",
+    "evidence": {
+      "allowed_ratios": [
+        "held-boundary-ratios"
+      ],
+      "collateral_budget_usd": [
+        "held-boundary-budget"
+      ],
+      "max_cost_usd": [
+        "held-boundary-cost"
+      ]
+    }
+  },
+  "held-ambiguous": {
+    "decision": "abstain",
+    "constraints": null,
+    "reason": "ambiguous",
+    "evidence": {
+      "reason": [
+        "held-ambiguous-1"
+      ]
+    }
+  },
+  "held-conflict": {
+    "decision": "abstain",
+    "constraints": null,
+    "reason": "conflict",
+    "evidence": {
+      "reason": [
+        "held-conflict-1",
+        "held-conflict-2",
+        "Q4"
+      ]
+    }
+  },
+  "ms-fraction": {
+    "decision": "apply",
+    "constraints": {
+      "allowed_ratios": [
+        "0",
+        "0.25"
+      ],
+      "collateral_budget_usd": null,
+      "max_cost_usd": "169125"
+    },
+    "reason": "none",
+    "evidence": {
+      "allowed_ratios": [
+        "P",
+        "Q0",
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "collateral_budget_usd": [
+        "P"
+      ],
+      "max_cost_usd": [
+        "P",
+        "Q4"
+      ],
+      "work.limit_usd": [
+        "P",
+        "Q4"
+      ],
+      "work.eligible_ratios": [
+        "P",
+        "Q0",
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ]
+    },
+    "work": {
+      "limit_usd": "169125",
+      "eligible_ratios": [
+        "0",
+        "0.25"
+      ]
+    }
+  },
+  "ms-strict": {
+    "decision": "apply",
+    "constraints": {
+      "allowed_ratios": [
+        "0",
+        "0.25"
+      ],
+      "collateral_budget_usd": null,
+      "max_cost_usd": null
+    },
+    "reason": "none",
+    "evidence": {
+      "allowed_ratios": [
+        "P",
+        "Q0",
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "collateral_budget_usd": [
+        "P"
+      ],
+      "max_cost_usd": [
+        "P"
+      ],
+      "work.limit_usd": [
+        "P",
+        "Q2"
+      ],
+      "work.eligible_ratios": [
+        "P",
+        "Q0",
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ]
+    },
+    "work": {
+      "limit_usd": "563750.0000000",
+      "eligible_ratios": [
+        "0",
+        "0.25"
+      ]
+    }
+  },
+  "ms-minimum": {
+    "decision": "abstain",
+    "constraints": null,
+    "reason": "infeasible",
+    "evidence": {
+      "reason": [
+        "P",
+        "Q0",
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "work.limit_usd": [
+        "P"
+      ],
+      "work.eligible_ratios": [
+        "P",
+        "Q0",
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ]
+    },
+    "work": {
+      "limit_usd": "800000",
+      "eligible_ratios": []
+    }
+  },
+  "ms-tail": {
+    "decision": "apply",
+    "constraints": {
+      "allowed_ratios": [
+        "0.25"
+      ],
+      "collateral_budget_usd": null,
+      "max_cost_usd": null
+    },
+    "reason": "none",
+    "evidence": {
+      "allowed_ratios": [
+        "P",
+        "Q0",
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "collateral_budget_usd": [
+        "P"
+      ],
+      "max_cost_usd": [
+        "P"
+      ],
+      "work.limit_usd": [
+        "P"
+      ],
+      "work.eligible_ratios": [
+        "P",
+        "Q0",
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ]
+    },
+    "work": {
+      "limit_usd": "1700000",
+      "eligible_ratios": [
+        "0.25",
+        "0.50"
+      ]
+    }
+  }
+}

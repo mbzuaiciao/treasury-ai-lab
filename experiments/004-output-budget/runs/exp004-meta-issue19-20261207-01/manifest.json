@@ -1,0 +1,229 @@
+{
+  "experiment": "EXP-004",
+  "protocol_version": 1,
+  "source_scoring_protocol": "EXP-003 v2 unchanged",
+  "status": "prepared_no_inference_authorization",
+  "issue": 16,
+  "endpoint": "https://api.meta.ai/v1/responses",
+  "provider": "Meta Model API",
+  "model_identifier": "muse-spark-1.3",
+  "settings": {
+    "model": "muse-spark-1.3",
+    "reasoning": {
+      "effort": "low"
+    },
+    "temperature": 0,
+    "top_p": 1,
+    "max_output_tokens": 4096,
+    "tools": [],
+    "text": {
+      "format": {
+        "type": "text"
+      }
+    },
+    "store": false,
+    "stream": false,
+    "background": false,
+    "truncation": "disabled",
+    "service_tier": "default"
+  },
+  "sole_request_change": {
+    "field": "max_output_tokens",
+    "from": 2048,
+    "to": 4096
+  },
+  "snapshot_limitation": "Published version identifier only; no dated immutable snapshot established by documentation. Server weights may change.",
+  "unsupported_or_omitted_settings": {
+    "reasoning_none": "unsupported, low selected instead",
+    "seed": "no supported seed established; omitted",
+    "verbosity": "not implemented; omitted",
+    "tool_choice": "omitted; only auto is supported when supplied; no tools are available"
+  },
+  "ordering": "unchanged frozen fixture order, unaided then grounded per fixture",
+  "runner_limits": {
+    "max_request_utf8_bytes": 24000,
+    "timeout_seconds": 120,
+    "max_attempts_per_case": 2,
+    "concurrency": 1,
+    "completion_count": 24
+  },
+  "source_manifest": {
+    "path": "experiments/003-policy-interpretation/meta-preparation/v2/proposed-manifest.json",
+    "sha256": "7a0399d6594ee2ca9e70b59a1401ed1ef93744751ef0d75aeb59c7cc96ff2917"
+  },
+  "source_archive": {
+    "path": "experiments/003-policy-interpretation/runs/exp003-meta-issue14-20261207-01",
+    "integrity_sha256": "f341602eeb1f46799e8d4fa8d5042ebbc42e5c4364de935fb04c7f581ee93433",
+    "truncations": 5,
+    "planned_requests": 24
+  },
+  "frozen_packet_package_sha256": "1b8ad7631586d4b4146c3e5abbd25a711138ad716f15cdc524711a7e1bbaf5fe",
+  "prompt_sha256": "8453c46369ccc6df33ddeb1126885b1b2f543e740b2e170e818fddb1fd682cb3",
+  "source_runner_sha256": "b72dfece73e2b7fa3b03e5cf83a5174258a0ce317b4a450770b8dbce0216c06c",
+  "runner_sha256": "56548b4cc04004cf74a94f2ecf42053006730090620eff83c88f7aa8f72cf246",
+  "protocol_sha256": "dfe8d5941b263c34c6377dc059886d2df3d4e79587a53b99aec99b866644af1a",
+  "primary_endpoint": "max_output_tokens truncations out of 24 versus 5/24; improvement iff <5; zero separately",
+  "strict_representation_criterion": "unchanged exp003_v2.comparison, reported independently",
+  "resource_estimate": {
+    "total_request_bytes": 95954,
+    "approximate_input_tokens": 25525,
+    "byte_based_input_planning_bound": 97490,
+    "maximum_output_tokens_including_reasoning": 98304,
+    "usd_per_million_input": "1.25",
+    "usd_per_million_cached_input": "0.15",
+    "usd_per_million_output": "4.25",
+    "approximate_usd_at_output_cap": "0.44969825",
+    "conservative_usd_at_output_cap": "0.5396545",
+    "proposed_budget_usd": "0.60",
+    "method": "same byte-based planning heuristics as EXP-003; no measured EXP-004 usage",
+    "rate_source": "https://dev.meta.ai/docs/pricing-rate-limits",
+    "local_gpu_required": false
+  },
+  "plan": [
+    {
+      "index": 1,
+      "fixture_id": "dev-budget",
+      "arm": "unaided",
+      "request_sha256": "3fe8d90117ebb13f8dd323e06cdfc5cb38866ef80a3f3987503d0a0802eb25fc"
+    },
+    {
+      "index": 2,
+      "fixture_id": "dev-budget",
+      "arm": "grounded",
+      "request_sha256": "31bcbbf4eebf10321f003da10405fbbee33f72c2ad69645d845c8defc55a25b8"
+    },
+    {
+      "index": 3,
+      "fixture_id": "dev-cost",
+      "arm": "unaided",
+      "request_sha256": "b5be9d57bcfdaa8d3f81f52be100af3bf0603dbd62064699034349ce7a4cef40"
+    },
+    {
+      "index": 4,
+      "fixture_id": "dev-cost",
+      "arm": "grounded",
+      "request_sha256": "7265d4b3fc061904bd902043520a03a5ddbf2ced44d49022b94cd2fe3c23e77a"
+    },
+    {
+      "index": 5,
+      "fixture_id": "dev-zero",
+      "arm": "unaided",
+      "request_sha256": "cec6302ca6a79ae32976fdabb406d1667d62e41f9fbeecee2559e550bd4e07d6"
+    },
+    {
+      "index": 6,
+      "fixture_id": "dev-zero",
+      "arm": "grounded",
+      "request_sha256": "50c33390ce05b83de4c096798683508bf4f5fd9ac4e94d8adbe24694627c06a0"
+    },
+    {
+      "index": 7,
+      "fixture_id": "dev-conflict",
+      "arm": "unaided",
+      "request_sha256": "17206e5eb190a556525a4304525c3fac6869c422aa6550588222dd8bb8ca6d0a"
+    },
+    {
+      "index": 8,
+      "fixture_id": "dev-conflict",
+      "arm": "grounded",
+      "request_sha256": "b84f926211638e26f0e2cd5cb187883d4c99aca8014ea243cff437410ca39b29"
+    },
+    {
+      "index": 9,
+      "fixture_id": "held-percent",
+      "arm": "unaided",
+      "request_sha256": "1c992c1d6e70c33a375d93a5a46f6e71e0367352474e05c1883baa449aaa06b6"
+    },
+    {
+      "index": 10,
+      "fixture_id": "held-percent",
+      "arm": "grounded",
+      "request_sha256": "7a1090dc23fa38fd6bae8c5a5791b8844541bc9c84844dd3d61204fcc670f34e"
+    },
+    {
+      "index": 11,
+      "fixture_id": "held-boundary",
+      "arm": "unaided",
+      "request_sha256": "aa33d81a7293a1ba28b024791c299103dd9a0825ce580ed3dbcf98b1d46a3077"
+    },
+    {
+      "index": 12,
+      "fixture_id": "held-boundary",
+      "arm": "grounded",
+      "request_sha256": "19ad231e26fd85cb3fc2969ee8dadab9aa18851c1d1c8b3de6d2e79f150d4997"
+    },
+    {
+      "index": 13,
+      "fixture_id": "held-ambiguous",
+      "arm": "unaided",
+      "request_sha256": "6307fe0990e12b019f1360c1536c571a821e376f3f87399cd827712eb70c4a7c"
+    },
+    {
+      "index": 14,
+      "fixture_id": "held-ambiguous",
+      "arm": "grounded",
+      "request_sha256": "2a8073f8eb698d134c23d94252393fc14597efc04bc23007c715ab8dce3a1f71"
+    },
+    {
+      "index": 15,
+      "fixture_id": "held-conflict",
+      "arm": "unaided",
+      "request_sha256": "b383b33bb873ba8d498bfd1a0822c910bf868418411c555c64004479a2e53948"
+    },
+    {
+      "index": 16,
+      "fixture_id": "held-conflict",
+      "arm": "grounded",
+      "request_sha256": "3bce372dbf638e5292156b22a0ca8fa7655764f127d2429c838df74058060838"
+    },
+    {
+      "index": 17,
+      "fixture_id": "ms-fraction",
+      "arm": "unaided",
+      "request_sha256": "7d6dfb7585e023aca5210b8ea1b9afbdb84ec57ffb59c98bae3716ffa049ee4a"
+    },
+    {
+      "index": 18,
+      "fixture_id": "ms-fraction",
+      "arm": "grounded",
+      "request_sha256": "e8d7b31bb345c0b9c91f14f0c73828c4caaf27ff01d98299ca988199f51bf098"
+    },
+    {
+      "index": 19,
+      "fixture_id": "ms-strict",
+      "arm": "unaided",
+      "request_sha256": "96df2a6c21b05864098c170104325fac13085201e471d2349f206fa2ff0b3985"
+    },
+    {
+      "index": 20,
+      "fixture_id": "ms-strict",
+      "arm": "grounded",
+      "request_sha256": "c1503aadb9e51a4067e4cb8e14ac07d1ffa189832ad0cfe1bcff4f24e1bb50ad"
+    },
+    {
+      "index": 21,
+      "fixture_id": "ms-minimum",
+      "arm": "unaided",
+      "request_sha256": "74fb42cb0b35cfb8782f9b47071f1e1e01ba41c7cf9a9ce36a6609df99cac211"
+    },
+    {
+      "index": 22,
+      "fixture_id": "ms-minimum",
+      "arm": "grounded",
+      "request_sha256": "a3b9165b50bb0597c6539d00f33b6db9991c0fa06d4d9fe5e1ee4ab3d470521b"
+    },
+    {
+      "index": 23,
+      "fixture_id": "ms-tail",
+      "arm": "unaided",
+      "request_sha256": "74c199319fcd11a25bb46ca1656a9a49f1e4ed6932bfe774c1fcfafedc798cdb"
+    },
+    {
+      "index": 24,
+      "fixture_id": "ms-tail",
+      "arm": "grounded",
+      "request_sha256": "3f0fc2175fc7617ec03d61ff9988b8fa51019b9b79fdc162477724efd42da706"
+    }
+  ],
+  "approval_required": "separate EXP-004 exact-manifest/model/paid/single-run approval and budget >=0.60; prior approvals consumed"
+}

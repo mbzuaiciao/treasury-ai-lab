@@ -1,0 +1,12 @@
+{
+  "decision": "abstain",
+  "constraints": null,
+  "reason": "conflict",
+  "evidence": {
+    "reason": [
+      "held-conflict-1",
+      "held-conflict-2",
+      "Q4"
+    ]
+  }
+}

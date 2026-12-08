@@ -1,0 +1,24 @@
+{
+  "decision": "apply",
+  "constraints": {
+    "allowed_ratios": [
+      "0",
+      "0.25",
+      "0.50"
+    ],
+    "collateral_budget_usd": null,
+    "max_cost_usd": "112750"
+  },
+  "reason": "none",
+  "evidence": {
+    "allowed_ratios": [
+      "dev-cost-ratios"
+    ],
+    "collateral_budget_usd": [
+      "dev-cost-budget"
+    ],
+    "max_cost_usd": [
+      "dev-cost-cost"
+    ]
+  }
+}

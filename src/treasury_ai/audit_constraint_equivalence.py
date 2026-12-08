@@ -5,7 +5,7 @@ Print deterministic JSON. This does not replace any frozen metric or criterion.
 import hashlib
 import json
 
-import exp003_v2 as experiment
+from treasury_ai import exp003_v2 as experiment
 
 base = experiment.v1
 ARCHIVE = base.ROOT / "experiments/004-output-budget/runs/exp004-meta-issue19-20261207-01"

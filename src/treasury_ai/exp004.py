@@ -8,7 +8,7 @@ import re
 import sys
 import time
 
-import exp003_meta_runner as base
+from treasury_ai import exp003_meta_runner as base
 
 ROOT = base.ROOT
 DIRECTORY = ROOT / "experiments/004-output-budget"
@@ -73,6 +73,7 @@ def proposed_manifest():
 
 
 def checked_manifest():
+    raise RuntimeError("Historical runner only: use pinned checkout for offline verification; live execution is disabled")
     manifest = base.experiment.v1.load_json(DIRECTORY / "proposed-manifest.json")
     if manifest != proposed_manifest():
         raise ValueError("EXP-004 manifest, source, protocol or plan changed; review required")
@@ -188,6 +189,7 @@ def run(output, transport, *, mock_only, approval=None, clock=base.archived.utc_
 
 
 def check_approval(path):
+    raise RuntimeError("Historical runner only: use pinned checkout for offline verification; live execution is disabled")
     approval = base.experiment.v1.load_json(path)
     valid = (isinstance(approval, dict) and approval.get("experiment") == "EXP-004"
              and approval.get("provider") == "Meta Model API" and approval.get("model_identifier") == base.MODEL
@@ -211,6 +213,7 @@ def check_approval(path):
 
 
 def main():
+    raise RuntimeError("Historical runner only: use pinned checkout for offline verification; live execution is disabled")
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--dry-run", action="store_true")

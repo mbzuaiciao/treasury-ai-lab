@@ -1,6 +1,6 @@
 import unittest
 from decimal import Decimal
-from scenarios import evaluate
+from treasury_ai.scenarios import evaluate
 
 class ScenarioTests(unittest.TestCase):
     def test_baseline_and_full_hedge(self):

@@ -4,7 +4,7 @@ import copy
 import hashlib
 import json
 
-import exp003 as v1
+from treasury_ai import exp003 as v1
 
 DIRECTORY = v1.DIRECTORY / "v2"
 QUANT_FIELDS = ("ratio", "hedge_cost_usd", "collateral_usd", "cvar95_usd", "objective_usd")
@@ -14,9 +14,7 @@ WORK_FIELDS = ("limit_usd", "eligible_ratios")
 def load_data():
     original, candidates = v1.load_data()  # also verifies the unchanged v1 freeze
     manifest = v1.load_json(DIRECTORY / "freeze.json")
-    for path, expected in manifest["sha256"].items():
-        if hashlib.sha256((v1.ROOT / path).read_bytes()).hexdigest() != expected:
-            raise ValueError(f"v2 frozen artifact changed: {path}")
+    v1.verify_inventory(v1.ROOT, manifest["sha256"])
     new = v1.load_json(DIRECTORY / "fixtures.json")["cases"]
     fixtures = [dict(f, stratum="diagnostic") for f in original] + new
     if len({f["id"] for f in fixtures}) != len(fixtures):

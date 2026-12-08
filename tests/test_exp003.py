@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import exp003 as e
+from treasury_ai import exp003 as e
 
 
 class PolicyVerifierTests(unittest.TestCase):

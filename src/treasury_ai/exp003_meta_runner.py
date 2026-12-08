@@ -15,7 +15,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-import exp003_runner as archived
+from treasury_ai import exp003_runner as archived
 
 experiment = archived.experiment
 ROOT = experiment.v1.ROOT
@@ -157,6 +157,7 @@ def proposed_manifest():
 
 
 def checked_manifest():
+    raise RuntimeError("Historical runner only: use pinned checkout for offline verification; live execution is disabled")
     archived.checked_manifest()  # archived preparation must also stay intact
     if digest((PREVIOUS_DIRECTORY / "proposed-manifest.json").read_bytes()) != PREVIOUS_MANIFEST_SHA256:
         raise ValueError("prior Meta manifest changed; historical provenance must remain intact")
@@ -177,6 +178,7 @@ def redact(text, key):
 
 class MetaTransport:
     def __init__(self, approval, *, env_path=ROOT / ".env"):
+        raise RuntimeError("Live inference is disabled in the migrated package")
         if not approval or approval.get("provider") != "Meta Model API":
             raise ValueError("separate Meta execution approval required")
         self._key = load_credentials(env_path)
@@ -299,6 +301,7 @@ def run(output, transport, *, mock_only, approval=None, clock=archived.utc_now,
 
 
 def check_approval(path):
+    raise RuntimeError("Historical runner only: use pinned checkout for offline verification; live execution is disabled")
     approval = experiment.v1.load_json(path)
     if not isinstance(approval, dict):
         raise ValueError("Meta approval must be a structured record")
@@ -320,6 +323,7 @@ def check_approval(path):
 
 
 def main():
+    raise RuntimeError("Historical runner only: use pinned checkout for offline verification; live execution is disabled")
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--configure-local-ignore", action="store_true")

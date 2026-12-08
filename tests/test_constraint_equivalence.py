@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-import audit_constraint_equivalence as audit
+from treasury_ai import audit_constraint_equivalence as audit
 
 
 class ConstraintEquivalenceTests(unittest.TestCase):

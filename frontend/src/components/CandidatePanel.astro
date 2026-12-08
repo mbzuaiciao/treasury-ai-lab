@@ -1,0 +1,45 @@
+---
+const { scenario, active } = Astro.props;
+const names = { economic: 'Economic trade-off', constrained: 'Collateral constrained', certain_costless_unconstrained: 'Certain, costless control' };
+const selected = scenario.candidates.findIndex(c => c.optimal);
+---
+<div data-scenario={scenario.id} hidden={!active}>
+  <div class="chart-heading"><span>{names[scenario.id]}</span><span>Collateral budget: {scenario.budget_display}</span></div>
+  <div class="comparison-layout">
+    <div>
+      <svg class="objective-chart" viewBox="0 0 580 245" role="img" aria-label={`${names[scenario.id]}: objective across all five hedge ratios. Exact values in the following table.`}>
+        <text x="14" y="18" class="chart-caption">Objective · USD · lower is better</text>
+        {[50, 95, 140, 185].map(y => <line x1="54" x2="522" y1={y} y2={y} class="gridline" />)}
+        <polyline points={scenario.candidates.map(c => `${c.x},${c.y}`).join(' ')} class="chart-line" />
+        {scenario.candidates.map((c, i) => <g>
+          <circle cx={c.x} cy={c.y} r={c.optimal ? 9 : 5} class:list={['chart-point', { optimum: c.optimal, unavailable: !c.feasible }]} />
+          <circle cx={c.x} cy={c.y} r="14" class="selection-ring" data-point={i} hidden={i !== selected} />
+          <text x={c.x} y="222" text-anchor="middle" class="chart-caption">{c.ratio_display}</text>
+        </g>)}
+      </svg>
+      <div class="ratio-selector" role="group" aria-label="Inspect a hedge candidate">
+        {scenario.candidates.map((c, i) => <button type="button" data-candidate={i} aria-pressed={i === selected}>
+          {c.ratio_display}{c.optimal && <span class="sr-only"> · lowest feasible objective</span>}
+        </button>)}
+      </div>
+    </div>
+    <div>
+      {scenario.candidates.map((c, i) => <div class="candidate-detail" data-candidate-detail={i} hidden={i !== selected}>
+        <div class="detail-top"><span class="eyebrow">Selected for inspection</span><span class:list={['badge', c.optimal ? 'positive' : !c.feasible ? 'caution' : 'neutral']}>{c.optimal ? 'Frozen optimum' : c.feasible ? 'Feasible' : 'Outside budget'}</span></div>
+        <p class="candidate-value">{c.ratio_display}<span>additional hedge</span></p>
+        <dl class="metric-list">
+          <div><dt>Hedge cost</dt><dd>{c.display.hedge_cost_usd}</dd></div>
+          <div><dt>Collateral</dt><dd>{c.display.collateral_usd}</dd></div>
+          <div><dt>Tail risk <span class="muted">CVaR95</span></dt><dd>{c.display.cvar95_usd}</dd></div>
+          <div class="total"><dt>Objective</dt><dd>{c.display.objective_usd}</dd></div>
+        </dl>
+      </div>)}
+    </div>
+  </div>
+  <details class="data-details"><summary>Compare all five candidates <span>Exact archived values</span></summary>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="All candidate values">
+      <table><thead><tr><th>Hedge</th><th>Cost · USD</th><th>Collateral · USD</th><th>CVaR95 · USD</th><th>Objective · USD</th><th>Status</th></tr></thead>
+      <tbody>{scenario.candidates.map(c => <tr class:list={{ 'optimal-row': c.optimal }}><th scope="row">{c.ratio_display}</th><td>{c.display.hedge_cost_usd}</td><td>{c.display.collateral_usd}</td><td>{c.display.cvar95_usd}</td><td>{c.display.objective_usd}</td><td>{c.optimal ? 'Optimum' : c.feasible ? 'Feasible' : 'Excluded'}</td></tr>)}</tbody></table>
+    </div>
+  </details>
+</div>

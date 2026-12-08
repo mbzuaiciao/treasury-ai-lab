@@ -70,3 +70,33 @@ is tracked. `git diff --check` passes. No dependencies or project metadata added
 Stop for investigator review with a draft PR. A future single pilot may proceed
 only after exact EXP-004 configuration/budget/execution approval; even a ceiling
 or negative future outcome must be archived without tuning or another run.
+
+## PR #18 portability amendment
+
+Replaced the three machine-specific absolute keys in `freeze.json` with
+repository-relative paths. All five recorded file digests are unchanged. No
+protocol, runner, test source, configuration, approval template, model input or
+request hash changed; manifest SHA-256 remains
+`937599024252277c1f9bc06338650fcbd2ee3762d5a15b5fb76c07174d2c1958`.
+
+### Portability check
+
+Copied tracked files into a temporary relocated checkout, excluding `.git`, `.env`
+and ignored files. From a different working directory, a fresh Python process
+validated the complete manifest/freeze/reference chain and all 24 request hashes.
+File reads from the original checkout were explicitly forbidden, demonstrating
+that verification uses the relocated files. All freeze keys are relative and have
+no parent traversal. No persistent infrastructure or dependencies were added.
+
+### Existing tests
+
+```text
+UV_CACHE_DIR=/tmp/treasury-ai-lab-uv-cache uv run --no-project python -m unittest discover -s tests
+.....................................................................
+----------------------------------------------------------------------
+Ran 69 tests in 5.274s
+
+OK
+```
+
+`git diff --check` passes. This amendment performs no live inference or merge.

@@ -8,7 +8,8 @@ frozen experiments.
 ## Local use
 
 Requires Node compatible with Astro 7 (at least 22.23.4), npm, Python and uv.
-Validated with Node 26.14.0 and npm 11.21.3. From this directory:
+Validated with Node 26.14.0 and npm 11.21.3. Use a full Git clone; from
+the repository root, run `uv sync --locked` first. Then from this directory:
 
 ```sh
 npm ci
@@ -28,7 +29,7 @@ the preview in a background process; `npm exec astro preview stop` stops this
 project's preview. This is local preview only, not deployment.
 
 Both `dev` and `build` first run `scripts/export_research.py` using uv. The export
-uses the existing `src/treasury_ai` evaluation namespace, checks historical fixture
+uses the physically migrated `src/treasury_ai` evaluation package, checks historical fixture
 and archive integrity, and replays EXP-002 plus the constraint audit in memory.
 It writes only ignored `src/data/research.json`. `node_modules`, `.astro`, `dist`
 and frontend dotenv files are also ignored. The repository's root `.env` is never
@@ -64,7 +65,7 @@ The retrospective audit remains separate from exact structured correctness.
 From the repository root:
 
 ```sh
-uv run --no-project python -m unittest discover -s tests
+uv run python -m unittest discover -s tests
 ```
 
 For browser checks, first build and start the production preview, then in this
@@ -79,13 +80,14 @@ Replace the address with Astro's printed preview address if different. Playwrigh
 is a development dependency only. The check exercises all scenarios and answers,
 compares rendered numbers to the export, tests keyboard controls and 320/390/768/
 1440px widths, rejects page errors and external runtime requests, and captures
-eight screenshots plus a validation log under `docs/screenshots/issue-24/`.
+ten screenshots plus a validation log under `docs/screenshots/issue-26/`.
 
-See [validation and screenshots](../docs/frontend-validation.md). Design uses
+See [current validation and screenshots](../docs/issue-26-validation.md) and the
+[three-minute demo](../docs/demo-walkthrough.md). Design uses
 system typography, restrained slate/blue colors, generous whitespace, responsive
 layouts, native controls, visible focus, a skip link, reduced-motion support and
 keyboard-scrollable tables. No external fonts, images, UI framework, analytics or
 services are required. Astro and Playwright are pinned in `package-lock.json`.
 
-Stopped for investigator review of issue #24. No inference, paid service,
+Issue #26 retains the workflow and adds scenario-scaled USD ticks and plain-English definitions. No inference, paid service,
 deployment or merge is authorized by the frontend.

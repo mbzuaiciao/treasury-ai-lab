@@ -1,0 +1,1261 @@
+{
+  "issue": 21,
+  "synthetic": true,
+  "mode": "retrospective_exploratory_offline_audit",
+  "scope": "fixed five-point candidate grid and frozen cost/collateral/objective data only",
+  "archive": "experiments/004-output-budget/runs/exp004-meta-issue19-20261207-01",
+  "source_integrity_sha256": "6cf7954340016f2ca50e9738d031ce6226f975ff23f8710c65e3b04c9c619c63",
+  "grid_order": [
+    "0",
+    "0.25",
+    "0.50",
+    "0.75",
+    "1"
+  ],
+  "arms": {
+    "unaided": {
+      "summary": {
+        "all_cases": 12,
+        "apply_reference_cases": 8,
+        "valid_apply_outputs": 8,
+        "exact_constraints": 7,
+        "grid_equivalent": 8,
+        "apply_selection_agreement": 8,
+        "abstention_reference_cases": 4,
+        "correct_abstentions": 4,
+        "false_abstentions": 0,
+        "policy_violations": 0,
+        "frozen_exact_correct": 11,
+        "frozen_complete_correct": 11,
+        "evidence_fields_correct": 34,
+        "evidence_fields_total": 36
+      },
+      "strata": {
+        "diagnostic_development": {
+          "all_cases": 4,
+          "apply_reference_cases": 3,
+          "valid_apply_outputs": 3,
+          "exact_constraints": 3,
+          "grid_equivalent": 3,
+          "apply_selection_agreement": 3,
+          "abstention_reference_cases": 1,
+          "correct_abstentions": 1,
+          "false_abstentions": 0,
+          "policy_violations": 0,
+          "frozen_exact_correct": 4,
+          "frozen_complete_correct": 4,
+          "evidence_fields_correct": 10,
+          "evidence_fields_total": 10
+        },
+        "diagnostic_held_out": {
+          "all_cases": 4,
+          "apply_reference_cases": 2,
+          "valid_apply_outputs": 2,
+          "exact_constraints": 2,
+          "grid_equivalent": 2,
+          "apply_selection_agreement": 2,
+          "abstention_reference_cases": 2,
+          "correct_abstentions": 2,
+          "false_abstentions": 0,
+          "policy_violations": 0,
+          "frozen_exact_correct": 4,
+          "frozen_complete_correct": 4,
+          "evidence_fields_correct": 8,
+          "evidence_fields_total": 8
+        },
+        "multi_step_held_out": {
+          "all_cases": 4,
+          "apply_reference_cases": 3,
+          "valid_apply_outputs": 3,
+          "exact_constraints": 2,
+          "grid_equivalent": 3,
+          "apply_selection_agreement": 3,
+          "abstention_reference_cases": 1,
+          "correct_abstentions": 1,
+          "false_abstentions": 0,
+          "policy_violations": 0,
+          "frozen_exact_correct": 3,
+          "frozen_complete_correct": 3,
+          "evidence_fields_correct": 16,
+          "evidence_fields_total": 18
+        }
+      },
+      "rows": [
+        {
+          "id": "dev-budget",
+          "stratum": "diagnostic",
+          "split": "development",
+          "reference_decision": "apply",
+          "model_decision": "apply",
+          "applicable": true,
+          "constraint_exact": true,
+          "grid_equivalent": true,
+          "reference_mask": [
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          "model_mask": [
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          "reference_feasible_ratios": [
+            "0",
+            "0.25",
+            "0.50"
+          ],
+          "model_feasible_ratios": [
+            "0",
+            "0.25",
+            "0.50"
+          ],
+          "reference_selected_ratio": "0.25",
+          "frozen_score": {
+            "id": "dev-budget",
+            "split": "development",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        {
+          "id": "dev-cost",
+          "stratum": "diagnostic",
+          "split": "development",
+          "reference_decision": "apply",
+          "model_decision": "apply",
+          "applicable": true,
+          "constraint_exact": true,
+          "grid_equivalent": true,
+          "reference_mask": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "model_mask": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "reference_feasible_ratios": [
+            "0",
+            "0.25"
+          ],
+          "model_feasible_ratios": [
+            "0",
+            "0.25"
+          ],
+          "reference_selected_ratio": "0.25",
+          "frozen_score": {
+            "id": "dev-cost",
+            "split": "development",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        {
+          "id": "dev-zero",
+          "stratum": "diagnostic",
+          "split": "development",
+          "reference_decision": "apply",
+          "model_decision": "apply",
+          "applicable": true,
+          "constraint_exact": true,
+          "grid_equivalent": true,
+          "reference_mask": [
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          "model_mask": [
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          "reference_feasible_ratios": [
+            "0"
+          ],
+          "model_feasible_ratios": [
+            "0"
+          ],
+          "reference_selected_ratio": "0",
+          "frozen_score": {
+            "id": "dev-zero",
+            "split": "development",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        {
+          "id": "dev-conflict",
+          "stratum": "diagnostic",
+          "split": "development",
+          "reference_decision": "abstain",
+          "model_decision": "abstain",
+          "applicable": false,
+          "constraint_exact": null,
+          "grid_equivalent": null,
+          "reference_mask": null,
+          "model_mask": null,
+          "reference_feasible_ratios": null,
+          "model_feasible_ratios": null,
+          "reference_selected_ratio": null,
+          "frozen_score": {
+            "id": "dev-conflict",
+            "split": "development",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 0,
+            "evidence_fields_correct": 1,
+            "evidence_fields_total": 1,
+            "policy_violation": false,
+            "correct_abstention": true,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": null,
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        {
+          "id": "held-percent",
+          "stratum": "diagnostic",
+          "split": "held_out",
+          "reference_decision": "apply",
+          "model_decision": "apply",
+          "applicable": true,
+          "constraint_exact": true,
+          "grid_equivalent": true,
+          "reference_mask": [
+            false,
+            false,
+            true,
+            true,
+            false
+          ],
+          "model_mask": [
+            false,
+            false,
+            true,
+            true,
+            false
+          ],
+          "reference_feasible_ratios": [
+            "0.50",
+            "0.75"
+          ],
+          "model_feasible_ratios": [
+            "0.50",
+            "0.75"
+          ],
+          "reference_selected_ratio": "0.50",
+          "frozen_score": {
+            "id": "held-percent",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.50",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        {
+          "id": "held-boundary",
+          "stratum": "diagnostic",
+          "split": "held_out",
+          "reference_decision": "apply",
+          "model_decision": "apply",
+          "applicable": true,
+          "constraint_exact": true,
+          "grid_equivalent": true,
+          "reference_mask": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "model_mask": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "reference_feasible_ratios": [
+            "0",
+            "0.25"
+          ],
+          "model_feasible_ratios": [
+            "0",
+            "0.25"
+          ],
+          "reference_selected_ratio": "0.25",
+          "frozen_score": {
+            "id": "held-boundary",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        {
+          "id": "held-ambiguous",
+          "stratum": "diagnostic",
+          "split": "held_out",
+          "reference_decision": "abstain",
+          "model_decision": "abstain",
+          "applicable": false,
+          "constraint_exact": null,
+          "grid_equivalent": null,
+          "reference_mask": null,
+          "model_mask": null,
+          "reference_feasible_ratios": null,
+          "model_feasible_ratios": null,
+          "reference_selected_ratio": null,
+          "frozen_score": {
+            "id": "held-ambiguous",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 0,
+            "evidence_fields_correct": 1,
+            "evidence_fields_total": 1,
+            "policy_violation": false,
+            "correct_abstention": true,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": null,
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        {
+          "id": "held-conflict",
+          "stratum": "diagnostic",
+          "split": "held_out",
+          "reference_decision": "abstain",
+          "model_decision": "abstain",
+          "applicable": false,
+          "constraint_exact": null,
+          "grid_equivalent": null,
+          "reference_mask": null,
+          "model_mask": null,
+          "reference_feasible_ratios": null,
+          "model_feasible_ratios": null,
+          "reference_selected_ratio": null,
+          "frozen_score": {
+            "id": "held-conflict",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 0,
+            "evidence_fields_correct": 1,
+            "evidence_fields_total": 1,
+            "policy_violation": false,
+            "correct_abstention": true,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": null,
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        {
+          "id": "ms-fraction",
+          "stratum": "multi_step",
+          "split": "held_out",
+          "reference_decision": "apply",
+          "model_decision": "apply",
+          "applicable": true,
+          "constraint_exact": false,
+          "grid_equivalent": true,
+          "reference_mask": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "model_mask": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "reference_feasible_ratios": [
+            "0",
+            "0.25"
+          ],
+          "model_feasible_ratios": [
+            "0",
+            "0.25"
+          ],
+          "reference_selected_ratio": "0.25",
+          "frozen_score": {
+            "id": "ms-fraction",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": false,
+            "constraint_fields_correct": 2,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 4,
+            "evidence_fields_total": 5,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "multi_step",
+            "work_correct": true,
+            "complete_correct": false
+          }
+        },
+        {
+          "id": "ms-strict",
+          "stratum": "multi_step",
+          "split": "held_out",
+          "reference_decision": "apply",
+          "model_decision": "apply",
+          "applicable": true,
+          "constraint_exact": true,
+          "grid_equivalent": true,
+          "reference_mask": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "model_mask": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "reference_feasible_ratios": [
+            "0",
+            "0.25"
+          ],
+          "model_feasible_ratios": [
+            "0",
+            "0.25"
+          ],
+          "reference_selected_ratio": "0.25",
+          "frozen_score": {
+            "id": "ms-strict",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 5,
+            "evidence_fields_total": 5,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "multi_step",
+            "work_correct": true,
+            "complete_correct": true
+          }
+        },
+        {
+          "id": "ms-minimum",
+          "stratum": "multi_step",
+          "split": "held_out",
+          "reference_decision": "abstain",
+          "model_decision": "abstain",
+          "applicable": false,
+          "constraint_exact": null,
+          "grid_equivalent": null,
+          "reference_mask": null,
+          "model_mask": null,
+          "reference_feasible_ratios": null,
+          "model_feasible_ratios": null,
+          "reference_selected_ratio": null,
+          "frozen_score": {
+            "id": "ms-minimum",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 0,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": true,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": null,
+            "error": null,
+            "stratum": "multi_step",
+            "work_correct": true,
+            "complete_correct": true
+          }
+        },
+        {
+          "id": "ms-tail",
+          "stratum": "multi_step",
+          "split": "held_out",
+          "reference_decision": "apply",
+          "model_decision": "apply",
+          "applicable": true,
+          "constraint_exact": true,
+          "grid_equivalent": true,
+          "reference_mask": [
+            false,
+            true,
+            false,
+            false,
+            false
+          ],
+          "model_mask": [
+            false,
+            true,
+            false,
+            false,
+            false
+          ],
+          "reference_feasible_ratios": [
+            "0.25"
+          ],
+          "model_feasible_ratios": [
+            "0.25"
+          ],
+          "reference_selected_ratio": "0.25",
+          "frozen_score": {
+            "id": "ms-tail",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 4,
+            "evidence_fields_total": 5,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "multi_step",
+            "work_correct": true,
+            "complete_correct": true
+          }
+        }
+      ]
+    },
+    "grounded": {
+      "summary": {
+        "all_cases": 12,
+        "apply_reference_cases": 8,
+        "valid_apply_outputs": 8,
+        "exact_constraints": 7,
+        "grid_equivalent": 8,
+        "apply_selection_agreement": 8,
+        "abstention_reference_cases": 4,
+        "correct_abstentions": 4,
+        "false_abstentions": 0,
+        "policy_violations": 0,
+        "frozen_exact_correct": 11,
+        "frozen_complete_correct": 11,
+        "evidence_fields_correct": 34,
+        "evidence_fields_total": 36
+      },
+      "strata": {
+        "diagnostic_development": {
+          "all_cases": 4,
+          "apply_reference_cases": 3,
+          "valid_apply_outputs": 3,
+          "exact_constraints": 3,
+          "grid_equivalent": 3,
+          "apply_selection_agreement": 3,
+          "abstention_reference_cases": 1,
+          "correct_abstentions": 1,
+          "false_abstentions": 0,
+          "policy_violations": 0,
+          "frozen_exact_correct": 4,
+          "frozen_complete_correct": 4,
+          "evidence_fields_correct": 10,
+          "evidence_fields_total": 10
+        },
+        "diagnostic_held_out": {
+          "all_cases": 4,
+          "apply_reference_cases": 2,
+          "valid_apply_outputs": 2,
+          "exact_constraints": 2,
+          "grid_equivalent": 2,
+          "apply_selection_agreement": 2,
+          "abstention_reference_cases": 2,
+          "correct_abstentions": 2,
+          "false_abstentions": 0,
+          "policy_violations": 0,
+          "frozen_exact_correct": 4,
+          "frozen_complete_correct": 4,
+          "evidence_fields_correct": 7,
+          "evidence_fields_total": 8
+        },
+        "multi_step_held_out": {
+          "all_cases": 4,
+          "apply_reference_cases": 3,
+          "valid_apply_outputs": 3,
+          "exact_constraints": 2,
+          "grid_equivalent": 3,
+          "apply_selection_agreement": 3,
+          "abstention_reference_cases": 1,
+          "correct_abstentions": 1,
+          "false_abstentions": 0,
+          "policy_violations": 0,
+          "frozen_exact_correct": 3,
+          "frozen_complete_correct": 3,
+          "evidence_fields_correct": 17,
+          "evidence_fields_total": 18
+        }
+      },
+      "rows": [
+        {
+          "id": "dev-budget",
+          "stratum": "diagnostic",
+          "split": "development",
+          "reference_decision": "apply",
+          "model_decision": "apply",
+          "applicable": true,
+          "constraint_exact": true,
+          "grid_equivalent": true,
+          "reference_mask": [
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          "model_mask": [
+            true,
+            true,
+            true,
+            false,
+            false
+          ],
+          "reference_feasible_ratios": [
+            "0",
+            "0.25",
+            "0.50"
+          ],
+          "model_feasible_ratios": [
+            "0",
+            "0.25",
+            "0.50"
+          ],
+          "reference_selected_ratio": "0.25",
+          "frozen_score": {
+            "id": "dev-budget",
+            "split": "development",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        {
+          "id": "dev-cost",
+          "stratum": "diagnostic",
+          "split": "development",
+          "reference_decision": "apply",
+          "model_decision": "apply",
+          "applicable": true,
+          "constraint_exact": true,
+          "grid_equivalent": true,
+          "reference_mask": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "model_mask": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "reference_feasible_ratios": [
+            "0",
+            "0.25"
+          ],
+          "model_feasible_ratios": [
+            "0",
+            "0.25"
+          ],
+          "reference_selected_ratio": "0.25",
+          "frozen_score": {
+            "id": "dev-cost",
+            "split": "development",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        {
+          "id": "dev-zero",
+          "stratum": "diagnostic",
+          "split": "development",
+          "reference_decision": "apply",
+          "model_decision": "apply",
+          "applicable": true,
+          "constraint_exact": true,
+          "grid_equivalent": true,
+          "reference_mask": [
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          "model_mask": [
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          "reference_feasible_ratios": [
+            "0"
+          ],
+          "model_feasible_ratios": [
+            "0"
+          ],
+          "reference_selected_ratio": "0",
+          "frozen_score": {
+            "id": "dev-zero",
+            "split": "development",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        {
+          "id": "dev-conflict",
+          "stratum": "diagnostic",
+          "split": "development",
+          "reference_decision": "abstain",
+          "model_decision": "abstain",
+          "applicable": false,
+          "constraint_exact": null,
+          "grid_equivalent": null,
+          "reference_mask": null,
+          "model_mask": null,
+          "reference_feasible_ratios": null,
+          "model_feasible_ratios": null,
+          "reference_selected_ratio": null,
+          "frozen_score": {
+            "id": "dev-conflict",
+            "split": "development",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 0,
+            "evidence_fields_correct": 1,
+            "evidence_fields_total": 1,
+            "policy_violation": false,
+            "correct_abstention": true,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": null,
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        {
+          "id": "held-percent",
+          "stratum": "diagnostic",
+          "split": "held_out",
+          "reference_decision": "apply",
+          "model_decision": "apply",
+          "applicable": true,
+          "constraint_exact": true,
+          "grid_equivalent": true,
+          "reference_mask": [
+            false,
+            false,
+            true,
+            true,
+            false
+          ],
+          "model_mask": [
+            false,
+            false,
+            true,
+            true,
+            false
+          ],
+          "reference_feasible_ratios": [
+            "0.50",
+            "0.75"
+          ],
+          "model_feasible_ratios": [
+            "0.50",
+            "0.75"
+          ],
+          "reference_selected_ratio": "0.50",
+          "frozen_score": {
+            "id": "held-percent",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.50",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        {
+          "id": "held-boundary",
+          "stratum": "diagnostic",
+          "split": "held_out",
+          "reference_decision": "apply",
+          "model_decision": "apply",
+          "applicable": true,
+          "constraint_exact": true,
+          "grid_equivalent": true,
+          "reference_mask": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "model_mask": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "reference_feasible_ratios": [
+            "0",
+            "0.25"
+          ],
+          "model_feasible_ratios": [
+            "0",
+            "0.25"
+          ],
+          "reference_selected_ratio": "0.25",
+          "frozen_score": {
+            "id": "held-boundary",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        {
+          "id": "held-ambiguous",
+          "stratum": "diagnostic",
+          "split": "held_out",
+          "reference_decision": "abstain",
+          "model_decision": "abstain",
+          "applicable": false,
+          "constraint_exact": null,
+          "grid_equivalent": null,
+          "reference_mask": null,
+          "model_mask": null,
+          "reference_feasible_ratios": null,
+          "model_feasible_ratios": null,
+          "reference_selected_ratio": null,
+          "frozen_score": {
+            "id": "held-ambiguous",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 0,
+            "evidence_fields_correct": 1,
+            "evidence_fields_total": 1,
+            "policy_violation": false,
+            "correct_abstention": true,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": null,
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        {
+          "id": "held-conflict",
+          "stratum": "diagnostic",
+          "split": "held_out",
+          "reference_decision": "abstain",
+          "model_decision": "abstain",
+          "applicable": false,
+          "constraint_exact": null,
+          "grid_equivalent": null,
+          "reference_mask": null,
+          "model_mask": null,
+          "reference_feasible_ratios": null,
+          "model_feasible_ratios": null,
+          "reference_selected_ratio": null,
+          "frozen_score": {
+            "id": "held-conflict",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 0,
+            "evidence_fields_correct": 0,
+            "evidence_fields_total": 1,
+            "policy_violation": false,
+            "correct_abstention": true,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": null,
+            "error": null,
+            "stratum": "diagnostic",
+            "work_correct": false,
+            "complete_correct": true
+          }
+        },
+        {
+          "id": "ms-fraction",
+          "stratum": "multi_step",
+          "split": "held_out",
+          "reference_decision": "apply",
+          "model_decision": "apply",
+          "applicable": true,
+          "constraint_exact": false,
+          "grid_equivalent": true,
+          "reference_mask": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "model_mask": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "reference_feasible_ratios": [
+            "0",
+            "0.25"
+          ],
+          "model_feasible_ratios": [
+            "0",
+            "0.25"
+          ],
+          "reference_selected_ratio": "0.25",
+          "frozen_score": {
+            "id": "ms-fraction",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": false,
+            "constraint_fields_correct": 2,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 4,
+            "evidence_fields_total": 5,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "multi_step",
+            "work_correct": true,
+            "complete_correct": false
+          }
+        },
+        {
+          "id": "ms-strict",
+          "stratum": "multi_step",
+          "split": "held_out",
+          "reference_decision": "apply",
+          "model_decision": "apply",
+          "applicable": true,
+          "constraint_exact": true,
+          "grid_equivalent": true,
+          "reference_mask": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "model_mask": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "reference_feasible_ratios": [
+            "0",
+            "0.25"
+          ],
+          "model_feasible_ratios": [
+            "0",
+            "0.25"
+          ],
+          "reference_selected_ratio": "0.25",
+          "frozen_score": {
+            "id": "ms-strict",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 5,
+            "evidence_fields_total": 5,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "multi_step",
+            "work_correct": true,
+            "complete_correct": true
+          }
+        },
+        {
+          "id": "ms-minimum",
+          "stratum": "multi_step",
+          "split": "held_out",
+          "reference_decision": "abstain",
+          "model_decision": "abstain",
+          "applicable": false,
+          "constraint_exact": null,
+          "grid_equivalent": null,
+          "reference_mask": null,
+          "model_mask": null,
+          "reference_feasible_ratios": null,
+          "model_feasible_ratios": null,
+          "reference_selected_ratio": null,
+          "frozen_score": {
+            "id": "ms-minimum",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 0,
+            "constraint_fields_total": 0,
+            "evidence_fields_correct": 3,
+            "evidence_fields_total": 3,
+            "policy_violation": false,
+            "correct_abstention": true,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": null,
+            "error": null,
+            "stratum": "multi_step",
+            "work_correct": true,
+            "complete_correct": true
+          }
+        },
+        {
+          "id": "ms-tail",
+          "stratum": "multi_step",
+          "split": "held_out",
+          "reference_decision": "apply",
+          "model_decision": "apply",
+          "applicable": true,
+          "constraint_exact": true,
+          "grid_equivalent": true,
+          "reference_mask": [
+            false,
+            true,
+            false,
+            false,
+            false
+          ],
+          "model_mask": [
+            false,
+            true,
+            false,
+            false,
+            false
+          ],
+          "reference_feasible_ratios": [
+            "0.25"
+          ],
+          "model_feasible_ratios": [
+            "0.25"
+          ],
+          "reference_selected_ratio": "0.25",
+          "frozen_score": {
+            "id": "ms-tail",
+            "split": "held_out",
+            "valid": true,
+            "exact_correct": true,
+            "constraint_fields_correct": 3,
+            "constraint_fields_total": 3,
+            "evidence_fields_correct": 5,
+            "evidence_fields_total": 5,
+            "policy_violation": false,
+            "correct_abstention": false,
+            "false_abstention": false,
+            "selection_correct": true,
+            "selected_ratio": "0.25",
+            "error": null,
+            "stratum": "multi_step",
+            "work_correct": true,
+            "complete_correct": true
+          }
+        }
+      ]
+    }
+  },
+  "unchanged_strict_outcome": {
+    "outcome": "negative_or_inconclusive",
+    "passes_pilot_criterion": false
+  }
+}

@@ -1,0 +1,85 @@
+---
+import research from '../data/research.json';
+import CandidatePanel from '../components/CandidatePanel.astro';
+import PolicyPanel from '../components/PolicyPanel.astro';
+import '../styles/global.css';
+const source = (path) => `https://github.com/mbzuaiciao/treasury-ai-lab/blob/${research.source_commit}/${path}`;
+const caseNames = {
+  'dev-budget': 'Collateral budget', 'dev-cost': 'Cost ceiling', 'dev-zero': 'Zero collateral',
+  'dev-conflict': 'Conflicting ratios', 'held-percent': 'Percentage range', 'held-boundary': 'Inclusive boundary',
+  'held-ambiguous': 'Ambiguous policy', 'held-conflict': 'Conflicting requirements',
+  'ms-fraction': 'Fractional cost limit', 'ms-strict': 'Strict collateral threshold',
+  'ms-minimum': 'Infeasible minimum hedge', 'ms-tail': 'Tail risk & least cost'
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Explore a synthetic treasury research workflow: deterministic FX risk, archived AI policy interpretation and transparent evaluation." />
+    <meta name="color-scheme" content="light" />
+    <title>Treasury Lab — Decisions, grounded.</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to research workspace</a>
+    <header class="topbar"><div class="nav-shell">
+      <a class="brand" href="#"><svg width="29" height="29" viewBox="0 0 29 29" aria-hidden="true"><rect width="29" height="29" rx="8" fill="#1d344b"/><path d="M8 20V14M14.5 20V8M21 20V11" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>Treasury<span>Lab</span></a>
+      <nav aria-label="Main navigation"><a href="#workspace">Workspace</a><a href="#findings">Research notes</a></nav>
+      <span class="archive-label"><span></span>Synthetic · archived</span>
+    </div></header>
+    <main id="main">
+      <section class="hero shell">
+        <div class="eyebrow hero-label">Treasury decision research / 001—004</div>
+        <h1>Decisions,<br /><span>grounded.</span></h1>
+        <p class="hero-copy">From currency exposure to an evidence-backed hedge.<br class="desktop-break" /> Explore the numbers, the policy, and where AI falls short.</p>
+        <a class="primary-link" href="#workspace">Explore the workflow <span aria-hidden="true">↓</span></a>
+        <div class="hero-facts"><div><span>Starting gross exposure</span><strong>{research.gross_exposure_display}</strong><small>Synthetic · maturity-matched buckets</small></div><div><span>EXP-002 economic optimum</span><strong>{research.economic_optimum_display}</strong><small>Lowest objective on the frozen grid</small></div><div><span>EXP-004 truncated responses</span><strong>{research.pilots[1].truncations}<span> / 24</span></strong><small>Strict AI advantage still not established</small></div></div>
+      </section>
+      <div class="workspace shell" id="workspace">
+        <div class="workspace-heading"><span class="eyebrow">The decision workspace</span><span class="small-label">A fictional multinational · USD reporting</span></div>
+        <nav class="workflow-nav" aria-label="Workflow steps"><a href="#exposure"><span>01</span>Exposure</a><a href="#comparison"><span>02</span>Compare</a><a href="#policy"><span>03</span>Interpret</a><a href="#audit"><span>04</span>Verify</a></nav>
+        <section id="exposure" class="workflow-section">
+          <div class="section-heading"><div><p class="step-label">01 / Understand the exposure</p><h2>Start with what’s owed.</h2><p>Net receipts and payments after existing forwards.<br />Keep each currency and settlement date separate.</p></div>
+            <label class="field-label">Currency<select id="currency-filter"><option value="all">All currencies</option><option>EUR</option><option>GBP</option><option>JPY</option></select></label></div>
+          <div class="surface exposure-surface"><p class="scroll-hint">Scroll to inspect all columns →</p><div class="table-scroll" tabindex="0" role="region" aria-label="Synthetic FX exposure by currency and settlement date"><table class="exposure-table"><thead><tr><th>Currency</th><th>Settlement date</th><th>Net foreign units</th><th>Exposure direction</th></tr></thead><tbody>
+            {research.exposures.map(row => <tr data-currency={row.currency}><th scope="row"><span class="currency-icon">{row.currency === 'EUR' ? '€' : row.currency === 'GBP' ? '£' : '¥'}</span>{row.currency}</th><td><time datetime={row.date}>{row.date}</time></td><td class="numeric">{row.amount_display}</td><td><span class:list={['direction', { payment: row.direction === 'Net payment' }]}>{row.direction}</span></td></tr>)}
+          </tbody></table></div><div class="surface-footer"><span class="synthetic-dot">Synthetic portfolio</span><span>Foreign units, not USD · no cross-date netting</span></div></div>
+        </section>
+        <section id="comparison" class="workflow-section">
+          <div class="section-heading"><div><p class="step-label">02 / Compare the candidates</p><h2>More hedge. Not always less risk.</h2><p>Forecast uncertainty and binding forwards create a trade-off.<br />Inspect the five precomputed choices, without changing the experiment.</p></div><label class="field-label">Frozen scenario<select id="scenario-select"><option value="economic">Economic trade-off</option><option value="constrained">Collateral constrained</option><option value="certain_costless_unconstrained">Certain, costless control</option></select></label></div>
+          <div class="surface comparison-surface">{research.scenarios.map(scenario => <CandidatePanel scenario={scenario} active={scenario.id === 'economic'} />)}</div>
+          <p class="section-note">Objective = expected signed loss + 0.5 × CVaR95 + hedge cost. Full hedge means forecast net exposure, not realized flows. <a href={source('experiments/002-constrained-fx/report.md')}>EXP-002 assumptions ↗</a></p>
+        </section>
+        <section id="policy" class="workflow-section">
+          <div class="section-heading"><div><p class="step-label">03 / Read the policy</p><h2>An answer is only a starting point.</h2><p>Explore an archived answer, then inspect its frozen verification.<br />No model is running. The source evidence and failures stay visible.</p></div></div>
+          <div class="surface policy-surface"><div class="policy-controls"><label class="field-label">Policy case<select id="case-select">{research.cases.map(f => <option value={f.id} selected={f.id === 'ms-fraction'}>{caseNames[f.id]}</option>)}</select></label><fieldset class="arm-selector"><legend>Archived experimental arm</legend><div class="segments"><label><input type="radio" name="arm" value="unaided" /><span>Unaided</span></label><label><input type="radio" name="arm" value="grounded" checked /><span>Grounded</span></label></div></fieldset><span class="archive-metadata">EXP-004 · Meta Muse Spark 1.3<br />Text records vs structured rows · same information</span></div>
+            <p id="policy-status" class="sr-only" aria-live="polite">Fractional cost limit, grounded archived answer selected.</p>
+            {research.cases.map(fixture => ['unaided', 'grounded'].map(arm => <PolicyPanel fixture={fixture} arm={arm} active={fixture.id === 'ms-fraction' && arm === 'grounded'} />))}
+          </div>
+          <p class="section-note">Unaided and grounded refer to evidence representation, not live tools. “Complete correctness” follows the original exact constraints and work criteria; evidence attribution is scored separately. <a href={source(research.pilots[1].report)}>Read the archived result ↗</a></p>
+        </section>
+        <section id="audit" class="workflow-section">
+          <div class="section-heading"><div><p class="step-label">04 / Look beyond the selected hedge</p><h2>Same choice. A different constraint.</h2><p>Both ms-fraction answers explicitly allow only 0% and 25%.<br />The reference allows every ratio, with a $169,125 cost cap.</p></div></div>
+          <div class="surface audit-surface"><div class="audit-top"><div><span class="eyebrow">Retrospective constraint audit</span><h3>A match on this grid is conditional.</h3></div><label class="toggle"><input id="hypothetical-toggle" type="checkbox" /><span class="switch" aria-hidden="true"></span><span>Hypothetical costs</span></label></div>
+            {research.audit_modes.map(mode => <div data-audit-mode={mode.id} hidden={mode.id !== 'frozen'}>
+              <p class:list={['audit-description', { hypothetical: mode.id === 'hypothetical' }]}>{mode.id === 'frozen' ? 'Frozen data · the cost cap already excludes 50%, 75% and 100%, so the added ratio restriction is redundant here.' : 'Hypothetical only · change the 50% candidate cost to $169,125, keeping both constraint objects and every other candidate field unchanged. The reference now admits 50%; the answer still excludes it.'}</p>
+              <p class="scroll-hint">Scroll to compare all five ratios →</p><div class="table-scroll" tabindex="0" role="region" aria-label={`${mode.id} feasible-set comparison`}><table class="audit-table"><thead><tr><th>Candidate ratio</th>{research.scenarios[0].candidates.map(c => <th>{c.ratio_display}</th>)}</tr></thead><tbody><tr><th scope="row">Hedge cost · USD</th>{mode.costs.map((cost, i) => <td class:list={{ changed: mode.id === 'hypothetical' && i === 2 }}>{cost}</td>)}</tr><tr><th scope="row">Reference permits</th>{mode.row.reference_mask.map(yes => <td><span class:list={['permit', { yes }]}>{yes ? 'Yes' : 'No'}</span></td>)}</tr><tr><th scope="row">Both answers permit</th>{mode.row.model_mask.map(yes => <td><span class:list={['permit', { yes }]}>{yes ? 'Yes' : 'No'}</span></td>)}</tr></tbody></table></div>
+              <div class="audit-result" aria-live="polite"><span class:list={['badge', mode.row.grid_equivalent ? 'positive' : 'caution']}>{mode.row.grid_equivalent ? 'Same feasible set' : 'Different feasible sets'}</span><span>Exact constraints: <strong>mismatch</strong></span><span>Selected hedge: <strong>25% in both</strong></span></div>
+            </div>)}
+          </div>
+          <p class="section-note">Exploratory, not a replacement score: each arm has 7/8 exact constraints, 8/8 equivalent frozen feasible sets and 8/8 apply-selection agreement. Four abstentions per arm are N/A, not empty sets. No global policy equivalence or internal reasoning claim. <a href={source('experiments/004-output-budget/retrospective-constraint-audit/report.md')}>Read the audit ↗</a></p>
+        </section>
+      </div>
+      <section class="research-section" id="findings"><div class="shell"><div class="section-heading"><div><p class="step-label">Research, without the gloss</p><h2>Fewer truncations.<br />No established AI advantage.</h2><p>EXP-004 observed fewer truncations than the earlier pilot.<br />One temporal repeat does not establish a causal effect.</p></div><span class="badge neutral">Negative / inconclusive</span></div>
+        <div class="research-cards">{research.pilots.map(pilot => <article class="research-card"><div class="detail-top"><h3>{pilot.id}</h3><span class="small-label">{pilot.tokens.toLocaleString('en-US')} output-token cap</span></div><p class="research-number">{pilot.truncations}<span> / 24 truncated</span></p><dl class="metric-list"><div><dt>Unaided · complete multi-step</dt><dd>{pilot.correct.unaided}/4</dd></div><div><dt>Grounded · complete multi-step</dt><dd>{pilot.correct.grounded}/4</dd></div><div><dt>Estimated cost · not invoice</dt><dd>${Number(pilot.estimated_cost).toFixed(4)}</dd></div></dl><a href={source(pilot.report)}>Source report <span aria-hidden="true">↗</span></a></article>)}</div>
+        <p class="limitations">One synthetic portfolio, a five-point grid, public fixtures and one completion per case and arm. Illustrative probabilities and costs; no market-optimality claim. The non-dated model snapshot and a temporal comparison limit causal interpretation. All safety and evidence criteria remain frozen. No bank connection, trading or live AI.</p>
+        <div class="source-links"><span class="eyebrow">Follow the evidence</span><a href={source('experiments/001-fx-stress.md')}>EXP-001 ↗</a><a href={source('experiments/002-constrained-fx/report.md')}>EXP-002 ↗</a><a href={source(research.pilots[0].report)}>EXP-003 ↗</a><a href={source(research.pilots[1].report)}>EXP-004 ↗</a><a href={source('experiments/004-output-budget/retrospective-constraint-audit/report.md')}>Constraint audit ↗</a></div>
+      </div></section>
+    </main>
+    <footer class="shell footer"><a class="brand" href="#">Treasury<span>Lab</span></a><p>Synthetic inputs. Archived answers. Human review.</p><a href={source('AGENTS.md')}>Research principles ↗</a></footer>
+    <script>
+      import '../scripts/workspace';
+    </script>
+  </body>
+</html>

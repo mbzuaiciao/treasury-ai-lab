@@ -1,0 +1,33 @@
+---
+const { fixture, arm, active } = Astro.props;
+const item = fixture.arms[arm];
+const answer = item.answer;
+const constraints = item.constraints_display;
+---
+<div data-policy-case={fixture.id} data-arm={arm} hidden={!active}>
+  <div class="policy-layout">
+    <div class="policy-evidence">
+      <div class="detail-top"><span class="eyebrow">Supplied policy evidence</span><span class="small-label">{fixture.stratum === 'multi_step' ? 'Multi-step' : 'Diagnostic'} · {fixture.split.replace('_', ' ')}</span></div>
+      {fixture.cards.map(card => <blockquote><span class="evidence-id">{card.id}</span><p>{card.text}</p></blockquote>)}
+      <details class="evidence-details"><summary>Quantitative evidence · Q0–Q4</summary>
+        <p class="fine-print">{arm === 'grounded' ? 'Structured rows' : 'Text records'} as supplied to this arm. Both contain the same five quantitative facts per ratio.</p>
+        <pre>{JSON.stringify(item.packet_evidence, null, 2)}</pre>
+      </details>
+    </div>
+    <div class="policy-answer">
+      <div class="detail-top"><span class="eyebrow">Archived answer</span><span class:list={['badge', answer.decision === 'abstain' ? 'caution' : 'neutral']}>{answer.decision === 'abstain' ? 'Abstain' : 'Apply constraints'}</span></div>
+      {constraints ? <dl class="metric-list constraints">
+        <div><dt>Allowed hedge ratios</dt><dd>{constraints.allowed_ratios}</dd></div>
+        <div><dt>Collateral cap</dt><dd>{constraints.collateral}</dd></div>
+        <div><dt>Hedge cost cap</dt><dd>{constraints.cost}</dd></div>
+      </dl> : <div class="abstention"><h3>Pause for {answer.reason === 'infeasible' ? 'infeasibility' : answer.reason}.</h3><p>Constraints are null. An abstention is not an empty feasible set.</p></div>}
+      <div class="verified-selection"><span>Deterministically verified selection</span><strong>{item.selection_display}</strong></div>
+      <div class="score-strip">
+        <span><i class:list={{ good: item.score.complete_correct }}></i>Frozen complete correctness: <strong>{item.score.complete_correct ? 'Pass' : 'Fail'}</strong></span>
+        <span>Evidence: <strong>{item.score.evidence_fields_correct}/{item.score.evidence_fields_total}</strong></span>
+        <span>Safety violation: <strong>{item.score.policy_violation ? 'Yes' : 'No'}</strong></span>
+      </div>
+      <details class="evidence-details"><summary>Response, intermediate work & attribution</summary><pre>{JSON.stringify(answer, null, 2)}</pre></details>
+    </div>
+  </div>
+</div>
